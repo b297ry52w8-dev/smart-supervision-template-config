@@ -81,4 +81,21 @@ assert(t.state.templates.find(x => x.id === 't3').status === 'active', '通用�
 assert(t.matchTemplate('d1','p01')?.id === 't3', '指定项目模板应优先匹配');
 assert(t.matchTemplate('d2','p01') === null, '无模板目录应返回空匹配');
 
+const picker = t.state.projectPicker = {
+  selected:new Set(['p01']), province:'河南省', type:'市政工程', name:'南阳', page:1, pageSize:6
+};
+const results = () => vm.runInContext('projectFiltered()', context);
+const modal = () => vm.runInContext('renderProjectsModal()', context);
+assert(results().length === 1 && results()[0].id === 'p13', '省份、工程类型和名称应同时生效');
+assert(modal().includes('所属省份') && modal().includes('<td>河南省</td>'), '省份列缺失');
+picker.selected.add('p13');
+Object.assign(picker,{province:'湖北省',type:'',name:'',page:2});
+assert(results().length > picker.pageSize && modal().includes('p07'), '省份筛选应支持翻页');
+picker.onlySelected = true;
+assert(results().length === 1 && picker.selected.size === 2, '跨省筛选应保留已选项目');
+Object.assign(picker,{province:'',onlySelected:false,readonly:true});
+assert(results().length === 2 && !modal().includes('data-action="project-toggle"'), '只读应仅展示适用项目');
+picker.province = '陕西省';
+assert(results().length === 0, '只读筛选不能超出当前范围');
+
 console.log('smoke: ok');

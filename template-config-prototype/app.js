@@ -7,18 +7,20 @@ const COMPONENTS = [
 ];
 
 const PROJECTS = [
-  {id:'p01',name:'襄阳东站综合交通枢纽工程',type:'铁路工程',director:'张伟',status:'在建'},
-  {id:'p02',name:'随州北站站房改扩建工程',type:'铁路工程',director:'李强',status:'在建'},
-  {id:'p03',name:'十堰至襄阳铁路增建二线工程',type:'铁路工程',director:'王磊',status:'已开工'},
-  {id:'p04',name:'鄂西高速公路改扩建工程',type:'公路工程',director:'刘洋',status:'在建'},
-  {id:'p05',name:'汉江治理水利枢纽工程',type:'水利工程',director:'陈峰',status:'在建'},
-  {id:'p06',name:'襄阳城市轨道交通1号线工程',type:'市政工程',director:'赵敏',status:'前期准备'},
-  {id:'p07',name:'枣阳智慧城市基础设施工程',type:'市政工程',director:'周军',status:'已完工'},
-  {id:'p08',name:'南漳县城区排水防涝提升工程',type:'市政工程',director:'孙涛',status:'前期准备'},
-  {id:'p09',name:'谷城县水库除险加固工程',type:'水利工程',director:'吴刚',status:'在建'},
-  {id:'p10',name:'保康县文化体育中心工程',type:'房建工程',director:'郑凯',status:'已完工'},
-  {id:'p11',name:'宜城产业园标准厂房工程',type:'房建工程',director:'马超',status:'已开工'},
-  {id:'p12',name:'老河口国省干线改造工程',type:'公路工程',director:'何平',status:'在建'}
+  {id:'p01',name:'襄阳东站综合交通枢纽工程',province:'湖北省',type:'铁路工程',director:'张伟',status:'在建'},
+  {id:'p02',name:'随州北站站房改扩建工程',province:'湖北省',type:'铁路工程',director:'李强',status:'在建'},
+  {id:'p03',name:'十堰至襄阳铁路增建二线工程',province:'湖北省',type:'铁路工程',director:'王磊',status:'已开工'},
+  {id:'p04',name:'鄂西高速公路改扩建工程',province:'湖北省',type:'公路工程',director:'刘洋',status:'在建'},
+  {id:'p05',name:'汉江治理水利枢纽工程',province:'湖北省',type:'水利工程',director:'陈峰',status:'在建'},
+  {id:'p06',name:'襄阳城市轨道交通1号线工程',province:'湖北省',type:'市政工程',director:'赵敏',status:'前期准备'},
+  {id:'p07',name:'枣阳智慧城市基础设施工程',province:'湖北省',type:'市政工程',director:'周军',status:'已完工'},
+  {id:'p08',name:'南漳县城区排水防涝提升工程',province:'湖北省',type:'市政工程',director:'孙涛',status:'前期准备'},
+  {id:'p09',name:'谷城县水库除险加固工程',province:'湖北省',type:'水利工程',director:'吴刚',status:'在建'},
+  {id:'p10',name:'保康县文化体育中心工程',province:'湖北省',type:'房建工程',director:'郑凯',status:'已完工'},
+  {id:'p11',name:'宜城产业园标准厂房工程',province:'湖北省',type:'房建工程',director:'马超',status:'已开工'},
+  {id:'p12',name:'老河口国省干线改造工程',province:'湖北省',type:'公路工程',director:'何平',status:'在建'},
+  {id:'p13',name:'南阳城区排水管网工程',province:'河南省',type:'市政工程',director:'杨晨',status:'在建'},
+  {id:'p14',name:'安康市滨江道路改造工程',province:'陕西省',type:'市政工程',director:'吴敏',status:'已开工'}
 ];
 
 function baseFields(){return [
@@ -222,9 +224,9 @@ function openProjectPicker(source,readonly=false){
   let selected=[],returnDraft=null,templateId=null,scope='specified';
   if(source==='template'){syncTemplateDraft();returnDraft=JSON.parse(JSON.stringify(state.modal.draft));templateId=state.modal.id||null;selected=[...(returnDraft.projectIds||[])]}
   else{const t=templateById(source);scope=t.scope;selected=t.scope==='all'?PROJECTS.map(x=>x.id):[...t.projectIds]}
-  state.projectPicker={source,readonly,scope,selected:new Set(selected),returnDraft,templateId,type:'',name:'',onlySelected:false,page:1,pageSize:6};openModal('projects',{picker:true})
+  state.projectPicker={source,readonly,scope,selected:new Set(selected),returnDraft,templateId,province:'',type:'',name:'',onlySelected:false,page:1,pageSize:6};openModal('projects',{picker:true})
 }
-function projectFiltered(ignoreOnlySelected=false){const p=state.projectPicker;return PROJECTS.filter(x=>(!p.type||x.type===p.type)&&(!p.name||x.name.includes(p.name))&&(ignoreOnlySelected||!p.onlySelected||p.selected.has(x.id)))}
+function projectFiltered(ignoreOnlySelected=false){const p=state.projectPicker;return PROJECTS.filter(x=>(!p.readonly||p.selected.has(x.id))&&(!p.province||x.province===p.province)&&(!p.type||x.type===p.type)&&(!p.name||x.name.includes(p.name))&&(ignoreOnlySelected||!p.onlySelected||p.selected.has(x.id)))}
 function projectStatusClass(status){return status==='在建'?'building':status==='已开工'?'started':status==='前期准备'?'preparing':'completed'}
 function syncProjectSelectionUi(){
   const root=document.getElementById('modal-root'),p=state.projectPicker;if(!p)return;
@@ -236,9 +238,9 @@ function syncProjectSelectionUi(){
 function renderProjectsModal(){
   const p=state.projectPicker,rows=projectFiltered(),pages=Math.max(1,Math.ceil(rows.length/p.pageSize));p.page=Math.min(p.page,pages);const pageRows=rows.slice((p.page-1)*p.pageSize,p.page*p.pageSize);
   const readonly=p.readonly;
-  return modalShell(readonly?'查看适用项目':'选择适用项目',`${readonly&&p.scope==='all'?'<div class="info" style="margin-bottom:12px">当前范围为“全部项目”，包含下列现有项目及未来新增项目；下列明细仅展示当前项目。</div>':''}<div class="project-tools"><div class="field"><label>工程类型</label><select class="select" id="projectType"><option value="">全部</option>${[...new Set(PROJECTS.map(x=>x.type))].map(x=>`<option ${p.type===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>项目名称</label><input class="control" id="projectName" value="${esc(p.name)}" placeholder="请输入项目名称"></div>${btn('查询','project-query',{kind:'primary',icon:'search'})}${btn('重置','project-reset',{icon:'reset'})}</div>
+  return modalShell(readonly?'查看适用项目':'选择适用项目',`${readonly&&p.scope==='all'?'<div class="info" style="margin-bottom:12px">当前范围为“全部项目”，包含下列现有项目及未来新增项目；下列明细仅展示当前项目。</div>':''}<div class="project-tools"><div class="field"><label for="projectProvince">所属省份</label><select class="select" id="projectProvince"><option value="">全部</option>${[...new Set(PROJECTS.map(x=>x.province))].map(x=>`<option ${p.province===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div><div class="field"><label>工程类型</label><select class="select" id="projectType"><option value="">全部</option>${[...new Set(PROJECTS.map(x=>x.type))].map(x=>`<option ${p.type===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>项目名称</label><input class="control" id="projectName" value="${esc(p.name)}" placeholder="请输入项目名称"></div>${btn('查询','project-query',{kind:'primary',icon:'search'})}${btn('重置','project-reset',{icon:'reset'})}</div>
     ${!readonly?`<div class="project-actions"><span class="count">已选：<strong>${p.selected.size}</strong> 个项目</span>${btn('全选筛选结果','project-select-all',{small:true})}${btn('清空','project-clear',{small:true})}<label class="check-row"><input type="checkbox" id="onlySelected" ${p.onlySelected?'checked':''}>仅看已选</label></div>`:`<div class="project-actions"><span class="count">当前范围共 ${p.selected.size} 个项目</span></div>`}
-    <table class="simple-table project-table"><thead><tr><th style="width:56px">${readonly?'序号':`<input type="checkbox" data-action="project-page-toggle" ${pageRows.length&&pageRows.every(x=>p.selected.has(x.id))?'checked':''} title="当前页全选">`}</th><th>项目名称</th><th style="width:150px">工程类型</th><th style="width:130px">项目总监</th><th style="width:130px">工程状态</th></tr></thead><tbody>${pageRows.map((x,i)=>`<tr class="${p.selected.has(x.id)?'selected':''}"><td>${readonly?(p.page-1)*p.pageSize+i+1:`<input type="checkbox" data-action="project-toggle" data-id="${x.id}" ${p.selected.has(x.id)?'checked':''}>`}</td><td>${esc(x.name)}</td><td>${esc(x.type)}</td><td>${esc(x.director)}</td><td><span class="project-status ${projectStatusClass(x.status)}">${esc(x.status)}</span></td></tr>`).join('')}</tbody></table>
+    <div class="project-scroll"><table class="simple-table project-table"><thead><tr><th style="width:56px">${readonly?'序号':`<input type="checkbox" data-action="project-page-toggle" ${pageRows.length&&pageRows.every(x=>p.selected.has(x.id))?'checked':''} title="当前页全选">`}</th><th>项目名称</th><th style="width:106px">所属省份</th><th style="width:114px">工程类型</th><th style="width:104px">项目总监</th><th style="width:104px">工程状态</th></tr></thead><tbody>${pageRows.map((x,i)=>`<tr class="${p.selected.has(x.id)?'selected':''}"><td>${readonly?(p.page-1)*p.pageSize+i+1:`<input type="checkbox" data-action="project-toggle" data-id="${x.id}" ${p.selected.has(x.id)?'checked':''}>`}</td><td>${esc(x.name)}</td><td>${esc(x.province)}</td><td>${esc(x.type)}</td><td>${esc(x.director)}</td><td><span class="project-status ${projectStatusClass(x.status)}">${esc(x.status)}</span></td></tr>`).join('')}</tbody></table></div>
     <div class="pager"><span>共 ${rows.length} 条，筛选和翻页保留勾选</span><div class="pager-right">${Array.from({length:pages},(_,i)=>`<button class="page-btn ${p.page===i+1?'active':''}" data-action="project-page" data-page="${i+1}">${i+1}</button>`).join('')}</div></div>`,readonly?btn('关闭','project-close'):`${btn('取消','project-cancel')}${btn('确定','project-confirm',{kind:'primary'})}`,'xwide')
 }
 function closeProjectPicker(confirmed){
@@ -381,8 +383,8 @@ document.addEventListener('click',e=>{
   else if(a==='file-change-confirm'){const m=state.modal,ret=m.returnModal;ret.draft.file=m.file;ret.draft.fileChanged=true;state.modal=ret;renderModal()}
   else if(a==='template-projects')openProjectPicker('template')
   else if(a==='projects-view'){if(!state.authorized)return toast('当前账号无查看配置范围权限。','error');openProjectPicker(id,true)}
-  else if(a==='project-query'){const p=state.projectPicker;p.type=$('#projectType').value;p.name=$('#projectName').value.trim();p.page=1;renderModal()}
-  else if(a==='project-reset'){Object.assign(state.projectPicker,{type:'',name:'',onlySelected:false,page:1});renderModal()}
+  else if(a==='project-query'){const p=state.projectPicker;p.province=$('#projectProvince').value;p.type=$('#projectType').value;p.name=$('#projectName').value.trim();p.page=1;renderModal()}
+  else if(a==='project-reset'){Object.assign(state.projectPicker,{province:'',type:'',name:'',onlySelected:false,page:1});renderModal()}
   else if(a==='project-select-all'){projectFiltered(true).forEach(x=>state.projectPicker.selected.add(x.id));state.projectPicker.onlySelected?renderModal():syncProjectSelectionUi()}
   else if(a==='project-clear'){state.projectPicker.selected.clear();state.projectPicker.onlySelected?renderModal():syncProjectSelectionUi()}
   else if(a==='project-page-toggle'){const p=state.projectPicker,rows=projectFiltered().slice((p.page-1)*p.pageSize,p.page*p.pageSize),all=rows.length&&rows.every(x=>p.selected.has(x.id));rows.forEach(x=>all?p.selected.delete(x.id):p.selected.add(x.id));syncProjectSelectionUi()}
