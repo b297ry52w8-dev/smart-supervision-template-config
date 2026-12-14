@@ -1,15 +1,272 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>智慧监理系统 - 模板配置交互原型</title>
-  <link rel="stylesheet" href="styles.css?v=20261214-1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智慧监理 · 模板配置 | 交互原型与 PRD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#163454;background:#f2f5f9;font:14px "Microsoft YaHei",sans-serif}
+header{height:48px;padding:0 22px;background:white;display:flex;align-items:center;gap:24px;border-bottom:1px solid #d8e2ee}
+strong{font-size:16px;border-right:1px solid #d8e2ee;padding-right:24px}
+a{text-decoration:none;color:#465d78}
+a:hover{color:#066abf}
+header a{line-height:45px;border-bottom:3px solid transparent;padding:0 8px}
+header a[aria-current]{color:#066abf;font-weight:bold;border-color:#066abf}
+iframe,main{width:100%;height:calc(100vh - 48px);border:0;display:block}
+[hidden]{display:none!important}
+main{overflow:auto;scroll-padding-top:20px}
+.layout{max-width:1210px;margin:auto;padding:24px;display:grid;grid-template-columns:254px minmax(0,1fr);gap:22px}
+nav,article{background:white;border:1px solid #dce5ef;border-radius:5px}
+nav{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;padding:10px}
+nav a{display:block;padding:10px 11px;border-radius:3px;font-size:13px}
+nav a[aria-current],nav a:hover{background:#eaf4ff;color:#006abe}
+article{padding:0 clamp(18px,4vw,56px) 30px;font:17px/1.85 SimSun,宋体,serif;color:#1c2e42}
+section{padding:28px 0;border-bottom:1px solid #dee6ef}
+h2,h3{font:bold 23px/1.5 SimHei,黑体,sans-serif;margin:0;color:#163d68}
+h3{font-size:18px;margin-top:21px;color:#0967ad}
+p{margin:6px 0 0;overflow-wrap:anywhere}
+small{font:13px/2.6 "Microsoft YaHei",sans-serif;color:#58708a}
+.scroll{overflow:auto;margin:18px 0}
+table{width:100%;min-width:510px;border-collapse:collapse;font-size:15px}
+th,td{padding:7px 12px;border:1px solid #d6e0eb;text-align:left}
+th{background:#edf4fb;font-family:SimHei,sans-serif}
+@media(max-width:850px){
+.layout{display:block;padding:10px}
+nav{top:0;display:flex;white-space:nowrap;margin-bottom:10px;padding:4px}
+main{scroll-padding-top:60px}
+header{padding:0 10px;gap:10px}
+strong{font-size:14px;padding-right:10px}
+}
+</style>
 </head>
 <body>
-  <div id="app"></div>
-  <div id="modal-root"></div>
-  <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
-  <script src="app.js?v=20261214-1"></script>
+<header><strong>模板配置</strong><a href="#prototype">交互原型</a><a href="#prd" id="docLink">PRD 说明</a></header>
+<iframe title="模板配置交互原型" src="prototype.html"></iframe>
+<main hidden>
+<div class="layout">
+<nav aria-label="PRD 章节">
+<a href="#prd">需求概览</a>
+<a href="#chapter-1">01 模板配置主页面</a>
+<a href="#chapter-2">02 新增／编辑目录弹窗</a>
+<a href="#chapter-3">03 新增／编辑模板弹窗</a>
+<a href="#chapter-4">04 适用项目选择弹窗</a>
+<a href="#chapter-5">05 任务模板配置及预览</a>
+<a href="#chapter-6">06 Word模板配置及预览</a>
+<a href="#chapter-7">07 测试导出页面</a>
+<a href="#chapter-8">08 模板启用／冲突确认弹窗</a>
+<a href="#chapter-9">09 复制、停用及删除确认</a>
+<a href="#chapter-10">10 项目端业务调用及无模板提示</a>
+<a href="#notes">交互定稿说明</a>
+<a href="#export">附表 · Word 导出规则</a>
+</nav>
+<article>
+<section id="prd"><h2>智慧监理系统｜模板配置产品需求文档</h2>
+<small>V1.2 交互定稿版　·　2026 年 12 月 14 日补充所属省份筛选</small>
+<p>入口：企业级工作台—工程管理—配置—模板配置。采用一级目录与版本列表左右布局；复用现有表单设计、前端渲染、WPS在线编辑和Word导出能力，不改变既有审批流程。</p>
+<p>主流程：新增记录（名称、Word文件、项目范围、备注）→ 配置任务模板 → WPS配置占位符 → 可选测试导出 → 启用校验与冲突确认 → 项目调用。</p>
+</section>
+<section id="chapter-1"><h2>01 模板配置主页面</h2>
+<h3>1.1 页面数据</h3>
+<p>左侧一级模板目录，右侧当前目录版本列表。字段：序号、模板编号、模板名称、模板版本、任务模板、Word模板、适用项目、状态、备注、启用时间、操作。创建人、创建时间在详情信息展示。适用项目显示“全部项目”或“N个项目”，点击查看。主表严格保留上述11列；超出内容区时仅表格容器横向滚动，页面外壳不横向溢出。</p>
+<h3>1.2 页面权限</h3>
+<p>企业级配置权限控制入口与各操作；未授权不可操作。已启用、已停用版本的任务及Word内容只读；三种状态均可预览、复制、测试导出、编辑项目范围和备注。</p>
+<h3>1.3 页面操作</h3>
+<p>新增打开03；目录标题右侧⋮提供新增目录；悬停目录右侧⋮提供编辑、删除。切换目录刷新右侧列表。</p>
+<h3>1.4 列表操作</h3>
+<p>任务模板、Word模板列：未启用显示“配置（未配置）”或“配置（已配）”，按内容提供预览；已启用、已停用仅预览。操作列常驻编辑、启用/停用；更多包含测试导出、复制、删除（仅未启用）。</p>
+<h3>1.5 查询</h3>
+<p>关键词按模板编号/名称搜索，状态筛选，查询、重置；默认版本倒序，分页规格沿用系统。</p>
+<h3>1.6 特殊说明</h3>
+<p>不单设配置状态列。任务至少一个有效字段且保存为已配；Word完成配置、保存且校验通过为已配；更换附件或字段变更导致映射失效时恢复未配置。状态为未启用、已启用、已停用。编号为目录名称拼音首字母大写组合＋“-”＋三位流水号，例如JLRZ-001；按目录递增，超过999自然扩位，新增与复制均生成，不可修改、不回收。版本按目录独立递增V1、V2…，删除不复用。目录改名不改历史编号，新编号使用新前缀、流水继续；前缀碰撞需唯一性校验，冲突处理方式待研发确定。</p>
+</section>
+<section id="chapter-2"><h2>02 新增／编辑目录弹窗</h2>
+<h3>2.1 页面数据</h3>
+<p>目录名称（必填、不重复）、关联菜单（必填）、排序（必填正整数，默认最大值加1）。编辑回显。本期目录列表预置并保留“监理日志”“旁站记录”两个一级目录。</p>
+<h3>2.2 页面权限</h3>
+<p>仅目录维护权限人员可操作；存在任意模板记录时关联菜单置灰、禁止删除，名称和排序仍可修改。</p>
+<h3>2.3 页面操作</h3>
+<p>保存校验必填、名称唯一、关联菜单唯一；取消不保存。删除须确认，无记录才可删除；存在记录提示“当前目录下存在模板记录，不允许删除。”</p>
+<h3>2.4 列表操作</h3>
+<p>无独立列表；目录按排序升序显示。</p>
+<h3>2.5 查询</h3>
+<p>关联菜单枚举仅保留“监理日记”“旁站记录”。新增时排除其他目录已关联菜单，编辑时保留当前菜单；当前映射为“监理日志→监理日记”“旁站记录→旁站记录”。</p>
+<h3>2.6 特殊说明</h3>
+<p>一对一关联，仅一级目录。本期目录和关联菜单范围以已确认枚举为准；后续新增业务菜单须先完成模板引擎研发对接，再扩展枚举。</p>
+</section>
+<section id="chapter-3"><h2>03 新增／编辑模板弹窗</h2>
+<h3>3.1 页面数据</h3>
+<p>模板名称（必填）、Word模板文件（必传一份Word文件）、适用项目（必选：全部项目/指定项目）、备注（选填）。编辑回显文件与已选项目。编号、版本、创建人及时间自动生成。</p>
+<h3>3.2 页面权限</h3>
+<p>未启用可修改全部字段；已启用、已停用仅可改适用项目及备注，名称与Word附件置灰。</p>
+<h3>3.3 页面操作</h3>
+<p>新增保存后生成未启用记录；选择项目进入04。编辑保存不产生新版本。取消不保存；更换文件二次确认。</p>
+<h3>3.4 列表操作</h3>
+<p>上传、移除/更换单个Word附件；点击已选项目数量查看项目。</p>
+<h3>3.5 查询</h3>
+<p>本弹窗无独立查询。</p>
+<h3>3.6 特殊说明</h3>
+<p>重新上传成功后覆盖原Word文件，清空原占位符配置并标记未配置，需重新进行WPS配置；任务模板字段及其占位符不变。取消或上传失败保留原文件和配置。新文件自带占位符的清除机制需联调确认；文件格式和大小限制沿用系统，不新增硬性限制。全部项目包含未来新增项目。</p>
+</section>
+<section id="chapter-4"><h2>04 适用项目选择弹窗</h2>
+<h3>4.1 页面数据</h3>
+<p>选择态单列表字段为复选框、项目名称、所属省份、工程类型、项目总监、工程状态；只读查看态首列显示序号，其余字段一致。页面显示已选数量和分页；只读查看时仅显示当前范围内的项目。</p>
+<h3>4.2 页面权限</h3>
+<p>从03进入时允许选择；从主列表适用项目进入时只读查看。</p>
+<h3>4.3 页面操作</h3>
+<p>确定回填选择结果；取消保留原值。指定项目至少选一个才可作为有效启用范围。</p>
+<h3>4.4 列表操作</h3>
+<p>单项勾选、当前页全选、全选筛选结果（跨页）、清空；切换省份、调整筛选条件和翻页均保留已勾选项目。单项勾选或取消仅局部更新当前行、已选数量及表头全选／半选状态，不重新渲染整个弹窗，避免画面闪烁。</p>
+<h3>4.5 查询</h3>
+<p>选择和查看项目时，所属省份默认显示“全部”，可与工程类型、项目名称（模糊匹配）组合查询。点击“查询”从第 1 页显示结果。重置清除筛选条件并保留勾选。选择时支持“仅看已选”。工程状态仅供展示。</p>
+<h3>4.6 特殊说明</h3>
+<p>快速全选只纳入现有项目，不等同“全部项目”。允许选择其他启用版本已关联项目，启用或已启用范围保存时统一进行冲突确认。</p>
+</section>
+<section id="chapter-5"><h2>05 任务模板配置及预览</h2>
+<h3>5.1 页面数据</h3>
+<p>三栏：左侧13种组件，中间固定单列设计区，右侧字段属性。通用属性：字段名称（必填）、字段类型（组件确定）、占位符（自动生成不可修改、可复制）、是否必填（默认否）、填写说明。</p>
+<h3>5.2 页面权限</h3>
+<p>未启用可配置；已启用、已停用仅预览。所有字段管理员自定义，不自动带入系统字段。</p>
+<h3>5.3 页面操作</h3>
+<p>添加字段、选择字段、拖拽排序、删除、修改属性、复制占位符、预览、保存、返回；保存更新本版本。预览复用现有前端渲染，不生成业务数据。</p>
+<h3>5.4 列表操作</h3>
+<p>明细表格列可配置、排序，允许其他12种组件，不支持嵌套；业务填写时可新增、删除行。</p>
+<h3>5.5 查询</h3>
+<p>无新增查询要求；沿用现有设计器。</p>
+<h3>5.6 特殊说明</h3>
+<p>复制模板时完整继承任务字段、属性、顺序及占位符；复制后可独立新增、删除、调整名称及属性、排序，不影响来源版本。原字段占位符不变；新增生成新占位符，删除不复用。删除字段造成Word引用失效时，Word变未配置。配置页仅单列，实际业务布局由前端现有规范渲染。</p>
+</section>
+<section id="chapter-6"><h2>06 Word模板配置及预览</h2>
+<h3>6.1 页面数据</h3>
+<p>页面仅保留左右两栏：左侧约25%展示当前版本任务字段名称、类型、占位符、复制按钮和字段名称搜索，按字段顺序排列，明细表格可展开列字段；右侧约75%加载当前Word文件的WPS在线编辑。不显示已关联数量、页签、全量关联率或占位符配置结果面板。</p>
+<h3>6.2 页面权限</h3>
+<p>未启用支持完整WPS在线编辑；已启用、已停用只读预览，不允许修改或更换文件。</p>
+<h3>6.3 页面操作</h3>
+<p>复制字段占位符，粘贴至WPS文档对应位置；复用WPS文本、字体、段落、表格、页眉页脚等能力。保存更新当前文件并校验，不生成新版本。返回、预览沿用系统。</p>
+<h3>6.4 列表操作</h3>
+<p>左侧字段只读，不支持新增、删除或调整任务字段；使用复制图标复制完整占位符，不使用加号表达复制。Word配置页不提供重新上传或更换附件入口，更换附件仅从主列表编辑弹窗进入。</p>
+<h3>6.5 查询</h3>
+<p>按字段名称搜索。</p>
+<h3>6.6 特殊说明</h3>
+<p>Word引用的占位符必须匹配任务字段；不匹配提示具体占位符，禁止启用。任务字段允许不参与导出，同一占位符可重复引用。示例${field_001}，实际语法及明细循环标记以现有导出引擎为准。WPS保存回传后再校验；原文件替换后须重新配置。</p>
+</section>
+<section id="chapter-7"><h2>07 测试导出页面</h2>
+<h3>7.1 页面数据</h3>
+<p>显示模板名称、版本、测试提示及由当前任务模板动态渲染的模拟填写表单。</p>
+<h3>7.2 页面权限</h3>
+<p>三种模板状态均可进入，成功导出须配置有效。</p>
+<h3>7.3 页面操作</h3>
+<p>填写模拟数据，按任务字段必填及属性校验，点击测试导出生成Word文件；关闭退出。</p>
+<h3>7.4 列表操作</h3>
+<p>明细表格按现有组件增加、删除行；附件、图片、签名复用已有组件。</p>
+<h3>7.5 查询</h3>
+<p>无查询。</p>
+<h3>7.6 特殊说明</h3>
+<p>不生成正式业务记录、不进入台账、不触发审批、不修改模板状态及范围；不是启用前置条件。导出规则见附表。</p>
+</section>
+<section id="chapter-8"><h2>08 模板启用／冲突确认弹窗</h2>
+<h3>8.1 页面数据</h3>
+<p>展示冲突项目名称、原模板版本、目标版本；全部项目冲突展示新旧通用版本及替换说明。</p>
+<h3>8.2 页面权限</h3>
+<p>仅具备启停权限人员可操作；未启用或已停用可启用，已启用可停用。</p>
+<h3>8.3 页面操作</h3>
+<p>启用前校验基础必填、有效任务字段、有效Word文件、已完成Word配置、占位符有效性、有效范围；失败提示原因。冲突时二次确认，取消不改变任何数据。</p>
+<h3>8.4 列表操作</h3>
+<p>指定项目冲突时自动从原版本移除冲突项目并关联目标版本；旧指定模板无剩余项目自动停用。新全部项目模板启用时停用旧通用模板，不影响指定项目模板。</p>
+<h3>8.5 查询</h3>
+<p>无查询要求。</p>
+<h3>8.6 特殊说明</h3>
+<p>同目录仅一个启用的全部项目模板，启用的指定项目模板之间不能重叠。已启用版本修改范围同样执行冲突规则，调整需一致性提交。历史记录不受影响。重新启用同样校验。</p>
+</section>
+<section id="chapter-9"><h2>09 复制、停用及删除确认</h2>
+<h3>9.1 页面数据</h3>
+<p>展示当前模板编号、名称、版本及操作影响。复制生成新编号、新版本、创建人、创建时间，启用时间为空，状态未启用。</p>
+<h3>9.2 页面权限</h3>
+<p>三种状态均可复制；仅已启用可停用；仅从未启用可删除。</p>
+<h3>9.3 页面操作</h3>
+<p>复制继承名称、任务字段及属性、占位符、Word文件及其中占位符、适用项目、备注；生成独立记录。停用和删除进行确认；取消不改变数据。</p>
+<h3>9.4 列表操作</h3>
+<p>复制成功刷新列表，配置状态按复制内容实际有效性判断。复制后的字段、Word文件均可独立调整。</p>
+<h3>9.5 查询</h3>
+<p>无查询。</p>
+<h3>9.6 特殊说明</h3>
+<p>曾经启用的版本永久锁定内容且禁止删除。停用不影响历史记录；项目新增时重新匹配可用模板。</p>
+</section>
+<section id="chapter-10"><h2>10 项目端业务调用及无模板提示</h2>
+<h3>10.1 页面数据</h3>
+<p>当前业务菜单、当前项目、匹配模板版本及动态任务表单。</p>
+<h3>10.2 页面权限</h3>
+<p>沿用项目端既有业务权限及审批、编辑规则。</p>
+<h3>10.3 页面操作</h3>
+<p>新增时优先匹配已启用指定项目模板，其次全部项目模板；无可用模板禁止新增，提示“当前项目暂无可用的××模板，请联系企业管理员完成模板配置并启用后，再进行操作。”</p>
+<h3>10.4 列表操作</h3>
+<p>历史记录查看、允许的编辑及导出始终调用原关联模板版本。</p>
+<h3>10.5 查询</h3>
+<p>业务查询沿用原模块，不新增查询。</p>
+<h3>10.6 特殊说明</h3>
+<p>模板范围变更、停用及新版本不影响历史业务记录；不建设默认表单，不改变现有审批流程。</p>
+</section>
+<section id="notes"><h2>交互定稿说明</h2>
+<h3>页面适配与表格</h3>
+<p>建议按1920×1080桌面工作台适配。窄屏下维持原顶部导航、左侧菜单和内容区边界；主表通过内容区底部横向滚动查看完整11列，不扩大页面整体宽度。</p>
+<h3>目录与关联菜单</h3>
+<p>本期目录仅保留“监理日志”“旁站记录”，关联菜单枚举仅保留“监理日记”“旁站记录”，执行一对一关联和唯一性校验。目录存在模板记录时，关联菜单置灰且不可删除目录。</p>
+<h3>项目选择交互</h3>
+<p>项目选择列表展示项目名称、所属省份、工程类型、项目总监、工程状态；选择态提供复选框，只读查看态提供序号。勾选采用局部状态更新，不刷新整个弹窗；筛选、翻页及仅看已选均保留跨页选择。支持按所属省份、工程类型和项目名称组合查询，不增加项目状态筛选。</p>
+<h3>原型与接口边界</h3>
+<p>交互原型使用演示数据和前端状态模拟流程。WPS在线编辑、真实Word生成、后台权限和接口均为待接入能力，不伪装为已实现；原型不新增低代码设计器或审批功能。</p>
+</section>
+<section id="export"><h2>附表｜组件属性与Word导出规则</h2>
+<div class="scroll"><table><tr><th>组件</th><th>专属属性</th><th>导出规则</th></tr>
+<tr><td>单行文本</td><td>默认值、最大字数</td><td>实际文本</td></tr>
+<tr><td>多行文本</td><td>默认值、最大字数</td><td>实际文本，保留换行</td></tr>
+<tr><td>数字</td><td>默认值、最小/最大值、小数位数、单位</td><td>按精度和单位输出</td></tr>
+<tr><td>单选</td><td>选项、默认选项</td><td>选项名称</td></tr>
+<tr><td>多选</td><td>选项、默认选项</td><td>选项名称以顿号分隔</td></tr>
+<tr><td>下拉选择</td><td>选项、默认选项</td><td>选项名称</td></tr>
+<tr><td>日期</td><td>日期格式、默认值</td><td>按格式输出</td></tr>
+<tr><td>日期时间</td><td>日期时间格式、默认值</td><td>按格式输出</td></tr>
+<tr><td>时间</td><td>时间格式、默认值</td><td>按格式输出</td></tr>
+<tr><td>图片</td><td>最大上传数量</td><td>嵌入图片，按预设区域等比缩放</td></tr>
+<tr><td>附件</td><td>最大上传数量、允许文件格式</td><td>文件名称，不嵌入附件</td></tr>
+<tr><td>手写签名</td><td>无</td><td>以图片嵌入</td></tr>
+<tr><td>明细表格</td><td>列配置、排序</td><td>按实际数据动态扩行</td></tr></table></div>
+<p>通用导出：未填写非必填字段替换为空白；重复占位符全部替换；继承原位置字体、字号、颜色及段落格式，明细行继承边框、字体及对齐方式。选项支持新增、删除、排序。</p>
+<p>联调事项：现有WPS接口与保存回传、占位符解析及循环语法、图片及明细导出、换文件清空机制、编号碰撞策略、项目冲突原子性及历史版本隔离。上述能力尚未实际联调；原型为静态设计参考。</p>
+</section>
+</article>
+</div>
+</main>
+<script>
+const frame=document.querySelector('iframe'), main=document.querySelector('main');
+const sections=[...document.querySelectorAll('section')], links=[...document.querySelectorAll('nav a')];
+let last=0;
+function highlight(i){
+  last=i;
+  links.forEach((a,n)=>n===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+  const nav=links[i].parentElement;
+  if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=links[i].offsetLeft-12;
+}
+function show(){
+  const resume=location.hash==='#docs';
+  const i=resume?last:links.findIndex(a=>a.hash===location.hash);
+  frame.hidden=i>=0;
+  main.hidden=i<0;
+  document.querySelectorAll('header a').forEach((a,n)=>n===Number(i>=0)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(i>=0){
+    if(!resume)sections[i].scrollIntoView();
+    document.querySelector('#docLink').hash='#docs';
+    highlight(i);
+  }
+}
+main.addEventListener('scroll',()=>{
+  if(main.hidden)return;
+  const y=main.getBoundingClientRect().top+parseFloat(getComputedStyle(main).scrollPaddingTop)+8;
+  const i=main.scrollTop+main.clientHeight>=main.scrollHeight-1?sections.length-1:sections.filter(s=>s.getBoundingClientRect().top<=y).length-1;
+  if(i>=0&&i!==last)highlight(i);
+});
+window.addEventListener('hashchange',show);
+show();
+</script>
 </body>
 </html>

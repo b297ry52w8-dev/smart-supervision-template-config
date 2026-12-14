@@ -14,7 +14,7 @@
 
 ## 查看交互原型
 
-本地打开 `template-config-prototype/index.html` 即可使用。原型采用演示数据和前端状态模拟流程；WPS、真实 Word 生成、后台权限及接口均为模拟接入点。
+本地打开 `template-config-prototype/index.html` 即可切换交互原型和 [PRD 说明](https://b297ry52w8-dev.github.io/smart-supervision-template-config/#prd)。网页版第 04 章已纳入省份筛选，Word 保留 V1.2 定稿内容。原型采用演示数据和前端状态模拟流程，WPS、真实 Word 生成、后台权限及接口均为模拟接入点。
 
 
 ## 开发参考顺序
