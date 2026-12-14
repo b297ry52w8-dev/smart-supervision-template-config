@@ -1,0 +1,84 @@
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const root = path.resolve(__dirname, '..');
+const slots = {app:{innerHTML:''}, 'modal-root':{innerHTML:''}, 'toast-root':{innerHTML:''}};
+const document = {
+  getElementById(id){ return slots[id] || (slots[id] = {innerHTML:''}); },
+  querySelector(){ return null; },
+  querySelectorAll(){ return []; },
+  addEventListener(){},
+  createElement(){ return {className:'',innerHTML:'',style:{},appendChild(){}}; },
+  body:{appendChild(){}}
+};
+const context = vm.createContext({
+  console, document, window:{innerWidth:1920,innerHeight:1080}, navigator:{},
+  setTimeout(){ return 0; }, clearTimeout(){}, Date, Math, Set
+});
+const source = fs.readFileSync(path.join(root, 'app.js'), 'utf8') +
+  '\n;globalThis.__test={state,COMPONENTS,makePrefix,renderMain,renderTaskDesigner,renderWordConfig,renderTestExport,renderProjectCall,validateForEnable,getScopeConflicts,applyConflict,copyTemplate,deleteField,matchTemplate};';
+vm.runInContext(source, context, {filename:'app.js'});
+
+const t = context.__test;
+function assert(value, message){ if(!value) throw new Error(message); }
+
+assert(slots.app.innerHTML.includes('模板配置'), '主页面未渲染');
+assert(slots.app.innerHTML.includes('JLRZ-006'), '演示编号缺失');
+assert(!slots.app.innerHTML.includes('任务模板状态'), '不得出现独立任务模板状态列');
+assert(!slots.app.innerHTML.includes('Word模板状态'), '不得出现独立Word模板状态列');
+assert((slots.app.innerHTML.match(/<th>/g) || []).length === 11, '主表必须严格为11列');
+assert(t.COMPONENTS.length === 13, '任务模板组件必须严格为13种');
+assert(!t.COMPONENTS.some(x => ['人员选择','项目选择','分组标题','说明信息'].includes(x[1])), '出现PRD未确认组件');
+assert(t.makePrefix('监理日志') === 'JLRZ', '目录拼音首字母前缀错误');
+t.state.authorized = false;
+assert(!t.renderMain().includes('data-action="dir-menu"'), '未授权账号不应显示目录维护操作');
+t.state.authorized = true;
+t.state.activeTemplateId = 't3';
+assert(t.renderTaskDesigner().includes('组件库（13种）'), '任务模板配置页渲染失败');
+assert(t.renderWordConfig().includes('word-grid'), 'Word左右两栏配置页渲染失败');
+assert(t.renderTestExport().includes('导出测试Word'), '测试导出页渲染失败');
+assert(t.renderProjectCall().includes('项目端模板匹配'), '项目端调用页渲染失败');
+
+const draft = t.state.templates.find(x => x.id === 't3');
+const conflicts = t.getScopeConflicts(draft, draft.scope, draft.projectIds);
+assert(conflicts.length === 2, '指定项目冲突检测错误');
+t.state.modal = {type:'enable-conflict', id:'t3', conflicts, mode:'enable'};
+t.applyConflict();
+assert(t.state.templates.find(x => x.id === 't5').status === 'stopped', '旧指定模板无项目后应自动停用');
+assert(t.state.templates.find(x => x.id === 't3').status === 'active', '目标模板应启用');
+
+t.copyTemplate('t6');
+const copied = t.state.templates.find(x => x.number === 'JLRZ-007');
+assert(copied && copied.version === 7 && copied.status === 'draft', '复制编号、版本或状态不正确');
+assert(new Set(t.state.templates.filter(x => x.dirId === 'd1').map(x => x.version)).size === t.state.templates.filter(x => x.dirId === 'd1').length, '同目录版本号不得重复');
+
+t.state.activeTemplateId = copied.id;
+const refId = copied.fields.find(x => x.wordRefs).id;
+t.deleteField(refId);
+assert(copied.wordConfigured === false, '删除Word引用字段后应恢复未配置');
+assert(copied.taskConfigured === false, '任务字段变更后任务模板应立即恢复未配置');
+const detail = copied.fields.find(x => x.type === 'detail');
+const detailToken = detail.columns[0].id;
+copied.wordConfigured = true;
+copied.wordHtml = `<p>\${${detailToken}}</p>`;
+t.deleteField(detail.id);
+assert(copied.wordConfigured === false && copied.wordUnknown.includes(`\${${detailToken}}`), '删除明细父字段应识别列占位符失效');
+const badSelect = copied.fields.find(x => x.type === 'select');
+if (badSelect) badSelect.options = [];
+copied.taskConfigured = true;
+assert(t.validateForEnable(copied).some(x => x.includes('至少需要一个选项')), '启用时必须动态复核任务字段有效性');
+
+const invalid = t.state.templates.find(x => x.id === 't2');
+assert(t.validateForEnable(invalid).length >= 2, '启用前应校验任务与Word配置');
+const generalConflicts = t.getScopeConflicts(invalid, 'all', []);
+assert(generalConflicts.length === 1 && generalConflicts[0].template.id === 't6', '通用模板冲突检测错误');
+t.state.modal = {type:'enable-conflict', id:'t2', conflicts:generalConflicts, mode:'enable'};
+t.applyConflict();
+assert(t.state.templates.find(x => x.id === 't6').status === 'stopped', '新通用模板启用后旧通用模板应停用');
+assert(t.state.templates.find(x => x.id === 't3').status === 'active', '通用模板替换不应影响指定项目模板');
+
+assert(t.matchTemplate('d1','p01')?.id === 't3', '指定项目模板应优先匹配');
+assert(t.matchTemplate('d2','p01') === null, '无模板目录应返回空匹配');
+
+console.log('smoke: ok');
