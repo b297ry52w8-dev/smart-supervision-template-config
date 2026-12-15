@@ -41,10 +41,9 @@ const initialState = () => ({
   view:'main', selectedDir:'d1', authorized:true, keyword:'', statusFilter:'', modal:null, menu:null,
   directories:[
     {id:'d1',name:'监理日志',menu:'监理日志',sort:1,prefix:'JLRZ'},
-    {id:'d2',name:'监理日记',menu:'监理日记',sort:2,prefix:'JLRJ'},
-    {id:'d3',name:'旁站记录',menu:'旁站记录',sort:3,prefix:'PZJL'}
+    {id:'d3',name:'旁站记录',menu:'旁站记录',sort:2,prefix:'PZJL'}
   ],
-  counters:{d1:{serial:6,version:6},d2:{serial:0,version:0},d3:{serial:0,version:0}},
+  counters:{d1:{serial:6,version:6},d3:{serial:0,version:0}},
   templates:[
     {id:'t6',dirId:'d1',number:'JLRZ-006',name:'监理日志（通用版）',version:6,status:'active',scope:'all',projectIds:[],remark:'房建、市政等项目通用模板',enabledAt:'2026-12-07 16:07:37',creator:'企业管理员',createdAt:'2026-12-07 10:12:06',file:'监理日志通用模板.docx',taskConfigured:true,wordConfigured:true,wordUnknown:[],fields:cloneFields(),wordHtml:'',wasEnabled:true},
     {id:'t5',dirId:'d1',number:'JLRZ-005',name:'监理日志（铁路专项）',version:5,status:'active',scope:'specified',projectIds:['p01','p02'],remark:'铁路工程专项版本',enabledAt:'2026-11-18 14:56:44',creator:'企业管理员',createdAt:'2026-11-16 09:20:18',file:'铁路监理日志模板.docx',taskConfigured:true,wordConfigured:true,wordUnknown:[],fields:cloneFields(),wordHtml:'',wasEnabled:true},
@@ -129,7 +128,7 @@ function renderMain(){
   return `<div class="crumb">工程管理<span>›</span>配置<span>›</span>模板配置</div>
   <div class="page-head"><h1 class="page-title">模板配置</h1><div class="page-meta"><span class="sim-badge">前端模拟：WPS、Word、权限及接口待接入</span>${btn('项目调用演示','project-demo',{icon:'eye'})}</div></div>
   <div class="config-layout">
-    <section class="panel catalog"><div class="catalog-head">模板目录</div><div class="catalog-list">${state.directories.map(d=>`<button class="catalog-item ${d.id===state.selectedDir?'active':''}" data-action="dir-select" data-id="${d.id}"><span>${esc(d.name)}</span></button>`).join('')}</div></section>
+    <section class="panel catalog"><div class="catalog-head">模板目录${state.authorized?`<button class="kebab" data-action="dir-add" title="新增目录">${icon('more')}</button>`:''}</div><div class="catalog-list">${state.directories.sort((a,b)=>a.sort-b.sort).map(d=>`<button class="catalog-item ${d.id===state.selectedDir?'active':''}" data-action="dir-select" data-id="${d.id}"><span>${esc(d.name)}</span>${state.authorized?`<span class="item-kebab" data-action="dir-menu" data-id="${d.id}">${icon('more')}</span>`:''}</button>`).join('')}</div></section>
     <section class="panel template-pane"><div class="list-head">${esc(dir.name)}模板</div><div class="list-body">
       <div class="querybar">${btn('新增','template-add',{kind:'primary',icon:'plus',disabled:!state.authorized})}<input class="control keyword" id="keyword" value="${esc(state.keyword)}" placeholder="请输入模板编号或名称"><select class="select status-filter" id="statusFilter"><option value="">全部状态</option><option value="draft" ${state.statusFilter==='draft'?'selected':''}>未启用</option><option value="active" ${state.statusFilter==='active'?'selected':''}>已启用</option><option value="stopped" ${state.statusFilter==='stopped'?'selected':''}>已停用</option></select>${btn('查询','query',{kind:'primary',icon:'search'})}${btn('重置','query-reset',{icon:'reset'})}<div class="permission-switch"><span>${state.authorized?'企业配置权限：已授权':'企业配置权限：未授权'}</span><button class="switch ${state.authorized?'on':''}" data-action="permission-toggle" aria-label="切换演示权限"></button></div></div>
       <div class="table-wrap"><table class="data-table"><colgroup><col style="width:54px"><col style="width:100px"><col style="width:172px"><col style="width:78px"><col style="width:132px"><col style="width:132px"><col style="width:98px"><col style="width:90px"><col style="width:190px"><col style="width:146px"><col style="width:170px"></colgroup><thead><tr><th>序号</th><th>模板编号</th><th>模板名称</th><th>模板版本</th><th>任务模板</th><th>Word模板</th><th>适用项目</th><th>状态</th><th>备注</th><th>启用时间</th><th>操作</th></tr></thead><tbody>${rows.length?rows.map((t,i)=>renderTemplateRow(t,i+1)).join(''):`<tr><td colspan="11" style="height:200px;color:var(--muted)">当前目录暂无模板记录</td></tr>`}</tbody></table></div>
@@ -152,7 +151,9 @@ function modalShell(title,body,foot,cls=''){return `<div class="overlay" data-ac
 function renderModal(){
   const root=document.getElementById('modal-root'),m=state.modal;
   if(!m){root.innerHTML='';return}
-  if(m.type==='template') root.innerHTML=renderTemplateModal(m);
+  if(m.type==='directory') root.innerHTML=renderDirectoryModal(m);
+  else if(m.type==='dir-delete') root.innerHTML=renderDirDelete(m);
+  else if(m.type==='template') root.innerHTML=renderTemplateModal(m);
   else if(m.type==='file-confirm') root.innerHTML=renderFileConfirm(m);
   else if(m.type==='projects') root.innerHTML=renderProjectsModal(m);
   else if(m.type==='confirm') root.innerHTML=renderConfirmModal(m);
@@ -162,7 +163,31 @@ function renderModal(){
   enhanceInteractive(root);
 }
 
+function renderDirectoryModal(m){
+  const d=m.id?state.directories.find(x=>x.id===m.id):null,hasRecords=d&&state.templates.some(x=>x.dirId===d.id);
+  const menus=['监理日志','监理日记','旁站记录'];
+  return modalShell(d?'编辑目录':'新增目录',`<div class="form-stack">
+    <div class="field"><label><span class="required">*</span>目录名称</label><input class="control" id="dirName" value="${esc(d?.name||'')}" placeholder="请输入目录名称"></div>
+    <div class="field"><label><span class="required">*</span>关联菜单</label><select class="select" id="dirMenu" ${hasRecords?'disabled':''}><option value="">请选择关联菜单</option>${menus.filter(x=>!state.directories.some(y=>y.menu===x&&y.id!==d?.id)).map(x=>`<option ${d?.menu===x?'selected':''}>${esc(x)}</option>`).join('')}</select>${hasRecords?'<div class="help">当前目录存在模板记录，关联菜单不可修改。</div>':''}</div>
+    <div class="field"><label><span class="required">*</span>排序</label><input class="control" id="dirSort" type="number" min="1" step="1" value="${d?.sort||Math.max(...state.directories.map(x=>x.sort))+1}"></div>
+    <div class="info">仅支持一级目录；关联菜单须与目录一对一。未接入模板引擎的业务菜单仍需研发对接。</div>
+  </div>`,`${btn('取消','modal-close')}${btn('保存','dir-save',{kind:'primary',id:d?.id})}`)
+}
+function saveDirectory(id){
+  const name=$('#dirName').value.trim(),menu=$('#dirMenu').value,sort=Number($('#dirSort').value),d=id?state.directories.find(x=>x.id===id):null;
+  if(!name||!menu||!Number.isInteger(sort)||sort<1)return toast('请完整填写目录名称、关联菜单和正整数排序。','error');
+  if(state.directories.some(x=>x.name===name&&x.id!==id))return toast('目录名称已存在，请更换。','error');
+  if(state.directories.some(x=>x.menu===menu&&x.id!==id))return toast('该关联菜单已被其他目录使用。','error');
+  if(d){const newPrefix=makePrefix(name);if(name!==d.name&&state.directories.some(x=>x.prefix===newPrefix&&x.id!==id))return toast('新目录前缀与现有目录冲突；冲突处理策略待研发确定。','error');d.name=name;d.prefix=newPrefix;d.sort=sort;if(!state.templates.some(x=>x.dirId===id))d.menu=menu;toast('目录已更新；历史模板编号不变，后续编号使用新前缀并继续流水。')}
+  else{
+    const newId='d'+(Math.max(...state.directories.map(x=>Number(x.id.slice(1))))+1);const prefix=makePrefix(name);
+    if(state.directories.some(x=>x.prefix===prefix))return toast('目录前缀发生碰撞；处理策略待研发确认，请暂用其他名称。','error');
+    state.directories.push({id:newId,name,menu,sort,prefix});state.counters[newId]={serial:0,version:0};state.selectedDir=newId;toast('目录已新增。')
+  }
+  closeModal();render()
+}
 function makePrefix(name){const bounds=[['A','阿'],['B','八'],['C','嚓'],['D','咑'],['E','妸'],['F','发'],['G','旮'],['H','哈'],['J','讥'],['K','咔'],['L','垃'],['M','妈'],['N','拏'],['O','噢'],['P','妑'],['Q','七'],['R','呥'],['S','仨'],['T','他'],['W','屲'],['X','夕'],['Y','丫'],['Z','帀']];return [...name].filter(c=>/[\u3400-\u9fffA-Za-z0-9]/.test(c)).map(c=>{if(/[A-Za-z]/.test(c))return c.toUpperCase();if(/[0-9]/.test(c))return c;for(let i=bounds.length-1;i>=0;i--)if(c.localeCompare(bounds[i][1],'zh-CN-u-co-pinyin')>=0)return bounds[i][0];return 'X'}).join('').slice(0,12)||'ML'}
+function renderDirDelete(m){const d=state.directories.find(x=>x.id===m.id),has=state.templates.some(x=>x.dirId===m.id);return modalShell('删除目录',has?`<div class="danger-note">当前目录下存在模板记录，不允许删除。</div>`:`<div class="alert">确定删除目录“${esc(d.name)}”吗？删除后不可恢复。</div>`,has?btn('知道了','modal-close'):btn('取消','modal-close')+btn('确认删除','dir-delete-confirm',{kind:'danger',id:d.id}))}
 
 function renderTemplateModal(m){
   const t=m.id?templateById(m.id):null,locked=t&&t.status!=='draft',draft=m.draft||{
@@ -333,16 +358,27 @@ function renderProjectCall(){
 
 function showFloatingMenu(anchor,html){document.querySelector('.more-menu')?.remove();const r=anchor.getBoundingClientRect(),menu=document.createElement('div');menu.className='more-menu';menu.innerHTML=html;menu.style.left=Math.min(r.left,window.innerWidth-140)+'px';menu.style.top=Math.min(r.bottom+4,window.innerHeight-170)+'px';document.body.appendChild(menu)}
 function showTemplateMore(anchor,id){const t=templateById(id);showFloatingMenu(anchor,`<button data-action="test-open" data-id="${id}">测试导出</button><button data-action="copy-open" data-id="${id}">复制</button>${t.status==='draft'?`<button class="danger" data-action="delete-open" data-id="${id}">删除</button>`:''}`)}
+function showDirectoryMenu(anchor,id){const has=state.templates.some(x=>x.dirId===id);showFloatingMenu(anchor,`<button data-action="template-add" data-id="${id}">新增模板</button><button data-action="dir-edit" data-id="${id}">编辑目录</button><button class="danger" data-action="dir-delete-open" data-id="${id}" ${has?'title="存在模板时不可删除"':''}>删除目录</button>`)}
 
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-action]');if(!el){if(!e.target.closest('.more-menu'))document.querySelector('.more-menu')?.remove();return}
   const a=el.dataset.action,id=el.dataset.id;
-  if(a!=='more')document.querySelector('.more-menu')?.remove();
+  if(a!=='more'&&a!=='dir-menu')document.querySelector('.more-menu')?.remove();
   if(a==='dir-select'){state.selectedDir=id;state.keyword='';state.statusFilter='';render()}
+  else if(a==='dir-menu'){e.stopPropagation();if(!state.authorized)return toast('当前账号无目录维护权限。','error');showDirectoryMenu(el,id)}
+  else if(a==='dir-add'){if(!state.authorized)return toast('当前账号无目录维护权限。','error');openModal('directory')}
+  else if(a==='dir-edit'){if(!state.authorized)return toast('当前账号无目录维护权限。','error');openModal('directory',{id})}
+  else if(a==='dir-delete-open'){if(!state.authorized)return toast('当前账号无目录维护权限。','error');openModal('dir-delete',{id})}
+  else if(a==='dir-save'){if(!state.authorized)return toast('当前账号无目录维护权限。','error');saveDirectory(id||null)}
+  else if(a==='dir-delete-confirm'){if(!state.authorized)return toast('当前账号无目录维护权限。','error');state.directories=state.directories.filter(x=>x.id!==id);state.selectedDir=state.directories[0].id;closeModal();render();toast('目录已删除。')}
   else if(a==='permission-toggle'){state.authorized=!state.authorized;render();toast(state.authorized?'已切换为企业配置管理员。':'已切换为未授权只读账号。','warn')}
   else if(a==='query'){state.keyword=$('#keyword').value.trim();state.statusFilter=$('#statusFilter').value;render()}
   else if(a==='query-reset'){state.keyword='';state.statusFilter='';render()}
-  else if(a==='template-add'){if(state.authorized)openModal('template');else toast('当前账号无新增权限。','error')}
+  else if(a==='template-add'){
+    if(!state.authorized)return toast('当前账号无新增权限。','error');
+    if(id){state.selectedDir=id;state.keyword='';state.statusFilter='';render()}
+    openModal('template');$('#tplName')?.focus()
+  }
   else if(a==='template-edit'){if(!state.authorized)return toast('当前账号无编辑权限。','error');openModal('template',{id})}
   else if(a==='template-save')saveTemplate(id||null)
   else if(a==='file-choose'){if(el.dataset.locked)return toast('当前版本内容已锁定。','warn');$('#wordFileInput')?.click()}
