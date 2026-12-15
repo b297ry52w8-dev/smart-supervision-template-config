@@ -2,7 +2,7 @@
 
 本仓库包含“工程管理—配置—模板配置”的完整交付材料，供产品、设计和开发联调查看。
 
-[在线体验原型](https://b297ry52w8-dev.github.io/smart-supervision-template-config/) · [下载定稿 PRD](./智慧监理_模板配置PRD_V1.3.docx) · [浏览高保真图](./高保真原型图/)
+[交互原型](https://b297ry52w8-dev.github.io/smart-supervision-template-config/prototype.html) · [在线 PRD](https://b297ry52w8-dev.github.io/smart-supervision-template-config/?view=prd) · [Markdown](./template-config-prototype/prd-v1.3.md) · [Word](./智慧监理_模板配置PRD_V1.3.docx) · [浏览高保真图](./高保真原型图/)
 
 在「项目调用演示」选择旁站记录和襄阳东站，点击新增，可从两个通用模板和两个指定模板中选择一个。监理日志按指定优先、通用兜底自动匹配。
 
