@@ -31,6 +31,11 @@ assert((slots.app.innerHTML.match(/<th>/g) || []).length === 11, '主表必须�
 assert(t.COMPONENTS.length === 13, '任务模板组件必须严格为13种');
 assert(!t.COMPONENTS.some(x => ['人员选择','项目选择','分组标题','说明信息'].includes(x[1])), '出现PRD未确认组件');
 assert(t.makePrefix('监理日志') === 'JLRZ', '目录拼音首字母前缀错误');
+assert(t.state.directories.map(d=>d.name).join(',')==='监理日志,监理日记,旁站记录','固定目录顺序错误');
+assert(!/data-action="dir-(add|menu|edit|delete)/.test(t.renderMain()),'固定目录不得提供维护操作');
+for(const d of t.state.directories){
+  assert(d.name===d.menu && t.state.counters[d.id] && d.prefix===t.makePrefix(d.name),'目录映射或编号错误');
+}
 t.state.authorized = false;
 assert(!t.renderMain().includes('data-action="dir-menu"'), '未授权账号不应显示目录维护操作');
 t.state.authorized = true;
