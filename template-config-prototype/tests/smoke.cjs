@@ -108,4 +108,21 @@ assert(/value="监理日志"\s+selected/.test(edit),'编辑应回显目录名称
 document.querySelector = selector=>({value:selector==='#dirName'?'监理日记':'3'});
 vm.runInContext('saveDirectory()',context);
 assert(t.state.directories.at(-1).name==='监理日记' && t.renderProjectCall().includes('监理日记'),'新增目录应可用于项目端');
+const matches=vm.runInContext('matchingTemplates',context);
+assert(matches('d1','p01').length===1 && matches('d1','p01')[0].scope==='specified','日志只使用指定模板');
+assert(matches('d1','p14')[0].scope==='all','日志未指定时使用通用模板');
+const diary=t.state.directories.find(d=>d.name==='监理日记');
+const station=t.state.templates.filter(x=>x.dirId==='d3');
+assert(matches(diary.id,'p01').length===0,'空目录不应返回其他目录的模板');
+t.state.templates.push(...station.map(x=>({...x,dirId:diary.id,id:'diary-'+x.id})));
+for(const id of ['d3',diary.id]){
+  const options=matches(id,'p01');
+  assert(options.length===4 && matches(id,'p02').length===2,'多模板应包含所有适用版本');
+  assert(!t.matchTemplate(id,'p01'),'多个模板时不得自动选择');
+  for(const x of options){
+    assert(t.getScopeConflicts(x,'all',[]).length===0 && t.getScopeConflicts(x,'specified',['p01']).length===0,'多模板范围重叠不应触发替换');
+  }
+  options.slice(1).forEach(x=>x.status='stopped');
+  assert(t.matchTemplate(id,'p01')===options[0],'只剩一个生效模板时应直接使用');
+}
 console.log('smoke: ok');
