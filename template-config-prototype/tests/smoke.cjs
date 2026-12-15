@@ -98,4 +98,14 @@ assert(results().length === 2 && !modal().includes('data-action="project-toggle"
 picker.province = '陕西省';
 assert(results().length === 0, '只读筛选不能超出当前范围');
 
+const form = vm.runInContext('renderDirectoryModal({})', context);
+assert(form.includes('<select class="select" id="dirName"') && !form.includes('关联菜单'), '目录名称应为下拉且无关联菜单');
+const options = [...form.matchAll(/<option value="([^"]+)"([^>]*)>/g)];
+assert(options.map(x=>x[1]).join(',')==='监理日记,监理日志,旁站记录','枚举顺序错误');
+assert(options.map(x=>x[2].includes('disabled')).join(',')==='false,true,true','已用名称应禁选');
+const edit = vm.runInContext("renderDirectoryModal({id:'d1'})", context);
+assert(/value="监理日志"\s+selected/.test(edit),'编辑应回显目录名称');
+document.querySelector = selector=>({value:selector==='#dirName'?'监理日记':'3'});
+vm.runInContext('saveDirectory()',context);
+assert(t.state.directories.at(-1).name==='监理日记' && t.renderProjectCall().includes('监理日记'),'新增目录应可用于项目端');
 console.log('smoke: ok');

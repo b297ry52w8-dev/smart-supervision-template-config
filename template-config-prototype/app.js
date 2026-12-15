@@ -40,8 +40,8 @@ function cloneFields(){return JSON.parse(JSON.stringify(baseFields()))}
 const initialState = () => ({
   view:'main', selectedDir:'d1', authorized:true, keyword:'', statusFilter:'', modal:null, menu:null,
   directories:[
-    {id:'d1',name:'监理日志',menu:'监理日志',sort:1,prefix:'JLRZ'},
-    {id:'d3',name:'旁站记录',menu:'旁站记录',sort:2,prefix:'PZJL'}
+    {id:'d1',name:'监理日志',sort:1,prefix:'JLRZ'},
+    {id:'d3',name:'旁站记录',sort:2,prefix:'PZJL'}
   ],
   counters:{d1:{serial:6,version:6},d3:{serial:0,version:0}},
   templates:[
@@ -163,26 +163,31 @@ function renderModal(){
   enhanceInteractive(root);
 }
 
+const DIRECTORY_NAMES=['监理日记','监理日志','旁站记录'];
 function renderDirectoryModal(m){
-  const d=m.id?state.directories.find(x=>x.id===m.id):null,hasRecords=d&&state.templates.some(x=>x.dirId===d.id);
-  const menus=['监理日志','监理日记','旁站记录'];
+  const d=state.directories.find(x=>x.id===m.id);
+  const used=new Set(state.directories.filter(x=>x.id!==m.id).map(x=>x.name));
   return modalShell(d?'编辑目录':'新增目录',`<div class="form-stack">
-    <div class="field"><label><span class="required">*</span>目录名称</label><input class="control" id="dirName" value="${esc(d?.name||'')}" placeholder="请输入目录名称"></div>
-    <div class="field"><label><span class="required">*</span>关联菜单</label><select class="select" id="dirMenu" ${hasRecords?'disabled':''}><option value="">请选择关联菜单</option>${menus.filter(x=>!state.directories.some(y=>y.menu===x&&y.id!==d?.id)).map(x=>`<option ${d?.menu===x?'selected':''}>${esc(x)}</option>`).join('')}</select>${hasRecords?'<div class="help">当前目录存在模板记录，关联菜单不可修改。</div>':''}</div>
+    <div class="field"><label for="dirName"><span class="required">*</span>目录名称</label>
+      <select class="select" id="dirName" required>
+        <option value="">请选择目录名称</option>
+        ${DIRECTORY_NAMES.map(name=>`<option value="${name}" ${used.has(name)?'disabled':''} ${d?.name===name?'selected':''}>${name}</option>`).join('')}
+      </select>
+      ${used.size===DIRECTORY_NAMES.length?'<div class="help">三个目录名称均已使用。</div>':''}
+    </div>
     <div class="field"><label><span class="required">*</span>排序</label><input class="control" id="dirSort" type="number" min="1" step="1" value="${d?.sort||Math.max(...state.directories.map(x=>x.sort))+1}"></div>
-    <div class="info">仅支持一级目录；关联菜单须与目录一对一。未接入模板引擎的业务菜单仍需研发对接。</div>
   </div>`,`${btn('取消','modal-close')}${btn('保存','dir-save',{kind:'primary',id:d?.id})}`)
 }
 function saveDirectory(id){
-  const name=$('#dirName').value.trim(),menu=$('#dirMenu').value,sort=Number($('#dirSort').value),d=id?state.directories.find(x=>x.id===id):null;
-  if(!name||!menu||!Number.isInteger(sort)||sort<1)return toast('请完整填写目录名称、关联菜单和正整数排序。','error');
+  const name=$('#dirName').value.trim(),sort=Number($('#dirSort').value),d=id?state.directories.find(x=>x.id===id):null;
+  if(!DIRECTORY_NAMES.includes(name))return toast('请选择目录名称。','error');
+  if(!Number.isInteger(sort)||sort<1)return toast('排序须为正整数。','error');
   if(state.directories.some(x=>x.name===name&&x.id!==id))return toast('目录名称已存在，请更换。','error');
-  if(state.directories.some(x=>x.menu===menu&&x.id!==id))return toast('该关联菜单已被其他目录使用。','error');
-  if(d){const newPrefix=makePrefix(name);if(name!==d.name&&state.directories.some(x=>x.prefix===newPrefix&&x.id!==id))return toast('新目录前缀与现有目录冲突；冲突处理策略待研发确定。','error');d.name=name;d.prefix=newPrefix;d.sort=sort;if(!state.templates.some(x=>x.dirId===id))d.menu=menu;toast('目录已更新；历史模板编号不变，后续编号使用新前缀并继续流水。')}
+  if(d){const newPrefix=makePrefix(name);if(name!==d.name&&state.directories.some(x=>x.prefix===newPrefix&&x.id!==id))return toast('新目录前缀与现有目录冲突；冲突处理策略待研发确定。','error');d.name=name;d.prefix=newPrefix;d.sort=sort;toast('目录已更新；历史模板编号不变，后续编号使用新前缀并继续流水。')}
   else{
     const newId='d'+(Math.max(...state.directories.map(x=>Number(x.id.slice(1))))+1);const prefix=makePrefix(name);
     if(state.directories.some(x=>x.prefix===prefix))return toast('目录前缀发生碰撞；处理策略待研发确认，请暂用其他名称。','error');
-    state.directories.push({id:newId,name,menu,sort,prefix});state.counters[newId]={serial:0,version:0};state.selectedDir=newId;toast('目录已新增。')
+    state.directories.push({id:newId,name,sort,prefix});state.counters[newId]={serial:0,version:0};state.selectedDir=newId;toast('目录已新增。')
   }
   closeModal();render()
 }
@@ -351,7 +356,7 @@ function validateTestForm(){const form=$('#testForm'),t=currentTemplate();if(!fo
 function matchTemplate(dirId,projectId){return state.templates.find(x=>x.dirId===dirId&&x.status==='active'&&x.scope==='specified'&&x.projectIds.includes(projectId))||state.templates.find(x=>x.dirId===dirId&&x.status==='active'&&x.scope==='all')||null}
 function renderProjectCall(){
   state.callDirId=state.callDirId||'d1';state.callProjectId=state.callProjectId||'p01';const d=state.directories.find(x=>x.id===state.callDirId),p=projectById(state.callProjectId),t=matchTemplate(d.id,p.id);
-  return `<div class="crumb">工程管理<span>›</span>项目端业务调用演示</div><div class="page-head"><h1 class="page-title">项目端模板匹配</h1><div class="page-meta">${btn('返回模板配置','back-main',{icon:'back'})}</div></div><section class="panel" style="max-width:1200px;margin:0 auto;padding:16px"><div class="form-grid"><div class="field"><label>当前业务菜单</label><select class="select" id="callDir">${state.directories.map(x=>`<option value="${x.id}" ${x.id===d.id?'selected':''}>${esc(x.menu)}</option>`).join('')}</select></div><div class="field"><label>当前项目</label><select class="select" id="callProject">${PROJECTS.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div></div>
+  return `<div class="crumb">工程管理<span>›</span>项目端业务调用演示</div><div class="page-head"><h1 class="page-title">项目端模板匹配</h1><div class="page-meta">${btn('返回模板配置','back-main',{icon:'back'})}</div></div><section class="panel" style="max-width:1200px;margin:0 auto;padding:16px"><div class="form-grid"><div class="field"><label>当前业务菜单</label><select class="select" id="callDir">${state.directories.map(x=>`<option value="${x.id}" ${x.id===d.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div class="field"><label>当前项目</label><select class="select" id="callProject">${PROJECTS.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div></div>
   ${t?`<div class="info" style="margin-top:15px">匹配顺序：已启用指定项目模板优先，其次为已启用全部项目模板。当前匹配：<strong>${esc(t.number)} / V${t.version}</strong>（${t.scope==='specified'?'指定项目':'全部项目'}）。</div><div class="preview-form">${t.fields.map(f=>`<div class="preview-field"><label>${esc(f.name)}${f.required?'<span class="required"> *</span>':''}</label>${renderInputPreview(f)}</div>`).join('')}</div>`:`<div class="danger-note" style="margin-top:15px">当前项目暂无可用的${esc(d.name)}模板，请联系企业管理员完成模板配置并启用后，再进行操作。</div>`}
   <div class="history-note">历史记录 R-2026-001 始终调用原关联模板 JLRZ-005 / V5；模板范围变更、停用及新版本均不影响历史业务记录。</div></section>`
 }
