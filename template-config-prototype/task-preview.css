@@ -1,0 +1,48 @@
+.form-preview {
+  width:min(1080px, 96vw); height:min(970px, 94dvh);
+  max-width:100%; max-height:100%; padding:0; border:0; margin:auto;
+  background:white; color:#485771; border-radius:5px;
+  box-shadow:0 16px 56px #111e3430; overflow:hidden; font-size:15px;
+}
+.form-preview[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.form-preview::backdrop{background:rgba(15,20,28,.5)}
+.form-preview.is-full{width:100%;height:100%;border-radius:0}
+.fp-bar{height:68px;padding:0 16px 0 22px;display:flex;align-items:center;border-bottom:1px solid #dbe2ec}
+.fp-bar strong,.fp-sheet h2{font-size:18px;color:#1b202a}
+.fp-bar button{display:grid;place-items:center;border:0;background:none;color:inherit;cursor:pointer;width:32px;height:32px;border-radius:4px;font:inherit}
+.fp-bar button:hover{color:#0966d5;background:#e8f2ff}
+.fp-switch{display:flex;margin:0 auto 0 26px;background:#f0f3f7;padding:2px;border-radius:5px}
+.fp-switch button{width:80px}
+.fp-switch button[aria-pressed=true]{color:#0966d5;background:white;box-shadow:0 1px 3px #24446a12}
+.fp-bar .fp-close{font:26px Arial}
+.is-full .fp-size path{d:path("M2 7H7V2M13 2V7H18M2 13H7V18M18 13H13V18")}
+.fp-stage{min-height:0;min-width:0;display:flex;justify-content:center;align-items:center}
+.fp-screen{width:100%;height:100%;min-width:0;background:white}
+.fp-sheet{height:100%;overflow:auto;padding:22px 18px;scrollbar-width:thin}
+.fp-sheet h2{line-height:1;margin:0 0 22px;padding-left:10px;border-left:3px solid #085cba}
+.fp-row{margin-bottom:20px;overflow-wrap:anywhere}
+.fp-label{margin-bottom:6px;line-height:1.45}
+.fp-sheet :is(.select,.textarea,.control){border-radius:4px;background:white;font-size:15px;opacity:1;color:#42526a;resize:none}
+.fp-sheet :is(.control,.select){height:36px}
+.fp-sheet :is(.control,.textarea)::placeholder{color:#a1aec0}
+.fp-sign{width:min(195px,100%);height:84px;display:grid;place-items:center;border:1px dashed #d9dee5;background:#fafafa;color:#999}
+.fp-options,.fp-options label{display:flex;align-items:center;gap:8px}
+.fp-options{flex-wrap:wrap;gap:12px 20px;padding:4px}
+.fp-options input{width:17px;height:17px;margin:0}
+.fp-table{overflow:auto}
+.fp-table :is(th,td){min-width:155px}
+.is-phone .fp-stage{background:#f5f7fa;padding:clamp(8px,3vh,30px) 8px}
+.is-phone .fp-screen{width:min(404px,100%);height:min(788px,100%);padding:11px;border-radius:28px;box-shadow:0 8px 44px #1f304421}
+.is-phone .fp-sheet{padding:10px 0;border:1px solid #f1f3f5;border-radius:15px;background:#f2f4f6;font-size:16px}
+.is-phone h2{display:none}
+.is-phone .fp-row{background:white;margin:0 0 6px;padding:22px 18px 14px}
+.is-phone .fp-label{margin-bottom:9px}
+.is-phone :is(.control,.select){height:40px}
+.is-phone .fp-options{color:#112c4d;gap:12px 18px}
+.is-phone .fp-options input{width:20px;height:20px}
+@media(max-width:480px){
+  .fp-bar{height:55px;padding:0 6px}
+  .fp-bar strong{font-size:15px}
+  .fp-switch{margin-left:8px}
+  .fp-switch button{width:56px;font-size:13px}
+}

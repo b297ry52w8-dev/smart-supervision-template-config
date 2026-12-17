@@ -8,10 +8,11 @@ const document = {
   getElementById(id){ return slots[id] || (slots[id] = {innerHTML:''}); },
   querySelector(){ return null; },
   querySelectorAll(){ return []; },
-  addEventListener(){},
+  addEventListener(type,fn){if(type==='click')clickHandlers.push(fn)},
   createElement(){ return {className:'',innerHTML:'',style:{},appendChild(){}}; },
   body:{appendChild(){}}
 };
+const clickHandlers=[];
 const context = vm.createContext({
   console, document, window:{innerWidth:1920,innerHeight:1080}, navigator:{},
   setTimeout(){ return 0; }, clearTimeout(){}, Date, Math, Set
@@ -24,10 +25,15 @@ const t = context.__test;
 function assert(value, message){ if(!value) throw new Error(message); }
 
 assert(slots.app.innerHTML.includes('模板配置'), '主页面未渲染');
+for(const dir of t.state.directories){
+  t.state.selectedDir=dir.id;
+  assert(t.renderMain().includes('data-action="template-add"')===Boolean(dir.parentId),'仅二、三级目录显示新增按钮');
+}
+t.state.selectedDir='d1';
 assert(slots.app.innerHTML.includes('JLRZ-006'), '演示编号缺失');
 assert(!slots.app.innerHTML.includes('任务模板状态'), '不得出现独立任务模板状态列');
 assert(!slots.app.innerHTML.includes('Word模板状态'), '不得出现独立Word模板状态列');
-assert((slots.app.innerHTML.match(/<th>/g) || []).length === 11, '主表必须严格为11列');
+assert((slots.app.innerHTML.match(/<th>/g) || []).length === 12 && slots.app.innerHTML.includes('所属目录'), '主表需包含所属目录');
 assert(t.COMPONENTS.length === 13, '任务模板组件必须严格为13种');
 assert(!t.COMPONENTS.some(x => ['人员选择','项目选择','分组标题','说明信息'].includes(x[1])), '出现PRD未确认组件');
 assert(t.makePrefix('监理日志') === 'JLRZ', '目录拼音首字母前缀错误');
@@ -49,8 +55,8 @@ assert(t.state.templates.find(x => x.id === 't5').status === 'stopped', '旧指�
 assert(t.state.templates.find(x => x.id === 't3').status === 'active', '目标模板应启用');
 
 t.copyTemplate('t6');
-const copied = t.state.templates.find(x => x.number === 'JLRZ-007');
-assert(copied && copied.version === 7 && copied.status === 'draft', '复制编号、版本或状态不正确');
+const copied = t.state.templates.find(x => x.number === 'JLRZ-008');
+assert(copied && copied.version === 8 && copied.status === 'draft', '复制编号、版本或状态不正确');
 assert(new Set(t.state.templates.filter(x => x.dirId === 'd1').map(x => x.version)).size === t.state.templates.filter(x => x.dirId === 'd1').length, '同目录版本号不得重复');
 
 t.state.activeTemplateId = copied.id;
@@ -98,16 +104,29 @@ assert(results().length === 2 && !modal().includes('data-action="project-toggle"
 picker.province = '陕西省';
 assert(results().length === 0, '只读筛选不能超出当前范围');
 
-const form = vm.runInContext('renderDirectoryModal({})', context);
-assert(form.includes('<select class="select" id="dirName"') && !form.includes('关联菜单'), '目录名称应为下拉且无关联菜单');
-const options = [...form.matchAll(/<option value="([^"]+)"([^>]*)>/g)];
-assert(options.map(x=>x[1]).join(',')==='监理日记,监理日志,旁站记录','枚举顺序错误');
-assert(options.map(x=>x[2].includes('disabled')).join(',')==='false,true,true','已用名称应禁选');
-const edit = vm.runInContext("renderDirectoryModal({id:'d1'})", context);
-assert(/value="监理日志"\s+selected/.test(edit),'编辑应回显目录名称');
-document.querySelector = selector=>({value:selector==='#dirName'?'监理日记':'3'});
-vm.runInContext('saveDirectory()',context);
-assert(t.state.directories.at(-1).name==='监理日记' && t.renderProjectCall().includes('监理日记'),'新增目录应可用于项目端');
+const roots=vm.runInContext('childrenOf()',context);
+assert(roots.map(d=>d.name).join(',')==='监理日志,监理日记,监理通知单,监理联系单,旁站记录','固定类型顺序');
+for(const root of roots){
+  t.state.selectedDir=root.id;
+  const main=t.renderMain();
+  assert(!main.split('class="catalog-list"')[0].includes('dir-menu') && main.includes('data-action="dir-add" data-id="'+root.id+'"'),'固定类型只允许新增下级目录');
+  assert(main.includes('铁路工程')===(root.id==='d1'),'类型切换应隔离目录与模板');
+  assert(t.state.counters[root.id] && vm.runInContext('deletionBlock(state.selectedDir)',context),'固定类型应有编号计数且不可删除');
+}
+function createFolder(parentId,name){
+  t.state.modal={type:'directory',parentId};
+  document.querySelector=selector=>({value:selector==='#dirName'?name:'1'});
+  vm.runInContext('saveDirectory()',context);
+  document.querySelector=()=>null;
+  return t.state.selectedDir
+}
+const secondary=createFolder('notice','房建工程');
+const tertiary=createFolder(secondary,'湖北区域');
+assert(t.renderMain().includes('湖北区域') && t.renderMain().includes('（0）'),'三级目录可新增且显示数量');
+const before=t.state.directories.length;
+createFolder(tertiary,'第四级');
+assert(t.state.directories.length===before,'不能超过三级');
+t.state.selectedDir='d1';
 const matches=vm.runInContext('matchingTemplates',context);
 assert(matches('d1','p01').length===1 && matches('d1','p01')[0].scope==='specified','日志只使用指定模板');
 assert(matches('d1','p14')[0].scope==='all','日志未指定时使用通用模板');
@@ -125,4 +144,42 @@ for(const id of ['d3',diary.id]){
   options.slice(1).forEach(x=>x.status='stopped');
   assert(t.matchTemplate(id,'p01')===options[0],'只剩一个生效模板时应直接使用');
 }
+const run=code=>vm.runInContext(code,context);
+assert(run("sourceTemplates('d5','d6').some(x=>x.id==='t5')"),'目标目录的子目录应可引用');
+assert(run("sourceTemplates('d6','d5').every(x=>x.folderId!=='d6')"),'上级汇总应排除目标目录直属模板');
+assert(run("sourceTemplates('d4','d5').some(x=>x.id==='t5')"),'来源目录应包含下级模板');
+assert(run("!sourceTemplates('d5','d9').length"),'不允许跨业务类型引用');
+const municipal=run("templateById('t7')"), snapshot=JSON.stringify(municipal);
+t.state.selectedDir='d5';
+function clickAction(action,id){
+  const target={dataset:{action,id},closest:()=>target};
+  clickHandlers.forEach(fn=>fn({target}));
+  return slots['modal-root'].innerHTML
+}
+slots['modal-root'].querySelectorAll=()=>[];
+const chooser=clickAction('template-add');
+assert(chooser.includes('自主新增')&&chooser.includes('引用模板')&&!chooser.includes('tplName')&&!chooser.includes('refQuery'),'新增应先选择方式');
+assert(chooser.match(/type="radio" name="creationMethod"/g)?.length===2&&chooser.includes('value="manual" checked')&&chooser.includes('method-confirm'),'两种方式单选，默认自主新增');
+document.querySelector=()=>({value:'manual',focus(){},remove(){}});
+assert(clickAction('method-confirm').includes('id="tplName"'),'自主新增应进入表单');
+document.querySelector=()=>null;
+clickAction('modal-close');
+assert(clickAction('template-edit','t7').includes('编辑模板'),'编辑应直接进入表单');
+clickAction('modal-close');
+clickAction('template-add');
+document.querySelector=()=>({value:'reference',focus(){},remove(){}});
+assert(clickAction('method-confirm').includes('id="refQuery"'),'引用模板应进入来源列表');
+document.querySelector=()=>null;
+t.state.modal={type:'reference',ref:{source:'d11',selected:new Set(['t7'])}};
+run("handleReference('ref-submit')");
+const imported=t.state.templates.find(x=>x.referenceSourceId==='t7');
+assert(imported?.folderId==='d5' && imported.status==='draft' && !imported.wasEnabled && !imported.enabledAt,'引用应生成未启用副本');
+assert(imported.file===municipal.file && imported.remark===municipal.remark && imported.projectIds.join()===municipal.projectIds.join(),'附件、备注及范围应继承');
+imported.fields[0].name='铁路工程记录编号';
+t.state.modal={type:'template',id:imported.id,draft:{...imported,name:'监理日志（铁路引用版）',projectIds:['p03']}};
+run('saveTemplate(state.modal.id)');
+assert(imported.name==='监理日志（铁路引用版）' && !t.validateForEnable(imported).length,'编辑后应可通过启用校验');
+t.state.modal={type:'enable-conflict',id:imported.id,mode:'enable',conflicts:t.getScopeConflicts(imported,imported.scope,imported.projectIds)};
+t.applyConflict();
+assert(t.matchTemplate('d1','p03')===imported && JSON.stringify(municipal)===snapshot,'启用副本应生效且不改变来源模板');
 console.log('smoke: ok');

@@ -1,0 +1,31 @@
+.modal.creation-method{width:min(400px,94vw)}
+.creation-method .method-options{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px clamp(20px,5vw,52px)}
+.method-options label{display:inline-flex;align-items:center;gap:8px;padding:10px 0;cursor:pointer;font-size:14px;color:#344963}
+.method-options input{margin:0;width:16px;height:16px;accent-color:#066bc5;cursor:pointer}
+.method-options label:hover,.method-options label:has(:checked){color:#066bc5}
+.ref-modal .info{margin:0 0 16px}
+.ref-grid{display:grid;grid-template-columns:clamp(148px,16vw,205px) minmax(0,1fr);height:clamp(270px,48vh,540px);border:1px solid #d8e3ef}
+.ref-tree{padding:10px 6px;border-right:1px solid #d8e3ef;overflow:auto}
+.ref-tree strong,.ref-tree button{display:block;width:100%;padding:10px 12px;text-align:left}
+.ref-tree button{background:white;border:0;color:#284261;font:inherit;cursor:pointer}
+.ref-tree .nested{padding-left:30px}
+.ref-tree button:hover{background:#f3f8fe}
+.ref-tree button[aria-pressed=true]{background:#e5f2ff;color:#0068c8;font-weight:bold}
+.ref-main{display:flex;flex-direction:column;padding:14px;min-width:0;min-height:0}
+.ref-tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.ref-tools .control{flex:1 1 165px;max-width:300px}
+.ref-scroll{overflow:auto}
+.ref-scroll table{width:100%;min-width:810px;border-collapse:collapse;font-size:13px}
+.ref-scroll th,.ref-scroll td{padding:10px 6px;border:1px solid #dde6ef;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.ref-scroll th{background:#edf3f9;position:sticky;top:0;white-space:nowrap;color:#405a75}
+.ref-scroll td:nth-child(2),.ref-scroll td:nth-child(4){text-align:left;width:21%}
+.ref-scroll tr:has(input:checked) td,.ref-scroll tbody tr:hover{background:#eff7ff}
+.ref-scroll a{color:#006dcc;cursor:pointer}
+#refCount{margin-right:auto;color:#45617e}
+.ref-dialog{width:min(540px,94vw);max-height:90vh;padding:0;border:none;border-radius:5px;color:#233b56;box-shadow:0 14px 48px #16325230}
+.ref-dialog[open]{display:grid;grid-template-rows:50px minmax(0,1fr) 55px}
+.ref-dialog::backdrop{background:#13263e66}
+.ref-dialog li{padding:5px 0}
+.ref-paper{width:min(940px,94vw)}
+.ref-paper .modal-body{background:#edf1f6}
+.ref-paper .word-paper{max-width:100%;min-height:420px}

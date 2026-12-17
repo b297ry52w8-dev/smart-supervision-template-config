@@ -1,3 +1,24 @@
+.catalog .catalog-list{overflow:auto;padding:6px}
+.config-layout.split-catalog{grid-template-columns:clamp(128px,9vw,166px) clamp(188px,12vw,226px) minmax(0,1fr)}
+.type-list{overflow:auto;padding:6px}
+.type-list .catalog-item{padding:0 12px;font:inherit;cursor:pointer}
+.type-list .catalog-item.active{font-weight:600}
+.type-list .catalog-item.active:after{content:"";margin-left:auto;width:6px;height:6px;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg)}
+.catalog-head .add-folder{display:grid;place-items:center;width:30px;height:30px;border:0;background:transparent;color:#066bc5;margin-left:auto;cursor:pointer;padding:0}
+.catalog-head .add-folder svg{width:18px;height:18px}
+.catalog-head .add-folder:hover{color:#004997}
+.catalog-empty{text-align:center;color:#74859c;padding:28px 0;font-size:13px}
+.catalog .catalog-item{gap:1px;padding-right:4px;cursor:default}
+.catalog-item button{background:none;border:0;color:inherit;cursor:pointer;padding:0}
+.catalog-item .dir-arrow{flex:0 0 20px;font-size:15px;height:30px}
+.catalog-item .dir-label{min-width:0;flex:1;height:100%;display:flex;align-items:center;text-align:left;font:inherit}
+.dir-label span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dir-label span+span{flex:none;font-size:12px}
+.catalog .catalog-item .item-kebab{visibility:visible;display:grid;place-items:center;flex:0 0 26px;height:28px;border-radius:3px}
+.catalog-item button:not(.dir-label):hover{background:#8cb6e442}
+.template-pane .data-table{min-width:1725px}
+.template-pane .querybar{flex-wrap:wrap}
+.template-pane .list-head{overflow:hidden;overflow-wrap:anywhere}
 :root{
   --blue:#0865b7;--blue-2:#0768bb;--blue-3:#005aa5;--blue-soft:#e8f2ff;
   --nav:#0865b7;--ink:#172b40;--text:#40536a;--muted:#7d8b9c;
