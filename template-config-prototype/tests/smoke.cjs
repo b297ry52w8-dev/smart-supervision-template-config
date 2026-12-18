@@ -27,13 +27,13 @@ function assert(value, message){ if(!value) throw new Error(message); }
 assert(slots.app.innerHTML.includes('模板配置'), '主页面未渲染');
 for(const dir of t.state.directories){
   t.state.selectedDir=dir.id;
-  assert(t.renderMain().includes('data-action="template-add"')===Boolean(dir.parentId),'仅二、三级目录显示新增按钮');
+  assert(t.renderMain().includes('data-action="template-add"')===Boolean(t.state.directories.find(x=>x.id===dir.parentId)?.parentId),'仅三级目录显示新增按钮');
 }
 t.state.selectedDir='d1';
 assert(slots.app.innerHTML.includes('JLRZ-006'), '演示编号缺失');
 assert(!slots.app.innerHTML.includes('任务模板状态'), '不得出现独立任务模板状态列');
 assert(!slots.app.innerHTML.includes('Word模板状态'), '不得出现独立Word模板状态列');
-assert((slots.app.innerHTML.match(/<th>/g) || []).length === 12 && slots.app.innerHTML.includes('所属目录'), '主表需包含所属目录');
+assert((slots.app.innerHTML.match(/<th>/g) || []).length === 13 && slots.app.innerHTML.includes('剔除项目'), '主表需包含剔除项目');
 assert(t.COMPONENTS.length === 13, '任务模板组件必须严格为13种');
 assert(!t.COMPONENTS.some(x => ['人员选择','项目选择','分组标题','说明信息'].includes(x[1])), '出现PRD未确认组件');
 assert(t.makePrefix('监理日志') === 'JLRZ', '目录拼音首字母前缀错误');
@@ -51,9 +51,19 @@ const conflicts = t.getScopeConflicts(draft, draft.scope, draft.projectIds);
 assert(conflicts.length === 2, '指定项目冲突检测错误');
 t.state.modal = {type:'enable-conflict', id:'t3', conflicts, mode:'enable'};
 t.applyConflict();
-assert(t.state.templates.find(x => x.id === 't5').status === 'stopped', '旧指定模板无项目后应自动停用');
+const old=t.state.templates.find(x=>x.id==='t5');
+assert(old.status==='active'&&draft.status==='draft'&&old.projectIds.length===2,'冲突不得自动迁移');
+old.status='stopped';
+assert(!t.matchTemplate('d1','p01')&&t.matchTemplate('d1','p02').id==='t6','指定模板停用后需要检查剔除名单');
+t.state.modal.conflicts=[];
+t.applyConflict();
 assert(t.state.templates.find(x => x.id === 't3').status === 'active', '目标模板应启用');
 
+const initialCount=t.state.templates.length;
+t.state.selectedDir='d4';
+t.copyTemplate('t6');
+assert(t.state.templates.length===initialCount,'二级目录不可复制');
+t.state.selectedDir='general';
 t.copyTemplate('t6');
 const copied = t.state.templates.find(x => x.number === 'JLRZ-008');
 assert(copied && copied.version === 8 && copied.status === 'draft', '复制编号、版本或状态不正确');
@@ -78,10 +88,10 @@ assert(t.validateForEnable(copied).some(x => x.includes('至少需要一个选�
 const invalid = t.state.templates.find(x => x.id === 't2');
 assert(t.validateForEnable(invalid).length >= 2, '启用前应校验任务与Word配置');
 const generalConflicts = t.getScopeConflicts(invalid, 'all', []);
-assert(generalConflicts.length === 1 && generalConflicts[0].template.id === 't6', '通用模板冲突检测错误');
+assert(generalConflicts.length > 1 && generalConflicts[0].template.id === 't6', '通用模板冲突检测错误');
 t.state.modal = {type:'enable-conflict', id:'t2', conflicts:generalConflicts, mode:'enable'};
 t.applyConflict();
-assert(t.state.templates.find(x => x.id === 't6').status === 'stopped', '新通用模板启用后旧通用模板应停用');
+assert(t.state.templates.find(x => x.id === 't6').status === 'active', '通用模板冲突不自动停用');
 assert(t.state.templates.find(x => x.id === 't3').status === 'active', '通用模板替换不应影响指定项目模板');
 
 assert(t.matchTemplate('d1','p01')?.id === 't3', '指定项目模板应优先匹配');
@@ -145,12 +155,13 @@ for(const id of ['d3',diary.id]){
   assert(t.matchTemplate(id,'p01')===options[0],'只剩一个生效模板时应直接使用');
 }
 const run=code=>vm.runInContext(code,context);
-assert(run("sourceTemplates('d5','d6').some(x=>x.id==='t5')"),'目标目录的子目录应可引用');
+assert(run("state.templates.filter(x=>!x.id.startsWith('diary')).every(x=>dirPath(x.folderId).length===3)"),'模板只能归属三级目录');
+assert(run("!sourceTemplates('d5','d6').length"),'二级目录不可引用');
 assert(run("sourceTemplates('d6','d5').every(x=>x.folderId!=='d6')"),'上级汇总应排除目标目录直属模板');
-assert(run("sourceTemplates('d4','d5').some(x=>x.id==='t5')"),'来源目录应包含下级模板');
-assert(run("!sourceTemplates('d5','d9').length"),'不允许跨业务类型引用');
+assert(run("sourceTemplates('general','d5').some(x=>x.id==='t5')"),'来源目录应包含下级模板');
+assert(run("!sourceTemplates('d6','d9').length"),'不允许跨业务类型引用');
 const municipal=run("templateById('t7')"), snapshot=JSON.stringify(municipal);
-t.state.selectedDir='d5';
+t.state.selectedDir='d6';
 function clickAction(action,id){
   const target={dataset:{action,id},closest:()=>target};
   clickHandlers.forEach(fn=>fn({target}));
@@ -173,7 +184,7 @@ document.querySelector=()=>null;
 t.state.modal={type:'reference',ref:{source:'d11',selected:new Set(['t7'])}};
 run("handleReference('ref-submit')");
 const imported=t.state.templates.find(x=>x.referenceSourceId==='t7');
-assert(imported?.folderId==='d5' && imported.status==='draft' && !imported.wasEnabled && !imported.enabledAt,'引用应生成未启用副本');
+assert(imported?.folderId==='d6' && imported.status==='draft' && !imported.wasEnabled && !imported.enabledAt,'引用应生成未启用副本');
 assert(imported.file===municipal.file && imported.remark===municipal.remark && imported.projectIds.join()===municipal.projectIds.join(),'附件、备注及范围应继承');
 imported.fields[0].name='铁路工程记录编号';
 t.state.modal={type:'template',id:imported.id,draft:{...imported,name:'监理日志（铁路引用版）',projectIds:['p03']}};
@@ -182,4 +193,25 @@ assert(imported.name==='监理日志（铁路引用版）' && !t.validateForEnab
 t.state.modal={type:'enable-conflict',id:imported.id,mode:'enable',conflicts:t.getScopeConflicts(imported,imported.scope,imported.projectIds)};
 t.applyConflict();
 assert(t.matchTemplate('d1','p03')===imported && JSON.stringify(municipal)===snapshot,'启用副本应生效且不改变来源模板');
+const original=run("templateById('t6')");
+for(const reference of [true,false]){
+  const clone=run("duplicateTemplate(templateById('t6'),'d6',"+reference+")");
+  assert(clone.excludedIds.join()===original.excludedIds.join(),'复制和引用均继承剔除名单');
+  clone.excludedIds.length=0;
+  assert(original.excludedIds.length===2,'副本独立修改');
+}
+for(const dirId of ['d1','notice','contact','d2','d3']){
+  const many=['d2','d3'].includes(dirId);
+  const x={...draft,id:'x',dirId,scope:'all',excludedIds:['p01']};
+  const y={...x,id:'y',excludedIds:run("PROJECTS.slice(1).map(p=>p.id)")};
+  t.state.templates=[x,y];
+  assert(!t.getScopeConflicts(x).length && matches(dirId,'p01')[0]===y,'互补范围应允许');
+  assert(matches(dirId,'future').length===(many?2:0),'未来项目多重匹配');
+  y.excludedIds=[];
+  assert(Boolean(t.getScopeConflicts(x).length)===!many,'重叠校验');
+  y.scope='specified';y.projectIds=['p02'];
+  assert(!t.getScopeConflicts(x).length && matches(dirId,'p02')[0]===y,'指定优先');
+  x.excludedIds=run("PROJECTS.map(p=>p.id)");
+  assert(t.validateForEnable(x).some(msg=>msg.includes('剔除后')),'空范围禁止启用');
+}
 console.log('smoke: ok');

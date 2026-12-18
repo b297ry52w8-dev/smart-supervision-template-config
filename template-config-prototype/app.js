@@ -43,7 +43,7 @@ function stationExamples(){
     const fields=cloneFields().slice(1,3);
     fields[0].help='填写旁站日期';
     fields[1].name=label+'情况';
-    return {id:'station'+version,dirId:'d3',folderId:i<2?'d9':'d10',number:'PZJL-00'+version,name,version,status:'active',
+    return {id:'station'+version,dirId:'d3',folderId:i<2?'station-common':'d10',number:'PZJL-00'+version,name,version,status:'active',
       scope:i<2?'all':'specified',projectIds:i<2?[]:['p01'],remark:'',enabledAt:'2026-12-15 09:00:00',
       creator:'企业管理员',createdAt:'2026-12-15 08:00:00',file:name+'.docx',taskConfigured:true,
       wordConfigured:true,wordUnknown:[],fields,wordHtml:'<h1>'+name+'</h1><p>填写日期：${field_002}</p><p>'+label+'情况：${field_003}</p>',wasEnabled:true};
@@ -65,17 +65,22 @@ const initialState = () => ({
     {id:'d8',parentId:'d1',name:'水利工程',sort:4},
     {id:'d11',parentId:'d1',name:'市政工程',sort:5},
     {id:'d9',parentId:'d3',name:'现场旁站',sort:1},
+    {id:'general',parentId:'d4',name:'通用记录',sort:1},
+    {id:'road',parentId:'d7',name:'公路施工',sort:1},
+    {id:'water',parentId:'d8',name:'水利施工',sort:1},
+    {id:'city',parentId:'d11',name:'市政施工',sort:1},
+    {id:'station-common',parentId:'d9',name:'常规旁站',sort:2},
     {id:'d10',parentId:'d9',name:'专项检查',sort:1}
   ],
   counters:{d1:{serial:7,version:7},d2:{serial:0,version:0},notice:{serial:0,version:0},contact:{serial:0,version:0},d3:{serial:4,version:4}},
   templates:[
-    {id:'t7',dirId:'d1',folderId:'d11',number:'JLRZ-007',name:'监理日志（市政工程）',version:7,status:'draft',scope:'specified',projectIds:['p06','p07'],remark:'市政工程现场施工记录',enabledAt:'',creator:'企业管理员',createdAt:'2026-12-09 09:20:00',file:'市政工程监理日志.docx',taskConfigured:true,wordConfigured:true,wordUnknown:[],fields:cloneFields(),wordHtml:'',wasEnabled:false},
-    {id:'t6',dirId:'d1',folderId:'d4',number:'JLRZ-006',name:'监理日志（通用版）',version:6,status:'active',scope:'all',projectIds:[],remark:'房建、市政等项目通用模板',enabledAt:'2026-12-07 16:07:37',creator:'企业管理员',createdAt:'2026-12-07 10:12:06',file:'监理日志通用模板.docx',taskConfigured:true,wordConfigured:true,wordUnknown:[],fields:cloneFields(),wordHtml:'',wasEnabled:true},
+    {id:'t7',dirId:'d1',folderId:'city',number:'JLRZ-007',name:'监理日志（市政工程）',version:7,status:'draft',scope:'specified',projectIds:['p06','p07'],remark:'市政工程现场施工记录',enabledAt:'',creator:'企业管理员',createdAt:'2026-12-09 09:20:00',file:'市政工程监理日志.docx',taskConfigured:true,wordConfigured:true,wordUnknown:[],fields:cloneFields(),wordHtml:'',wasEnabled:false},
+    {id:'t6',dirId:'d1',folderId:'general',number:'JLRZ-006',name:'监理日志（通用版）',version:6,status:'active',scope:'all',projectIds:[],excludedIds:['p01','p06'],remark:'房建、市政等项目通用模板',enabledAt:'2026-12-07 16:07:37',creator:'企业管理员',createdAt:'2026-12-07 10:12:06',file:'监理日志通用模板.docx',taskConfigured:true,wordConfigured:true,wordUnknown:[],fields:cloneFields(),wordHtml:'',wasEnabled:true},
     {id:'t5',dirId:'d1',folderId:'d6',number:'JLRZ-005',name:'监理日志（铁路专项）',version:5,status:'active',scope:'specified',projectIds:['p01','p02'],remark:'铁路工程专项版本',enabledAt:'2026-11-18 14:56:44',creator:'企业管理员',createdAt:'2026-11-16 09:20:18',file:'铁路监理日志模板.docx',taskConfigured:true,wordConfigured:true,wordUnknown:[],fields:cloneFields(),wordHtml:'',wasEnabled:true},
-    {id:'t4',dirId:'d1',folderId:'d7',number:'JLRZ-004',name:'监理日志（公路工程）',version:4,status:'stopped',scope:'specified',projectIds:['p04'],remark:'历史版本，已停用',enabledAt:'2026-11-10 11:33:01',creator:'王丽',createdAt:'2026-11-08 13:08:12',file:'公路监理日志模板.docx',taskConfigured:true,wordConfigured:true,wordUnknown:[],fields:cloneFields(),wordHtml:'',wasEnabled:true},
-    {id:'t3',dirId:'d1',folderId:'d5',number:'JLRZ-003',name:'监理日志（铁路复测版）',version:3,status:'draft',scope:'specified',projectIds:['p01','p02'],remark:'用于演示启用冲突迁移',enabledAt:'',creator:'企业管理员',createdAt:'2026-12-08 09:32:15',file:'铁路复测日志模板.docx',taskConfigured:true,wordConfigured:true,wordUnknown:[],fields:cloneFields(),wordHtml:'',wasEnabled:false},
-    {id:'t2',dirId:'d1',folderId:'d8',number:'JLRZ-002',name:'监理日志（水利工程）',version:2,status:'draft',scope:'all',projectIds:[],remark:'待完成任务与Word配置',enabledAt:'',creator:'李明',createdAt:'2026-12-05 15:21:08',file:'水利监理日志模板.docx',taskConfigured:false,wordConfigured:false,wordUnknown:[],fields:[],wordHtml:'',wasEnabled:false},
-    {id:'t1',dirId:'d1',folderId:'d4',number:'JLRZ-001',name:'监理日志（初始版本）',version:1,status:'stopped',scope:'all',projectIds:[],remark:'历史通用模板',enabledAt:'2026-10-14 10:21:05',creator:'企业管理员',createdAt:'2026-10-12 08:40:33',file:'监理日志初始模板.docx',taskConfigured:true,wordConfigured:true,wordUnknown:[],fields:cloneFields(),wordHtml:'',wasEnabled:true},
+    {id:'t4',dirId:'d1',folderId:'road',number:'JLRZ-004',name:'监理日志（公路工程）',version:4,status:'stopped',scope:'specified',projectIds:['p04'],remark:'历史版本，已停用',enabledAt:'2026-11-10 11:33:01',creator:'王丽',createdAt:'2026-11-08 13:08:12',file:'公路监理日志模板.docx',taskConfigured:true,wordConfigured:true,wordUnknown:[],fields:cloneFields(),wordHtml:'',wasEnabled:true},
+    {id:'t3',dirId:'d1',folderId:'d6',number:'JLRZ-003',name:'监理日志（铁路复测版）',version:3,status:'draft',scope:'specified',projectIds:['p01','p02'],remark:'用于演示启用冲突校验',enabledAt:'',creator:'企业管理员',createdAt:'2026-12-08 09:32:15',file:'铁路复测日志模板.docx',taskConfigured:true,wordConfigured:true,wordUnknown:[],fields:cloneFields(),wordHtml:'',wasEnabled:false},
+    {id:'t2',dirId:'d1',folderId:'water',number:'JLRZ-002',name:'监理日志（水利工程）',version:2,status:'draft',scope:'all',projectIds:[],remark:'待完成任务与Word配置',enabledAt:'',creator:'李明',createdAt:'2026-12-05 15:21:08',file:'水利监理日志模板.docx',taskConfigured:false,wordConfigured:false,wordUnknown:[],fields:[],wordHtml:'',wasEnabled:false},
+    {id:'t1',dirId:'d1',folderId:'general',number:'JLRZ-001',name:'监理日志（初始版本）',version:1,status:'stopped',scope:'all',projectIds:[],remark:'历史通用模板',enabledAt:'2026-10-14 10:21:05',creator:'企业管理员',createdAt:'2026-10-12 08:40:33',file:'监理日志初始模板.docx',taskConfigured:true,wordConfigured:true,wordUnknown:[],fields:cloneFields(),wordHtml:'',wasEnabled:true},
     ...stationExamples()
   ],
   activeTemplateId:null, selectedFieldId:null, fieldSeq:5, wordSearch:'', projectPicker:null,
@@ -88,7 +93,7 @@ const $$ = (s,root=document) => [...root.querySelectorAll(s)];
 const esc = v => String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const nowText = () => new Date().toLocaleString('zh-CN',{hour12:false}).replaceAll('/','-');
 const currentDir = () => state.directories.find(x=>x.id===state.selectedDir);
-// dirId 绑定一级业务类型，folderId 指向模板直接所属的二、三级目录。
+// dirId 绑定一级业务类型，folderId 指向模板直接所属的三级目录。
 const directory=id=>state.directories.find(d=>d.id===id);
 const childrenOf=id=>state.directories.filter(d=>d.parentId===id).sort((a,b)=>a.sort-b.sort);
 function dirPath(id){
@@ -194,8 +199,8 @@ function renderMain(){
       <div class="catalog-list">${renderTree(root.id)||'<div class="catalog-empty">暂无目录</div>'}</div>
     </section>
     <section class="panel template-pane"><div class="list-head">${esc(dir?.name||"")}模板 <small style="font-size:12px;font-weight:400;color:#526984;margin-left:12px">${dir?ruleText(rootOf(dir.id).id):''}</small></div><div class="list-body">
-      <div class="querybar">${dir?.parentId?btn('新增','template-add',{kind:'primary',icon:'plus',disabled:!state.authorized}):''}<input class="control keyword" id="keyword" value="${esc(state.keyword)}" placeholder="请输入模板编号或名称"><select class="select status-filter" id="statusFilter"><option value="">全部状态</option><option value="draft" ${state.statusFilter==='draft'?'selected':''}>未启用</option><option value="active" ${state.statusFilter==='active'?'selected':''}>已启用</option><option value="stopped" ${state.statusFilter==='stopped'?'selected':''}>已停用</option></select>${btn('查询','query',{kind:'primary',icon:'search'})}${btn('重置','query-reset',{icon:'reset'})}<div class="permission-switch"><span>${state.authorized?'企业配置权限：已授权':'企业配置权限：未授权'}</span><button class="switch ${state.authorized?'on':''}" data-action="permission-toggle" aria-label="切换演示权限"></button></div></div>
-      <div class="table-wrap"><table class="data-table"><colgroup><col style="width:54px"><col style="width:100px"><col style="width:172px"><col style="width:185px"><col style="width:78px"><col style="width:132px"><col style="width:132px"><col style="width:98px"><col style="width:90px"><col style="width:190px"><col style="width:146px"><col style="width:170px"></colgroup><thead><tr><th>序号</th><th>模板编号</th><th>模板名称</th><th>所属目录</th><th>模板版本</th><th>任务模板</th><th>Word模板</th><th>适用项目</th><th>状态</th><th>备注</th><th>启用时间</th><th>操作</th></tr></thead><tbody>${rows.length?rows.map((t,i)=>renderTemplateRow(t,i+1)).join(''):`<tr><td colspan="12" style="height:200px;color:var(--muted)">当前目录暂无模板记录</td></tr>`}</tbody></table></div>
+      <div class="querybar">${canAddTemplate()?btn('新增','template-add',{kind:'primary',icon:'plus',disabled:!state.authorized}):''}<input class="control keyword" id="keyword" value="${esc(state.keyword)}" placeholder="请输入模板编号或名称"><select class="select status-filter" id="statusFilter"><option value="">全部状态</option><option value="draft" ${state.statusFilter==='draft'?'selected':''}>未启用</option><option value="active" ${state.statusFilter==='active'?'selected':''}>已启用</option><option value="stopped" ${state.statusFilter==='stopped'?'selected':''}>已停用</option></select>${btn('查询','query',{kind:'primary',icon:'search'})}${btn('重置','query-reset',{icon:'reset'})}<div class="permission-switch"><span>${state.authorized?'企业配置权限：已授权':'企业配置权限：未授权'}</span><button class="switch ${state.authorized?'on':''}" data-action="permission-toggle" aria-label="切换演示权限"></button></div></div>
+      <div class="table-wrap"><table class="data-table"><colgroup><col style="width:54px"><col style="width:100px"><col style="width:172px"><col style="width:185px"><col style="width:78px"><col style="width:132px"><col style="width:132px"><col style="width:98px"><col style="width:98px"><col style="width:90px"><col style="width:190px"><col style="width:146px"><col style="width:170px"></colgroup><thead><tr><th>序号</th><th>模板编号</th><th>模板名称</th><th>所属目录</th><th>模板版本</th><th>任务模板</th><th>Word模板</th><th>适用项目</th><th>剔除项目</th><th>状态</th><th>备注</th><th>启用时间</th><th>操作</th></tr></thead><tbody>${rows.length?rows.map((t,i)=>renderTemplateRow(t,i+1)).join(''):`<tr><td colspan="13" style="height:200px;color:var(--muted)">当前目录暂无模板记录</td></tr>`}</tbody></table></div>
       <div class="pager"><span>共 ${rows.length} 条</span><div class="pager-right"><select class="page-size"><option>10条/页</option></select><button class="page-btn" disabled>‹</button><button class="page-btn active">1</button><button class="page-btn" disabled>›</button></div></div>
     </div></section>
   </div>`
@@ -205,11 +210,18 @@ function renderTemplateRow(t,index){
   const locked=t.status!=='draft',can=state.authorized;
   const task=!can?`<span class="config-state">${locked?'预览':`配置（${t.taskConfigured?'已配':'未配置'}）`}</span>`:locked?`<a data-action="task-open" data-id="${t.id}" data-preview="1">预览</a>`:`<span class="link-pair"><a data-action="task-open" data-id="${t.id}">配置</a><span class="config-state ${t.taskConfigured?'ok':''}">（${t.taskConfigured?'已配':'未配置'}）</span>${t.taskConfigured?`<a data-action="task-open" data-id="${t.id}" data-preview="1">预览</a>`:''}</span>`;
   const word=!can?`<span class="config-state">${locked?'预览':`配置（${t.wordConfigured?'已配':'未配置'}）`}</span>`:locked?`<a data-action="word-open" data-id="${t.id}" data-preview="1">预览</a>`:`<span class="link-pair"><a data-action="word-open" data-id="${t.id}">配置</a><span class="config-state ${t.wordConfigured?'ok':''}">（${t.wordConfigured?'已配':'未配置'}）</span>${t.wordConfigured?`<a data-action="word-open" data-id="${t.id}" data-preview="1">预览</a>`:''}</span>`;
-  return `<tr><td>${index}</td><td>${esc(t.number)}</td><td class="text-left" title="${esc(t.name)}">${esc(t.name)}</td><td title="${esc(pathName(t.folderId))}">${esc(pathName(t.folderId))}</td><td>V${t.version}</td><td>${task}</td><td>${word}</td><td>${can?`<a data-action="projects-view" data-id="${t.id}">${scopeText(t)}</a>`:`<span>${scopeText(t)}</span>`}</td><td><span class="status ${statusClass(t.status)}">${statusLabel(t.status)}</span></td><td class="text-left" title="${esc(t.remark)}">${esc(t.remark||'-')}</td><td class="wrap">${t.enabledAt||'-'}</td><td>${can?`<div class="op-links"><a data-action="template-edit" data-id="${t.id}">编辑</a><a data-action="${t.status==='active'?'template-stop':'template-enable'}" data-id="${t.id}">${t.status==='active'?'停用':'启用'}</a><a data-action="more" data-id="${t.id}">更多</a></div>`:'<span style="color:var(--muted)">无操作权限</span>'}</td></tr>`
+  const count=t.scope==='all'?t.excludedIds?.length:0;
+  const excluded=count?(can?`<a data-action="excluded-view" data-id="${t.id}">${count}个项目</a>`:count+'个项目'):'—';
+  return `<tr><td>${index}</td><td>${esc(t.number)}</td><td class="text-left" title="${esc(t.name)}">${esc(t.name)}</td><td title="${esc(pathName(t.folderId))}">${esc(pathName(t.folderId))}</td><td>V${t.version}</td><td>${task}</td><td>${word}</td><td>${can?`<a data-action="projects-view" data-id="${t.id}">${scopeText(t)}</a>`:`<span>${scopeText(t)}</span>`}</td><td>${excluded}</td><td><span class="status ${statusClass(t.status)}">${statusLabel(t.status)}</span></td><td class="text-left" title="${esc(t.remark)}">${esc(t.remark||'-')}</td><td class="wrap">${t.enabledAt||'-'}</td><td>${can?`<div class="op-links"><a data-action="template-edit" data-id="${t.id}">编辑</a><a data-action="${t.status==='active'?'template-stop':'template-enable'}" data-id="${t.id}">${t.status==='active'?'停用':'启用'}</a><a data-action="more" data-id="${t.id}">更多</a></div>`:'<span style="color:var(--muted)">无操作权限</span>'}</td></tr>`
 }
 
 function openModal(type,data={}){state.modal={type,...data};renderModal()}
-function closeModal(){state.modal=null;document.getElementById('modal-root').innerHTML=''}
+function closeModal(){
+  const m=state.modal;
+  if(m?.type==='projects'&&state.projectPicker)return closeProjectPicker(false);
+  if(m?.type==='enable-conflict'&&m.mode==='scope')return openModal('template',{id:m.id,draft:m.draft});
+  state.modal=null;document.getElementById('modal-root').innerHTML=''
+}
 function modalShell(title,body,foot,cls=''){return `<div class="overlay" data-action="modal-backdrop"><section class="modal ${cls}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><header class="modal-head">${esc(title)}<button class="close" data-action="modal-close" aria-label="关闭">×</button></header><div class="modal-body">${body}</div><footer class="modal-foot">${foot}</footer></section></div>`}
 
 function renderModal(){
@@ -272,7 +284,10 @@ function renderCreationMethod(){
   </div>`;
   return modalShell('选择新增方式',choices,btn('取消','modal-close')+btn('确定','method-confirm',{kind:'primary'}),'creation-method')
 }
+const canAddTemplate=(id=state.selectedDir)=>state.authorized&&dirPath(id).length===3;
+function canCopyTemplate(id){return canAddTemplate()&&templateById(id)?.folderId===state.selectedDir}
 function sourceFolders(target){
+  if(!canAddTemplate(target))return [];
   return childrenOf(rootOf(target).id).flatMap(d=>[d,...childrenOf(d.id)]).filter(d=>d.id!==target)
 }
 function sourceTemplates(target,source){
@@ -352,7 +367,7 @@ function handleReference(action,id,el){
     if(!batch.length)return;
     const repeated=batch.filter(t=>state.templates.some(x=>x.folderId===target&&x.referenceSourceId===t.id));
     function commit(){
-      if(state.modal?.ref!==r||!state.authorized)return;
+      if(state.modal?.ref!==r||target!==state.selectedDir||!canAddTemplate(target))return;
       const copies=batch.map(t=>duplicateTemplate(t,target,true));
       state.templates.push(...copies);
       selectDirectory(target);closeModal();render();toast('成功引用 '+copies.length+' 个模板，状态为未启用。')
@@ -365,13 +380,13 @@ function handleReference(action,id,el){
 }
 function renderTemplateModal(m){
   const t=m.id?templateById(m.id):null,locked=t&&t.status!=='draft',draft=m.draft||{
-    name:t?.name||'',file:t?.file||'',scope:t?.scope||'all',projectIds:[...(t?.projectIds||[])],remark:t?.remark||'',fileChanged:false
+    name:t?.name||'',file:t?.file||'',scope:t?.scope||'all',projectIds:[...(t?.projectIds||[])],excludedIds:[...(t?.excludedIds||[])],remark:t?.remark||'',fileChanged:false
   };m.draft=draft;
   return modalShell(t?'编辑模板':'自主新增模板',`<div class="form-stack">
     ${t?`<div class="info">模板编号：${esc(t.number)}　模板版本：V${t.version}<br>创建人：${esc(t.creator)}　创建时间：${esc(t.createdAt)}</div>`:''}
     <div class="field"><label><span class="required">*</span>模板名称</label><input class="control" id="tplName" value="${esc(draft.name)}" placeholder="请输入模板名称" ${locked?'disabled':''}></div>
     <div class="field"><label><span class="required">*</span>Word模板文件</label><div class="upload-box ${draft.file?'has-file':''}" data-action="file-choose" ${locked?'data-locked="1"':''}>${draft.file?`<div class="file-card"><span class="file-glyph">DOC</span><div class="file-info"><strong>${esc(draft.file)}</strong><span class="help">本地文件仅记录名称，上传接口待接入</span></div>${!locked?`<div class="file-actions"><a data-action="file-choose">更换</a><a data-action="file-remove">移除</a></div>`:''}</div>`:`${icon('upload')}<span>点击选择一份Word文件（格式与大小沿用系统规则）</span>`}</div><input id="wordFileInput" type="file" accept=".doc,.docx" hidden ${locked?'disabled':''}></div>
-    <div class="field"><label><span class="required">*</span>适用项目</label><div class="radio-row"><label><input type="radio" name="tplScope" value="all" ${draft.scope==='all'?'checked':''}>全部项目</label><label><input type="radio" name="tplScope" value="specified" ${draft.scope==='specified'?'checked':''}>指定项目</label></div><div class="selected-projects" id="tplProjects"><span>${draft.scope==='all'?'包含现有及未来新增项目':draft.projectIds.length?`已选择 ${draft.projectIds.length} 个项目`:'暂未选择项目'}</span>${draft.scope==='specified'?btn('选择项目','template-projects',{small:true}):''}</div></div>
+    <div class="field"><label><span class="required">*</span>适用项目</label><div class="radio-row"><label><input type="radio" name="tplScope" value="all" ${draft.scope==='all'?'checked':''}>全部项目</label><label><input type="radio" name="tplScope" value="specified" ${draft.scope==='specified'?'checked':''}>指定项目</label></div><div class="selected-projects" id="tplProjects"><span>${draft.scope==='all'?`包含现有及未来新增项目，已剔除 ${draft.excludedIds?.length||0} 个项目`:draft.projectIds.length?`已选择 ${draft.projectIds.length} 个项目`:'暂未选择项目'}</span>${draft.scope==='specified'?btn('选择项目','template-projects',{small:true}):btn('剔除项目','template-exclude',{small:true})}</div></div>
     <div class="field"><label>备注</label><textarea class="textarea" id="tplRemark" maxlength="200" placeholder="请输入模板备注">${esc(draft.remark)}</textarea></div>
     ${locked?'<div class="help">已启用、已停用版本仅可修改适用项目及备注；名称与Word附件永久锁定。</div>':''}
   </div>`,`${btn('取消','modal-close')}${btn('保存','template-save',{kind:'primary',id:t?.id})}`,'wide')
@@ -381,25 +396,31 @@ function saveTemplate(id){
   syncTemplateDraft();const m=state.modal,d=m.draft,t=id?templateById(id):null;
   if(!d.name.trim()||!d.file)return toast('模板名称与Word模板文件均为必填项。','error');
   if(d.scope==='specified'&&!d.projectIds.length)return toast('指定项目至少选择一个项目。','error');
+  const excludedIds=d.scope==='all'?[...(d.excludedIds||[])]:[];
+  const projectIds=d.scope==='specified'?[...d.projectIds]:[];
   if(t){
-    const apply=()=>{if(t.status==='draft')t.name=d.name.trim();t.scope=d.scope;t.projectIds=[...d.projectIds];t.remark=d.remark.trim();if(d.fileChanged){t.file=d.file;t.wordConfigured=false;t.wordUnknown=[];t.wordHtml=''}closeModal();render();toast(d.fileChanged?'文件已更换，旧Word占位符配置已清空并恢复为未配置。':'模板信息已保存。')};
-    const conflicts=getScopeConflicts(t,d.scope,d.projectIds);
-    if(t.status==='active'&&conflicts.length){openConflictForScope(t,d,conflicts);return}
+    const apply=()=>{if(t.status==='draft')t.name=d.name.trim();t.scope=d.scope;t.projectIds=projectIds;t.excludedIds=excludedIds;t.remark=d.remark.trim();if(d.fileChanged){t.file=d.file;t.wordConfigured=false;t.wordUnknown=[];t.wordHtml=''}closeModal();render();toast(d.fileChanged?'文件已更换，旧Word占位符配置已清空并恢复为未配置。':'模板信息已保存。')};
+    if(t.status==='active'){
+      const candidate={...t,scope:d.scope,projectIds,excludedIds};
+      if(!effectiveIds(candidate).length)return toast(emptyRange,'error');
+      const conflicts=getScopeConflicts(candidate);
+      if(conflicts.length)return openConflictForScope(t,d,conflicts)
+    }
     apply()
   }else{
-    if(!currentDir()?.parentId)return toast('请选择二级或三级目录。','error');
+    if(!canAddTemplate())return toast('请选择三级目录。','error');
     const dir=rootOf(state.selectedDir),c=state.counters[dir.id];c.serial++;c.version++;
-    const n={id:'t'+Date.now(),dirId:dir.id,folderId:state.selectedDir,number:`${dir.prefix}-${String(c.serial).padStart(3,'0')}`,name:d.name.trim(),version:c.version,status:'draft',scope:d.scope,projectIds:[...d.projectIds],remark:d.remark.trim(),enabledAt:'',creator:'企业管理员',createdAt:nowText(),file:d.file,taskConfigured:false,wordConfigured:false,wordUnknown:[],fields:[],wordHtml:'',wasEnabled:false};
+    const n={id:'t'+Date.now(),dirId:dir.id,folderId:state.selectedDir,number:`${dir.prefix}-${String(c.serial).padStart(3,'0')}`,name:d.name.trim(),version:c.version,status:'draft',scope:d.scope,projectIds,excludedIds,remark:d.remark.trim(),enabledAt:'',creator:'企业管理员',createdAt:nowText(),file:d.file,taskConfigured:false,wordConfigured:false,wordUnknown:[],fields:[],wordHtml:'',wasEnabled:false};
     state.templates.push(n);closeModal();render();toast(`已新增 ${n.number} / V${n.version}，状态为未启用。`)
   }
 }
 function renderFileConfirm(m){return modalShell('确认更换Word附件',`<div class="alert">更换为“${esc(m.file)}”后，原Word文件将被覆盖，原占位符配置会清空并恢复为未配置；任务模板字段及其占位符不变。</div><div class="history-note">取消或模拟上传失败将保留原文件和配置。</div>`,`${btn('取消','file-change-cancel')}${btn('确认更换','file-change-confirm',{kind:'primary'})}`)}
 
-function openProjectPicker(source,readonly=false){
+function openProjectPicker(source,readonly=false,exclude=false){
   let selected=[],returnDraft=null,templateId=null,scope='specified';
-  if(source==='template'){syncTemplateDraft();returnDraft=JSON.parse(JSON.stringify(state.modal.draft));templateId=state.modal.id||null;selected=[...(returnDraft.projectIds||[])]}
-  else{const t=templateById(source);scope=t.scope;selected=t.scope==='all'?PROJECTS.map(x=>x.id):[...t.projectIds]}
-  state.projectPicker={source,readonly,scope,selected:new Set(selected),returnDraft,templateId,province:'',type:'',name:'',onlySelected:false,page:1,pageSize:6};openModal('projects',{picker:true})
+  if(source==='template'){syncTemplateDraft();returnDraft=JSON.parse(JSON.stringify(state.modal.draft));templateId=state.modal.id||null;selected=[...(returnDraft[exclude?"excludedIds":"projectIds"]||[])]}
+  else{const t=templateById(source);scope=t.scope;selected=exclude?t.excludedIds||[]:effectiveIds(t)}
+  state.projectPicker={source,exclude,readonly,scope,selected:new Set(selected),returnDraft,templateId,province:'',type:'',name:'',onlySelected:false,page:1,pageSize:6};openModal('projects',{picker:true})
 }
 function projectFiltered(ignoreOnlySelected=false){const p=state.projectPicker;return PROJECTS.filter(x=>(!p.readonly||p.selected.has(x.id))&&(!p.province||x.province===p.province)&&(!p.type||x.type===p.type)&&(!p.name||x.name.includes(p.name))&&(ignoreOnlySelected||!p.onlySelected||p.selected.has(x.id)))}
 function projectStatusClass(status){return status==='在建'?'building':status==='已开工'?'started':status==='前期准备'?'preparing':'completed'}
@@ -413,58 +434,70 @@ function syncProjectSelectionUi(){
 function renderProjectsModal(){
   const p=state.projectPicker,rows=projectFiltered(),pages=Math.max(1,Math.ceil(rows.length/p.pageSize));p.page=Math.min(p.page,pages);const pageRows=rows.slice((p.page-1)*p.pageSize,p.page*p.pageSize);
   const readonly=p.readonly;
-  return modalShell(readonly?'查看适用项目':'选择适用项目',`${readonly&&p.scope==='all'?'<div class="info" style="margin-bottom:12px">当前范围为“全部项目”，包含下列现有项目及未来新增项目；下列明细仅展示当前项目。</div>':''}<div class="project-tools"><div class="field"><label for="projectProvince">所属省份</label><select class="select" id="projectProvince"><option value="">全部</option>${[...new Set(PROJECTS.map(x=>x.province))].map(x=>`<option ${p.province===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div><div class="field"><label>工程类型</label><select class="select" id="projectType"><option value="">全部</option>${[...new Set(PROJECTS.map(x=>x.type))].map(x=>`<option ${p.type===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>项目名称</label><input class="control" id="projectName" value="${esc(p.name)}" placeholder="请输入项目名称"></div>${btn('查询','project-query',{kind:'primary',icon:'search'})}${btn('重置','project-reset',{icon:'reset'})}</div>
+  const title=(readonly?'查看':'选择')+(p.exclude?'剔除项目':'适用项目');
+  const hint=p.exclude?(readonly?'下列项目已从当前模板版本剔除。':'勾选需要从当前模板版本剔除的项目，取消勾选可恢复适用。'):readonly&&p.scope==='all'?'仅展示扣除剔除名单后的现有适用项目，未来新增项目默认纳入范围。':'';
+  return modalShell(title,`${hint?`<div class="info" style="margin-bottom:12px">${hint}</div>`:''}<div class="project-tools"><div class="field"><label for="projectProvince">所属省份</label><select class="select" id="projectProvince"><option value="">全部</option>${[...new Set(PROJECTS.map(x=>x.province))].map(x=>`<option ${p.province===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div><div class="field"><label>工程类型</label><select class="select" id="projectType"><option value="">全部</option>${[...new Set(PROJECTS.map(x=>x.type))].map(x=>`<option ${p.type===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>项目名称</label><input class="control" id="projectName" value="${esc(p.name)}" placeholder="请输入项目名称"></div>${btn('查询','project-query',{kind:'primary',icon:'search'})}${btn('重置','project-reset',{icon:'reset'})}</div>
     ${!readonly?`<div class="project-actions"><span class="count">已选：<strong>${p.selected.size}</strong> 个项目</span>${btn('全选筛选结果','project-select-all',{small:true})}${btn('清空','project-clear',{small:true})}<label class="check-row"><input type="checkbox" id="onlySelected" ${p.onlySelected?'checked':''}>仅看已选</label></div>`:`<div class="project-actions"><span class="count">当前范围共 ${p.selected.size} 个项目</span></div>`}
     <div class="project-scroll"><table class="simple-table project-table"><thead><tr><th style="width:56px">${readonly?'序号':`<input type="checkbox" data-action="project-page-toggle" ${pageRows.length&&pageRows.every(x=>p.selected.has(x.id))?'checked':''} title="当前页全选">`}</th><th>项目名称</th><th style="width:106px">所属省份</th><th style="width:114px">工程类型</th><th style="width:104px">项目总监</th><th style="width:104px">工程状态</th></tr></thead><tbody>${pageRows.map((x,i)=>`<tr class="${p.selected.has(x.id)?'selected':''}"><td>${readonly?(p.page-1)*p.pageSize+i+1:`<input type="checkbox" data-action="project-toggle" data-id="${x.id}" ${p.selected.has(x.id)?'checked':''}>`}</td><td>${esc(x.name)}</td><td>${esc(x.province)}</td><td>${esc(x.type)}</td><td>${esc(x.director)}</td><td><span class="project-status ${projectStatusClass(x.status)}">${esc(x.status)}</span></td></tr>`).join('')}</tbody></table></div>
-    <div class="pager"><span>共 ${rows.length} 条，筛选和翻页保留勾选</span><div class="pager-right">${Array.from({length:pages},(_,i)=>`<button class="page-btn ${p.page===i+1?'active':''}" data-action="project-page" data-page="${i+1}">${i+1}</button>`).join('')}</div></div>`,readonly?btn('关闭','project-close'):`${btn('取消','project-cancel')}${btn('确定','project-confirm',{kind:'primary'})}`,'xwide')
+    <div class="pager"><span>共 ${rows.length} 条${readonly?'':'，筛选和翻页保留勾选'}</span><div class="pager-right">${Array.from({length:pages},(_,i)=>`<button class="page-btn ${p.page===i+1?'active':''}" data-action="project-page" data-page="${i+1}">${i+1}</button>`).join('')}</div></div>`,readonly?btn('关闭','project-close'):`${btn('取消','project-cancel')}${btn('确定','project-confirm',{kind:'primary'})}`,'xwide')
 }
 function closeProjectPicker(confirmed){
-  const p=state.projectPicker;if(confirmed&&p.source==='template'){state.modal=null;openModal('template',{id:p.templateId,draft:{...p.returnDraft,projectIds:[...p.selected]}})}
-  else if(confirmed&&p.source!=='template'){}
-  else if(p.source==='template'){state.modal=null;openModal('template',{id:p.templateId,draft:p.returnDraft})}
-  else closeModal();state.projectPicker=null
+  const p=state.projectPicker;state.projectPicker=null;
+  if(p.source!=='template')return closeModal();
+  if(confirmed)p.returnDraft[p.exclude?'excludedIds':'projectIds']=[...p.selected];
+  openModal('template',{id:p.templateId,draft:p.returnDraft})
 }
 
 function renderConfirmModal(m){
   const t=m.id?templateById(m.id):null;
   if(m.action==='stop')return modalShell('停用模板',`<div class="alert">确定停用 ${esc(t.number)} / V${t.version} 吗？停用不影响历史业务记录，项目新增时将重新匹配可用模板。</div>`,`${btn('取消','modal-close')}${btn('确认停用','stop-confirm',{kind:'primary',id:t.id})}`);
   if(m.action==='delete')return modalShell('删除模板',`<div class="danger-note">确定删除 ${esc(t.number)} / V${t.version} 吗？编号与版本号均不回收、不复用。</div>`,`${btn('取消','modal-close')}${btn('确认删除','delete-confirm',{kind:'danger',id:t.id})}`);
-  if(m.action==='copy')return modalShell('复制模板',`<div class="confirm-card"><dl class="confirm-grid"><dt>来源编号</dt><dd>${esc(t.number)}</dd><dt>来源版本</dt><dd>V${t.version}</dd><dt>继承内容</dt><dd>任务字段、Word文件、项目范围及备注</dd><dt>复制结果</dt><dd>生成新编号、新版本，状态未启用</dd></dl></div><div class="history-note">复制后的字段与Word文件独立调整，不影响来源版本。</div>`,`${btn('取消','modal-close')}${btn('确认复制','copy-confirm',{kind:'primary',id:t.id})}`);
+  if(m.action==='copy')return modalShell('复制模板',`<div class="confirm-card"><dl class="confirm-grid"><dt>来源编号</dt><dd>${esc(t.number)}</dd><dt>来源版本</dt><dd>V${t.version}</dd><dt>继承内容</dt><dd>任务字段、Word文件、项目范围、剔除名单及备注</dd><dt>复制结果</dt><dd>生成新编号、新版本，状态未启用</dd></dl></div><div class="history-note">复制后的字段与Word文件独立调整，不影响来源版本。</div>`,`${btn('取消','modal-close')}${btn('确认复制','copy-confirm',{kind:'primary',id:t.id})}`);
 }
 function unknownTokens(t){const valid=new Set(t.fields.flatMap(f=>[f.id,...(f.columns||[]).map(c=>c.id)])),plain=(t.wordHtml||'').replace(/<[^>]+>/g,' '),tokens=[...plain.matchAll(/\$\{([^}]+)\}/g)].map(x=>x[1]);return [...new Set(tokens.filter(x=>!valid.has(x)).map(x=>`\${${x}}`))]}
-function validateForEnable(t){const errors=[],unknown=unknownTokens(t),definitionError=t.fields.length?t.fields.map(f=>fieldDefinitionError(f)).find(Boolean):'任务模板至少需要一个有效字段';t.wordUnknown=unknown;if(!t.name||!t.file)errors.push('基础信息或Word文件不完整');if(definitionError)errors.push(definitionError);else if(!t.taskConfigured)errors.push('任务模板发生变更后尚未重新保存');if(!t.wordConfigured)errors.push('Word模板尚未完成有效配置并保存');if(unknown.length)errors.push(`Word中存在未知占位符：${unknown.join('、')}`);if(t.scope==='specified'&&!t.projectIds.length)errors.push('指定项目范围至少选择一个项目');return errors}
+function validateForEnable(t){const errors=[],unknown=unknownTokens(t),definitionError=t.fields.length?t.fields.map(f=>fieldDefinitionError(f)).find(Boolean):'任务模板至少需要一个有效字段';t.wordUnknown=unknown;if(!t.name||!t.file)errors.push('基础信息或Word文件不完整');if(definitionError)errors.push(definitionError);else if(!t.taskConfigured)errors.push('任务模板发生变更后尚未重新保存');if(!t.wordConfigured)errors.push('Word模板尚未完成有效配置并保存');if(unknown.length)errors.push(`Word中存在未知占位符：${unknown.join('、')}`);if(t.scope==='specified'&&!t.projectIds.length)errors.push('指定项目范围至少选择一个项目');if(t.scope==='all'&&!effectiveIds(t).length)errors.push(emptyRange);return errors}
 function multipleAllowed(id){
   const name=state.directories.find(d=>d.id===id)?.name;
   return name==='监理日记'||name==='旁站记录';
 }
 function ruleText(id){
-  return multipleAllowed(id)?'同一项目可同时使用多个通用和指定模板，新增时选择一个。':'每个项目仅一个模板生效，指定项目优先，未指定时使用通用模板。';
+  return multipleAllowed(id)?'同一项目可同时使用多个通用和指定模板，新增时选择一个。':'每个项目仅一个模板生效，指定项目优先，未指定时匹配唯一适用的通用模板。';
 }
-function getScopeConflicts(t,scope,projectIds){
+const emptyRange='剔除后暂无适用项目，请至少保留一个适用项目。';
+function effectiveIds(t){
+  return t.scope==='specified'?t.projectIds:PROJECTS.map(p=>p.id).filter(id=>!t.excludedIds?.includes(id))
+}
+function getScopeConflicts(t,scope=t.scope,projectIds=t.projectIds){
   if(multipleAllowed(t.dirId))return [];
-  if(scope==='all')return state.templates.filter(x=>x.dirId===t.dirId&&x.id!==t.id&&x.status==='active'&&x.scope==='all').map(x=>({type:'all',template:x}));
-  return state.templates.filter(x=>x.dirId===t.dirId&&x.id!==t.id&&x.status==='active'&&x.scope==='specified').flatMap(x=>x.projectIds.filter(id=>projectIds.includes(id)).map(id=>({type:'project',template:x,projectId:id})))
+  const ids=new Set(effectiveIds({...t,scope,projectIds}));
+  return state.templates.filter(x=>x.dirId===t.dirId&&x.id!==t.id&&x.status==='active'&&x.scope===scope)
+    .flatMap(template=>effectiveIds(template).filter(id=>ids.has(id)).map(projectId=>({template,projectId})))
 }
 function attemptEnable(id){const t=templateById(id),errors=validateForEnable(t);if(errors.length){openModal('validation',{id,errors});return}const conflicts=getScopeConflicts(t,t.scope,t.projectIds);if(conflicts.length)openModal('enable-conflict',{id,conflicts,mode:'enable'});else openModal('enable-conflict',{id,conflicts:[],mode:'enable'})}
 function renderValidationModal(m){return modalShell('启用校验未通过',`<div class="danger-note">当前模板暂不能启用，请先完成以下事项：</div><ul class="unknown-list">${m.errors.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,btn('知道了','modal-close'))}
 function openConflictForScope(t,draft,conflicts){openModal('enable-conflict',{id:t.id,conflicts,mode:'scope',draft})}
 function renderConflictModal(m){
-  const t=templateById(m.id),all=m.conflicts.some(x=>x.type==='all'),title=m.mode==='scope'?'项目范围冲突确认':'模板启用确认';
-  const table=m.conflicts.filter(x=>x.type==='project').map((c,i)=>`<tr><td>${i+1}</td><td>${esc(projectById(c.projectId)?.name||'')}</td><td>${esc(c.template.number)} / V${c.template.version}</td><td>${esc(t.number)} / V${t.version}</td><td>从原版本移除并关联目标版本</td></tr>`).join('');
-  return modalShell(title,`<div class="alert">${m.conflicts.length?'检测到适用范围冲突，确认后将按规则一次性迁移。':'启用校验已通过，确认启用该模板吗？'}</div>
-    <div class="confirm-card"><dl class="confirm-grid"><dt>模板名称</dt><dd>${esc(t.name)}</dd><dt>目标版本</dt><dd>${esc(t.number)} / V${t.version}</dd><dt>目标范围</dt><dd>${m.draft?(m.draft.scope==='all'?'全部项目':`${m.draft.projectIds.length}个项目`):scopeText(t)}</dd><dt>当前状态</dt><dd>${statusLabel(t.status)}</dd></dl></div>
-    ${all?`<div class="danger-note">新通用模板启用后，旧通用模板 ${esc(m.conflicts.find(x=>x.type==='all').template.number)} / V${m.conflicts.find(x=>x.type==='all').template.version} 将自动停用；已启用的指定项目模板不受影响。</div>`:''}
-    ${table?`<table class="simple-table conflict-table"><thead><tr><th>序号</th><th>冲突项目</th><th>原模板版本</th><th>目标版本</th><th>处理结果</th></tr></thead><tbody>${table}</tbody></table>`:''}
-    <div class="history-note">${multipleAllowed(t.dirId)?'该模板可与其他适用模板同时生效，不会迁移项目或停用其他模板。':'旧指定模板移除冲突项目后若无剩余项目将自动停用。'}历史业务记录始终保留原关联模板版本，不受本次操作影响。</div>`,`${btn('取消','modal-close')}${btn(m.mode==='scope'?'确认调整':'确认启用','conflict-confirm',{kind:'primary'})}`,'wide')
+  const t=templateById(m.id);
+  if(m.conflicts.length){
+    const rows=m.conflicts.map(({template:x,projectId})=>`<tr><td>${esc(x.name)}</td><td>${esc(x.number)} / V${x.version}</td><td>${esc(projectById(projectId).name)}</td></tr>`).join('');
+    return modalShell(m.mode==='scope'?'项目范围冲突':'模板启用冲突',`
+      <div class="alert">“${esc(t.name)}”（V${t.version}）与以下已启用模板存在项目重叠，请先停用冲突模板或调整适用范围。</div>
+      <table class="simple-table conflict-table"><thead><tr><th>已启用模板</th><th>编号 / 版本</th><th>重叠项目</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="history-note">本次操作未生效，原有模板和历史记录保持不变。</div>`,btn(m.mode==='scope'?'返回编辑':'我知道了','modal-close',{kind:'primary'}),'wide')
+  }
+  return modalShell('模板启用确认',`<div class="alert">启用校验已通过，确认启用该模板吗？</div>
+    <div class="confirm-card"><dl class="confirm-grid"><dt>模板名称</dt><dd>${esc(t.name)}</dd><dt>目标版本</dt><dd>${esc(t.number)} / V${t.version}</dd><dt>适用范围</dt><dd>${scopeText(t)}${t.scope==='all'?'，已剔除 '+(t.excludedIds?.length||0)+' 个项目':''}</dd></dl></div>
+    <div class="history-note">${ruleText(t.dirId)}历史记录不受影响。</div>`,btn('取消','modal-close')+btn('确认启用','conflict-confirm',{kind:'primary'}),'wide')
 }
 function applyConflict(){
-  const m=state.modal,t=templateById(m.id),scope=m.draft?.scope||t.scope,ids=m.draft?.projectIds||t.projectIds;
-  for(const c of m.conflicts){if(c.type==='all'){c.template.status='stopped'}else{c.template.projectIds=c.template.projectIds.filter(x=>x!==c.projectId);if(!c.template.projectIds.length)c.template.status='stopped'}}
-  if(m.mode==='scope'){const d=m.draft;if(t.status==='draft')t.name=d.name;t.scope=d.scope;t.projectIds=[...d.projectIds];t.remark=d.remark;if(d.fileChanged){t.file=d.file;t.wordConfigured=false;t.wordUnknown=[];t.wordHtml=''}}
-  else{t.status='active';t.wasEnabled=true;t.enabledAt=nowText()}
-  closeModal();render();toast(m.mode==='scope'?'项目范围已按冲突规则完成一致性更新。':m.conflicts.length?'模板已启用，冲突项目迁移完成。':'模板已启用。')
+  const m=state.modal,t=templateById(m.id);
+  if(!state.authorized||m.mode!=='enable'||m.conflicts.length||!t||t.status==='active')return;
+  if(validateForEnable(t).length||getScopeConflicts(t).length)return attemptEnable(t.id);
+  t.status='active';t.wasEnabled=true;t.enabledAt=nowText();
+  closeModal();render();toast('模板已启用。')
 }
 function duplicateTemplate(src,folderId,reference=false){
+  if(!canAddTemplate(folderId))throw new Error('仅允许在三级目录新增模板');
   const dir=rootOf(folderId),c=state.counters[dir.id],cp=JSON.parse(JSON.stringify(src));
   c.serial++;c.version++;
   Object.assign(cp,{id:'copy-'+dir.id+'-'+c.version,dirId:dir.id,folderId,
@@ -476,6 +509,7 @@ function duplicateTemplate(src,folderId,reference=false){
   return cp
 }
 function copyTemplate(id){
+  if(!canCopyTemplate(id))return;
   const src=templateById(id),cp=duplicateTemplate(src,src.folderId);
   state.templates.push(cp);closeModal();render();toast('复制成功：'+cp.number+' / V'+cp.version)
 }
@@ -592,12 +626,15 @@ function renderDetailTestInput(c,row=0){const name=`${c.id}_${row}`,defaults=c.d
 function renderTestDetail(f){return `<div class="table-wrap"><table class="simple-table preview-table"><thead><tr>${f.columns.map(c=>`<th>${esc(c.name)}</th>`).join('')}<th style="width:64px">操作</th></tr></thead><tbody id="testDetailBody-${f.id}" data-detail-id="${f.id}"><tr>${f.columns.map(c=>`<td>${renderDetailTestInput(c,0)}</td>`).join('')}<td><a class="row-delete" data-action="test-row-delete">删除</a></td></tr></tbody></table></div><button type="button" class="btn small" data-action="test-row-add" data-id="${f.id}" style="margin-top:8px">${icon('plus')}新增一行</button>`}
 function validateTestForm(){const form=$('#testForm'),t=currentTemplate();if(!form.checkValidity()){form.reportValidity();return false}for(const f of t.fields.filter(x=>x.required)){if(f.type==='radio'&&!form.querySelector(`input[name="${f.id}"]:checked`))return toast(`${f.name}为必填项。`,'error'),false;if(f.type==='checkbox'&&!form.querySelector(`input[name="${f.id}"]:checked`))return toast(`${f.name}至少选择一项。`,'error'),false;if(f.type==='signature'&&!form.querySelector(`[name="${f.id}"]`)?.value)return toast(`${f.name}为必填项，请完成模拟签名。`,'error'),false;if(f.type==='detail'){const body=form.querySelector(`[data-detail-id="${f.id}"]`),has=[...body.querySelectorAll('input,textarea,select')].some(x=>x.type==='file'?x.files?.length:x.type==='checkbox'||x.type==='radio'?x.checked:Boolean(x.value));if(!has)return toast(`${f.name}为必填项，请至少填写一条明细。`,'error'),false}}return true}
 
-function matchingTemplates(dirId,projectId){
+function resolveTemplates(dirId,projectId){
   const active=state.templates.filter(t=>t.dirId===dirId&&t.status==='active');
   const specific=active.filter(t=>t.scope==='specified'&&t.projectIds.includes(projectId));
-  const matches=specific.concat(active.filter(t=>t.scope==='all'));
-  return multipleAllowed(dirId)?matches:matches.slice(0,1);
+  const general=active.filter(t=>t.scope==='all'&&!t.excludedIds?.includes(projectId));
+  if(multipleAllowed(dirId))return {matches:specific.concat(general)};
+  const choices=specific.length?specific:general;
+  return choices.length>1?{matches:[],ambiguous:true}:{matches:choices}
 }
+function matchingTemplates(dirId,projectId){return resolveTemplates(dirId,projectId).matches}
 function matchTemplate(dirId,projectId){
   const matches=matchingTemplates(dirId,projectId);
   return matches.length===1?matches[0]:null;
@@ -615,12 +652,12 @@ function renderProjectCall(){
   const t=matches.length===1?matches[0]:matches.find(x=>x.id===state.callTemplateId);
   return `<div class="crumb">工程管理<span>›</span>项目端业务调用演示</div><div class="page-head"><h1 class="page-title">项目端模板匹配</h1><div class="page-meta">${btn('返回模板配置','back-main',{icon:'back'})}</div></div><section class="panel" style="max-width:1200px;margin:0 auto;padding:16px"><div class="form-grid"><div class="field"><label>当前业务菜单</label><select class="select" id="callDir">${childrenOf().map(x=>`<option value="${x.id}" ${x.id===d.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div class="field"><label>当前项目</label><select class="select" id="callProject">${PROJECTS.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div></div>
   <div style="display:flex;align-items:center;gap:12px;margin-top:16px"><span>${ruleText(d.id)} 当前可用 ${matches.length} 个。</span>${matches.length!==1?btn(t?'重新选择模板':'新增','new-call',{kind:'primary',disabled:!matches.length}):''}</div>
-  ${t?`<div class="info" style="margin-top:15px">当前模板：<strong>${esc(t.name)}</strong>　<strong>${esc(t.number)} / V${t.version}</strong>（${t.scope==='specified'?'指定项目':'全部项目'}）。</div><div class="preview-form">${t.fields.map(f=>`<div class="preview-field"><label>${esc(f.name)}${f.required?'<span class="required"> *</span>':''}</label>${renderInputPreview(f)}</div>`).join('')}</div>`:matches.length?'':`<div class="danger-note" style="margin-top:15px">当前项目暂无可用的${esc(d.name)}模板，请联系企业管理员完成模板配置并启用后，再进行操作。</div>`}
+  ${t?`<div class="info" style="margin-top:15px">当前模板：<strong>${esc(t.name)}</strong>　<strong>${esc(t.number)} / V${t.version}</strong>（${t.scope==='specified'?'指定项目':'全部项目'}）。</div><div class="preview-form">${t.fields.map(f=>`<div class="preview-field"><label>${esc(f.name)}${f.required?'<span class="required"> *</span>':''}</label>${renderInputPreview(f)}</div>`).join('')}</div>`:matches.length?'':`<div class="danger-note" style="margin-top:15px">${resolveTemplates(d.id,p.id).ambiguous?"当前项目匹配多个通用模板，请联系企业管理员调整适用范围后再新增。":`当前项目暂无可用的${esc(d.name)}模板，请联系企业管理员完成模板配置并启用后，再进行操作。`}</div>`}
   <div class="history-note">历史记录 R-2026-001 始终调用原关联模板 JLRZ-005 / V5；模板范围变更、停用及新版本均不影响历史业务记录。</div></section>`
 }
 
 function showFloatingMenu(anchor,html){document.querySelector('.more-menu')?.remove();const r=anchor.getBoundingClientRect(),menu=document.createElement('div');menu.className='more-menu';menu.innerHTML=html;menu.style.left=Math.min(r.left,window.innerWidth-140)+'px';menu.style.top=Math.min(r.bottom+4,window.innerHeight-170)+'px';document.body.appendChild(menu)}
-function showTemplateMore(anchor,id){const t=templateById(id);showFloatingMenu(anchor,`<button data-action="test-open" data-id="${id}">测试导出</button><button data-action="copy-open" data-id="${id}">复制</button>${t.status==='draft'?`<button class="danger" data-action="delete-open" data-id="${id}">删除</button>`:''}`)}
+function showTemplateMore(anchor,id){const t=templateById(id);showFloatingMenu(anchor,`<button data-action="test-open" data-id="${id}">测试导出</button>${canCopyTemplate(id)?`<button data-action="copy-open" data-id="${id}">复制</button>`:''}${t.status==='draft'?`<button class="danger" data-action="delete-open" data-id="${id}">删除</button>`:''}`)}
 function showDirectoryMenu(anchor,id){
   const add=dirPath(id).length<3?`<button data-action="dir-add" data-id="${id}">新增目录</button>`:'';
   showFloatingMenu(anchor,`${add}<button data-action="dir-edit" data-id="${id}">编辑目录</button><button class="danger" data-action="dir-delete-open" data-id="${id}">删除目录</button>`)
@@ -658,7 +695,7 @@ document.addEventListener('click',e=>{
   else if(a==='query-reset'){state.keyword='';state.statusFilter='';render()}
   else if(a==='template-add'||a==='method-confirm'){
     if(!state.authorized)return toast('当前账号无新增权限。','error');
-    if(!currentDir()?.parentId)return toast('请选择二级或三级目录。','warn');
+    if(!canAddTemplate())return toast('请选择三级目录。','warn');
     if(a==='template-add'){
       openModal('creation-method');$('input[name="creationMethod"]:checked')?.focus()
     }else if($('input[name="creationMethod"]:checked')?.value==='manual'){
@@ -670,9 +707,11 @@ document.addEventListener('click',e=>{
   else if(a==='template-edit'){if(!state.authorized)return toast('当前账号无编辑权限。','error');openModal('template',{id})}
   else if(a==='template-save')saveTemplate(id||null)
   else if(a==='file-choose'){if(el.dataset.locked)return toast('当前版本内容已锁定。','warn');$('#wordFileInput')?.click()}
-  else if(a==='file-remove'){state.modal.draft.file='';state.modal.draft.fileChanged=true;renderModal()}
+  else if(a==='file-remove'){syncTemplateDraft();state.modal.draft.file='';state.modal.draft.fileChanged=true;renderModal()}
   else if(a==='file-change-cancel'){const ret=state.modal.returnModal;state.modal=ret;renderModal()}
   else if(a==='file-change-confirm'){const m=state.modal,ret=m.returnModal;ret.draft.file=m.file;ret.draft.fileChanged=true;state.modal=ret;renderModal()}
+  else if(a==='template-exclude'&&state.authorized)openProjectPicker('template',false,true)
+  else if(a==='excluded-view'&&state.authorized)openProjectPicker(id,true,true)
   else if(a==='template-projects')openProjectPicker('template')
   else if(a==='projects-view'){if(!state.authorized)return toast('当前账号无查看配置范围权限。','error');openProjectPicker(id,true)}
   else if(a==='project-query'){const p=state.projectPicker;p.province=$('#projectProvince').value;p.type=$('#projectType').value;p.name=$('#projectName').value.trim();p.page=1;renderModal()}
@@ -694,7 +733,7 @@ document.addEventListener('click',e=>{
   else if(a==='word-open'){if(!state.authorized)return toast('当前账号无Word模板操作权限。','error');state.activeTemplateId=id;state.wordPreview=el.dataset.preview==='1'||templateById(id).status!=='draft';state.wordSearch='';state.view='word';render()}
   else if(a==='more')showTemplateMore(el,id)
   else if(a==='test-open'){const t=templateById(id);if(!t.taskConfigured||!t.wordConfigured)return openModal('validation',{id,errors:['成功测试导出需要有效任务模板与有效Word配置']});state.activeTemplateId=id;state.view='test';render()}
-  else if(a==='copy-open')openModal('confirm',{action:'copy',id})
+  else if(a==='copy-open'&&canCopyTemplate(id))openModal('confirm',{action:'copy',id})
   else if(a==='delete-open')openModal('confirm',{action:'delete',id})
   else if(a==='template-stop')openModal('confirm',{action:'stop',id})
   else if(a==='template-enable')attemptEnable(id)
@@ -730,7 +769,7 @@ document.addEventListener('click',e=>{
 });
 
 document.addEventListener('change',e=>{
-  if(e.target.id==='wordFileInput'&&e.target.files[0]){const file=e.target.files[0],m=state.modal;if(m.draft.file)openModal('file-confirm',{file:file.name,returnModal:m});else{m.draft.file=file.name;m.draft.fileChanged=true;renderModal()}}
+  if(e.target.id==='wordFileInput'&&e.target.files[0]){syncTemplateDraft();const file=e.target.files[0],m=state.modal;if(m.draft.file)openModal('file-confirm',{file:file.name,returnModal:m});else{m.draft.file=file.name;m.draft.fileChanged=true;renderModal()}}
   else if(e.target.name==='tplScope'){syncTemplateDraft();state.modal.draft.scope=e.target.value;renderModal()}
   else if(e.target.id==='onlySelected'){state.projectPicker.onlySelected=e.target.checked;state.projectPicker.page=1;renderModal()}
   else if(e.target.id==='wordSearch'){state.wordSearch=e.target.value.trim();render()}
