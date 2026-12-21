@@ -1,0 +1,9 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;min-width:1180px;font:14px/1.6 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--bg)}
+body{overflow:hidden;letter-spacing:.006em}button,input,select,textarea{font:inherit}button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
+a{color:#096ad3;text-decoration:none;cursor:pointer}a:hover{text-decoration:underline;text-underline-offset:3px}
+::selection{background:#bfddff;color:#0c315c}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#eef3f8}::-webkit-scrollbar-thumb{background:#b8c6d7;border-radius:6px}::-webkit-scrollbar-thumb:hover{background:#91a6be}
+:focus-visible{outline:3px solid rgba(24,126,223,.28);outline-offset:2px}.hidden{display:none!important}
+.topbar{display:flex;align-items:center;padding:0 14px;gap:16px;color:#fff;background:linear-gradient(104deg,#075fa9 0%,#096db9 56%,#075fa9 100%);box-shadow:0 3px 10px rgba(10,57,102,.22);z-index:20}
+.brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;white-space:nowrap}.brand-mark{width:26px;height:26px;display:grid;place-items:center;border:2px solid #fff;border-radius:6px;transform:rotate(45deg)}.brand-mark span{font-size:11px;transform:rotate(-45deg)}
+.topnav{height:100%;display:flex;align-items:stretch}.topnav button{border:0;background:transparent;color:#fff;padding:0 14px;font-weight:600;cursor:default}.topnav button.active{margin:7px 0;background:#fff;color:var(--blue);border-radius:3px;box-shadow:0 2px 6px rgba(0,43,86,.18)}

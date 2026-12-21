@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; connect-src 'none'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>项目系统使用情况 · 企业级工作台</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><svg width="24" height="23" viewBox="0 0 24 23" aria-hidden="true"><path fill="white" d="M0 18 11 0 23 18 17 18 11 9 6 18Z"/></svg>企业级工作台</div>
+  <nav class="topnav" aria-label="应用"><button>门户</button><button>市场经营</button><button class="active" id="engineering">工程管理</button><button>人力资源</button><button>财务管理</button><button>行政综合</button><button>常用网站</button><button>AI浪潮</button><button>监理助理</button><button>大屏数据源</button></nav>
+  <div class="top-actions"><span>个人事务</span><span>数字大屏</span><em></em>管理员<i class="arrow"></i></div>
+</header>
+<aside>
+  <label class="search"><i></i><input type="search" placeholder="请输入关键字搜索" aria-label="搜索菜单"></label>
+  <nav id="sideMenu" aria-label="工程管理"></nav>
+</aside>
+<div class="workspace">
+  <nav class="tabsbar" aria-label="工作区"><button id="collapse" title="收起或展开导航">≪</button><button id="desk">工作台　×</button>
+    <button class="worktab" id="home" hidden>项目系统使用情况</button>
+    <div id="pages"></div><button id="moreTabs" title="向右滚动页签，至末尾后回到开头">≫</button>
+  </nav>
+  <main>
+    <section id="summary">
+      <form id="filters" autocomplete="off">
+        <label>项目名称<input id="keyword" class="control" placeholder="请输入项目名称"></label>
+        <label>实施部门<select class="control" id="dept"></select></label>
+        <label>工程状态<select class="control" id="state" title="按 Delete 或退格键清空工程状态"></select></label>
+        <div class="field pop">
+          <label for="range">统计时间</label>
+          <button type="button" class="control" id="range" aria-controls="calendar" aria-expanded="false" aria-haspopup="dialog">
+            <svg width="16" height="16" fill="none" viewBox="0 0 16 16" stroke="currentColor" aria-hidden="true"><rect x="1.5" y="3" width="13" height="11.5" rx="1.5"/><path d="M1.5 6.5h13M5 1v4m6-4v4"/></svg>
+            <span id="start"></span><span>至</span><span id="end"></span>
+          </button>
+          <div id="calendar" class="menu" role="dialog" aria-label="选择自然周" hidden></div>
+        </div>
+        <div class="actions"><button class="primary" type="submit">查询</button><button class="btn" id="reset" type="button">重置</button></div>
+      </form>
+      <div class="tools">
+        <div class="pop" id="exportBox">
+          <button id="export" class="primary" aria-expanded="false"></button>
+          <div class="menu" id="formats" hidden><button data-format="excel">导出汇总表（Excel）</button><button data-format="word">导出项目报告（Word）</button></div>
+        </div>
+        <span id="count"></span><div class="stamp" id="batch"></div>
+      </div>
+      <div id="grid" class="scroll"></div>
+      <div id="empty" hidden></div>
+      <div id="pager"></div>
+    </section>
+    <section id="detail" hidden></section>
+    <section id="denied" hidden>暂无查看权限</section>
+  </main>
+</div>
+<div role="status" id="toast" hidden></div>
+<script src="vendor/jszip.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/modules.js"></script>
+<script src="js/records.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/office.js"></script>
+<script src="js/workbench.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/summary.js"></script>
+<script src="js/tables.js"></script>
+<script src="js/detail.js"></script>
+<script src="js/export.js"></script>
+<script src="js/app.js"></script>
+</body></html>

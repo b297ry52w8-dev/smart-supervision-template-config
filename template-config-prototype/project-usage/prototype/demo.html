@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>演示场景 · 项目系统使用情况</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 "Microsoft YaHei",sans-serif;color:#20334e}
+header{background:linear-gradient(106deg,#09458a,#0969af);color:white;padding:13px max(20px,calc(50vw - 535px));font-size:18px;font-weight:600}
+main{max-width:1110px;margin:30px auto;padding:0 20px}h1{font-size:23px;margin:0}p{color:#59718d;margin:6px 0 26px}h2{font-size:17px;border-left:4px solid #075eb8;padding-left:10px;margin:24px 0 10px;line-height:20px}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;border:1px solid #d9e2ef;background:#d9e2ef}
+a{padding:10px 13px;background:white;color:#075eb8;text-decoration:none}a:hover{background:#e5f1ff}a span{display:inline-block;color:#627999;width:36px;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header>企业级工作台　 /　 项目系统使用情况</header>
+<main>
+<h1>本地演示场景</h1>
+<p>选择场景后可直接操作原型。浏览器返回此目录可切换场景。图 18 会自动生成并下载两项目的 ZIP。</p>
+<h2>汇总和详情</h2><nav id="modules"></nav>
+<h2>操作和边界</h2><nav id="states"></nav>
+<h2>专项验收</h2><nav id="extra"></nav>
+</main>
+<script src="js/modules.js"></script>
+<script>
+const titles=['汇总主表',...[...UsageModules].sort((a,b)=>a.id-b.id).map(m=>m.name),'主表右侧字段','导出菜单','旁站全期无记录','历史自然周人员明细','切换自然周后暂未查询','周一 06:30 待同步','仅查看权限','批量导出中（自动下载）','跨上线日统计','自然周选择器','跨月自然周','跨年自然周'];
+const cases={pages:'50 个施工中项目与跨页勾选',edge:'零分母、无记录、同名和历史人员',history:'监督前的自然周',monday:'周一 07:05 同步成功',failed:'整批失败，沿用上次数据',noBatch:'首次同步未完成',retry:'加载失败后重试',stale:'旧批次失效后重新查询',scope:'项目查看范围与导出范围不同',revoke:'下载前撤销导出权限',denied:'没有菜单查看权限',zipFail:'批量导出整包失败后重试'};
+function link(section,key,label,number=''){
+ const a=document.createElement('a');a.href='index.html?demo='+key;
+ if(number){const s=document.createElement('span');s.textContent=number;a.append(s)}
+ a.append(label);document.getElementById(section).append(a);
+}
+titles.forEach((title,i)=>{const n=String(i).padStart(2,'0');link(i<12?'modules':'states',n,title,n)});
+link('extra','tabs','同时打开 7 个项目');
+Object.entries(cases).forEach(([key,title])=>link('extra',key,title));
+</script>
+</body></html>
