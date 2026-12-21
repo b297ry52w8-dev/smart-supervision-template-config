@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="project-usage/icon.svg">
+<meta name="description" content="智慧监理 · 项目系统使用情况 V1.9 自然周版。在线操作项目汇总和使用详情，查阅 PRD、指标来源与计算规则。">
+<meta property="og:title" content="项目系统使用情况 · 自然周版 | 交互原型与 PRD">
+<meta property="og:description" content="按自然周查看项目汇总与使用详情，在线核对指标口径和产品需求文档。">
+<meta property="og:url" content="https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<title>项目系统使用情况 · 自然周版 | 交互原型与 PRD</title>
+<link rel="stylesheet" href="project-usage/review.css">
+<script defer src="project-usage/review.js"></script>
+</head>
+<body>
+<header>
+<strong>项目系统使用情况<small>V1.9 · 自然周版</small></strong>
+<a href="#prototype" aria-current="location">交互原型</a>
+<a href="#prd">PRD 说明</a>
+<a href="#metrics">指标口径</a>
+<div class="files">
+<a href="project-usage/prd-v1.9.pdf" target="_blank" rel="noopener">查看 PDF</a>
+<a href="project-usage/prd-v1.9.docx" download="项目系统使用情况PRD_V1.9_自然周版.docx">下载 Word</a>
+</div>
+</header>
+<iframe src="project-usage/prototype/index.html" title="项目系统使用情况交互原型"></iframe>
+<main hidden>
+<div class="wrap">
+<nav aria-label="产品需求文档目录">
+<a href="#sec-1" class="item">一、版本变更记录</a>
+<a href="#sec-2" class="item">二、全局说明</a>
+<a href="#sec-3" class="item">三、功能需求</a>
+<a href="#sec-3-1-1" class="item">3.1　自然周筛选</a>
+<a href="#sec-3-1-4" class="item">3.1.4　汇总查询</a>
+<a href="#metrics" class="key">3.1.5.1　指标口径 A–M</a>
+<a href="#sec-3-1-5-2" class="key">3.1.5.2　指标口径 N–Y</a>
+<a href="#sec-3-1-6" class="item">3.1.6　权限与勾选</a>
+<a href="#sec-3-2-1" class="item">3.2　项目详情</a>
+<a href="#sec-3-3-1" class="item">3.3　监理日记</a>
+<a href="#sec-3-3-3" class="item">3.3.3　日记问题明细</a>
+<a href="#sec-3-4-1" class="item">3.4　监理日志</a>
+<a href="#sec-3-5-1" class="item">3.5　监理月报</a>
+<a href="#sec-3-6-1" class="item">3.6　巡视记录</a>
+<a href="#sec-3-7-1" class="item">3.7　试验检测</a>
+<a href="#sec-3-8-1" class="item">3.8　监理通知单</a>
+<a href="#sec-3-9-1" class="item">3.9　考勤预留</a>
+<a href="#sec-3-10-1" class="item">3.10　隐蔽工程验收</a>
+<a href="#sec-3-11-1" class="item">3.11　监理联系单</a>
+<a href="#sec-3-12-1" class="item">3.12　旁站记录</a>
+<a href="#sec-3-13-1" class="item">3.13　报告与导出</a>
+<a href="#sec-3-14" class="item">3.14　异常及验收</a>
+<a href="#sec-4" class="item">四、待确认事项与优化</a>
+</nav>
+<article>
+<h1>项目系统使用情况｜产品需求文档</h1>
+<p>智慧监理系统　 /　 企业级工作台　　　　V1.9　产品评审稿　　　　2026年12月21日</p>
+<h2 id="sec-1">一、版本变更记录</h2>
+<div class="scroll"><table>
+<colgroup><col style="width:9.66%"><col style="width:17.05%"><col style="width:17.05%"><col style="width:56.25%"></colgroup>
+<thead>
+<tr><th>版本</th><th>日期</th><th>修改范围</th><th>变更内容</th></tr>
+</thead>
+<tbody>
+<tr><td>V1.9</td><td>2026-12-21</td><td>日记与汇总</td><td>日记及Word增加问题明细。统一试验检测名称和列序。统计时间固定为自然周。逐列列明取数来源与算法。</td></tr>
+<tr><td>V1.8</td><td>2026-12-21</td><td>日记统计、筛选</td><td>日记提交总篇数按项目、创建人及日记所属日期去重。调整工程状态选项。</td></tr>
+<tr><td>V1.7</td><td>2026-12-18</td><td>全文</td><td>按业务操作重编，集中通用规则，分列验收、待确认及二期建议。沿用V1.6业务口径。</td></tr>
+<tr><td>V1.6</td><td>2026-12-18</td><td>汇总列表</td><td>仅项目名称可跳转，指标与排序箭头使用深灰色。</td></tr>
+<tr><td>V1.5</td><td>2026-12-18</td><td>详情布局</td><td>两行项目信息独立于业务页签。</td></tr>
+<tr><td>V1.4</td><td>2026-12-18</td><td>统计输出</td><td>统一主表、Excel及Word首页的统计指标。</td></tr>
+<tr><td>V1.3</td><td>2026-12-18</td><td>数据同步</td><td>每日整批发布，区分历史实际量与监督期义务。</td></tr>
+</tbody>
+</table></div>
+<h4>业务目的</h4>
+<p>公司管理人员需要判断各项目在指定期间完成了多少应填任务、哪些巡视问题仍未闭环、哪些检测资料尚不完整。项目总监可按日、施工标段和人员核对差异，查阅日记中记录的问题。记录量仅反映系统使用情况，不能单独证明现场履职质量。</p>
+<h4>使用路径</h4>
+<p>企业级工作台 → 工程管理 → 项目上报汇总 → 项目系统使用情况。入口位于监理月报下方。在统计时间中选定自然周并查询，点击项目名称查看各模块，返回汇总页导出。</p>
+<div class="scroll"><table>
+<colgroup><col style="width:28.41%"><col style="width:71.59%"></colgroup>
+<thead>
+<tr><th>阅读指引</th><th>内容</th></tr>
+</thead>
+<tbody>
+<tr><td>第二部分　全局说明</td><td>统计范围、业务日期、有效状态、人员归属和每日同步。</td></tr>
+<tr><td>第三部分　功能需求</td><td>3.1 汇总查询与逐列取数口径　3.2 项目详情　3.3—3.12 各业务页签</td></tr>
+<tr><td>第三部分　交付验收</td><td>3.13 文件导出　3.14 跨页面验收与数据核对。</td></tr>
+<tr><td>第四部分　评审事项</td><td>业务待确认项、技术核对项及二期建议。</td></tr>
+</tbody>
+</table></div>
+<p>原型和演算均使用模拟数据。2026年1月1日为示例上线日，实施时读取实际配置。</p>
+<h2 id="sec-2">二、全局说明</h2>
+<h3 id="sec-2-1">2.1　适用范围与前置条件</h3>
+<div class="scroll"><table>
+<colgroup><col style="width:19.88%"><col style="width:80.12%"></colgroup>
+<thead>
+<tr><th>项目</th><th>产品要求</th></tr>
+</thead>
+<tbody>
+<tr><td>使用对象</td><td>具备相应权限的公司管理人员、项目管理人员。沿用现有组织和项目授权，不新增角色。</td></tr>
+<tr><td>首期范围</td><td>PC端项目汇总、使用详情及主表导出。九项业务统计，考勤仅展示表头。优先级建议为首期必交，二期建议不参与首期验收。</td></tr>
+<tr><td>使用前提</td><td>已配置上线日期，项目已创建生效。按项目ID关联实施部门、总监、人员和施工标段。需有有效同步批次才能展示统计结果。</td></tr>
+<tr><td>页面权限</td><td>查看和导出分别授权。菜单、查询、进入详情、生成和下载均检查当前项目权限。前端不可见不能替代服务端校验。</td></tr>
+<tr><td>单据与编码</td><td>沿用源单据编号及唯一ID。统计页不产生业务单号，不新增审批节点，不提供新增、编辑、删除、上传或审批操作。</td></tr>
+<tr><td>数据字典</td><td>工程状态、项目角色、日记问题分类、巡视结果、问题整改和检验结果沿用来源模块字典。同名人员和项目按各自ID区分。</td></tr>
+<tr><td>附件处理</td><td>只读取业务模块中已保存的附件关联。通知单回复和合格检验报告按各自规则判断。隐蔽验收视频和旁站附件不参与统计。</td></tr>
+<tr><td>导出内容</td><td>仅汇总页提供导出。Excel用于项目间比较，Word用于单个项目核对。范围和异常详见3.13。</td></tr>
+</tbody>
+</table></div>
+<h4>数据如何进入报告</h4>
+<p>现场人员在原业务模块提交记录。每日同步按业务归属日期重新汇总，发布成功后供查询与导出使用。审核状态、整改状态和数据完整性分别判断。例如，通知单审核通过但没有整改回复文件时，应计入发起数量和未闭环数量。</p>
+<p>统计页签共用已查询的项目和周期。切换页签不更改查询条件，也不回写业务记录。具体字段、分母和异常处理按所在页签执行。</p>
+<h3 id="sec-2-2">2.2　统计口径｜历史记录与监督时间</h3>
+<h4>先确定可查范围，再划分监督期</h4>
+<p>统一使用北京时间和自然日。每日07:00读取一次全部历史有效数据，成功后整批发布。数据截止日为该批处理日期的前一天。查询与导出均以已成功发布的批次为依据。</p>
+<div class="scroll"><table>
+<colgroup><col style="width:22.73%"><col style="width:77.27%"></colgroup>
+<thead>
+<tr><th>时间或范围</th><th>定义</th></tr>
+</thead>
+<tbody>
+<tr><td>查询期间</td><td>每次查询一个自然周，按北京时间从周一至周日，含首尾两日。可查上线前的历史周。周日不得晚于批次截止日。默认周未同步时按3.1.1节处理。</td></tr>
+<tr><td>监督起点</td><td>已有项目用统计功能上线日。上线后新增项目取项目在系统中创建生效日。即取两者中较晚日期，计划开工时间不参与一期计算。</td></tr>
+<tr><td>历史期间</td><td>早于项目监督起点。日记按人、按日保留实际填写量，关联问题逐条展示。保留其他模块的实际记录、使用人数及标段使用情况。日记、日志、月报不追算应填、缺失、完成率。</td></tr>
+<tr><td>日记与日志</td><td>完成率的计入范围为查询期间与监督期的交集。开始日取查询开始日与监督起点较晚者。结束日取查询截止日。交集为空时完成率展示“-”。</td></tr>
+<tr><td>监理月报</td><td>按所属年月累计到查询截止月份。监督起点所在月为首个监督月。更早的已编月份单列，详见3.5节。</td></tr>
+<tr><td>其余六个模块</td><td>按各自业务日期选取范围内记录，历史有效记录同样参与对应发现率、闭环率、完整率及数量统计。</td></tr>
+</tbody>
+</table></div>
+<h4>补传及跨期处理</h4>
+<p>按业务所属日期划分历史与监督期间。无论何时补传，下一批次都计回对应日期。首条记录变早或被删除只改变实际量，不改变监督起点。</p>
+<div class="scroll"><table>
+<colgroup><col style="width:17.90%"><col style="width:35.51%"><col style="width:46.59%"></colgroup>
+<thead>
+<tr><th>场景</th><th>输入与操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>历史补传</td><td>上线日为1月1日。2月补交上年10月同项目、同一人、同一天的两篇日记。</td><td>该日原无日记，提交总篇数增加1。两篇所记问题均归入原日，不产生历史缺失。</td></tr>
+<tr><td>项目新增</td><td>项目于2026年1月15日生效。查询1月12日至18日。</td><td>日记和日志只计算15日至18日共4个监督日。12日至14日不计缺失。</td></tr>
+<tr><td>从未填报</td><td>已进入监督期7天，30人、3个标段，无记录。</td><td>应填210人天、21标段天，实填均为0，两项完成率均为0.00%。</td></tr>
+<tr><td>跨期合计</td><td>12月29日至次年1月4日。监督前3天实填3人天，监督期4天应填8人天、实填7人天。</td><td>提交总篇数10，填写完成率7÷8＝87.50%。监督前3篇不计入完成率。</td></tr>
+</tbody>
+</table></div>
+<h3 id="sec-2-3">2.3　有效状态、人员归属与展示</h3>
+<div class="scroll"><table>
+<colgroup><col style="width:27.84%"><col style="width:72.16%"></colgroup>
+<thead>
+<tr><th>业务状态</th><th>同步时是否纳入</th></tr>
+</thead>
+<tbody>
+<tr><td>审批中、审核通过、审核退回</td><td>已提交且未删除均纳入。审批状态不影响数量。审核人不参与人员归属。</td></tr>
+<tr><td>暂存、主动撤回、已删除</td><td>不纳入。撤回重提恢复统计，按业务ID去重。无审批流程时取正式保存记录。</td></tr>
+<tr><td>修改与补传</td><td>下次同步重新计算。归属日期修改时原日期扣除、新日期计入。通知单与联系单保留首次发起时间。</td></tr>
+</tbody>
+</table></div>
+<h4>按人统计</h4>
+<p>每日同步读取项目人员档案。当前人员指同一项目至少配置一个项目角色的人员。角色只用于确定日记应填范围。按项目ID和创建人ID去重，同名不同ID分列，同人多角色一行。历史人员指当前名单外但期间有有效记录的创建人。</p>
+<p>日记监督期内显示全部应填人员，另补充有记录的历史人员。历史人员仅在实际填写的监督日计应填和实填。查询全在监督期前只显示有记录者。其余有人员表的业务仅展示各模块期间实际创建人，月报无人员表。</p>
+<h4>合计及显示精度</h4>
+<p>数量为整数，零显示0。使用人数按日或全周分别对创建人ID去重，不累加每日人数。按原始合计数重算比例，分子÷分母后以百分比展示。百分比、人均数四舍五入保留两位小数。分母为0或无监督义务时比例显示“-”。</p>
+<p>日期列不显示星期，跨年标明年份。业务记录先按项目、模块、业务ID去重，取批次时点的最后状态。日记另按人天去重，问题按明细ID去重。人员每日值通常为条数，日记和标段取1、0、-。不显示角色、打钩、补录率或及时率。</p>
+<div class="scroll"><table>
+<colgroup><col style="width:17.90%"><col style="width:35.51%"><col style="width:46.59%"></colgroup>
+<thead>
+<tr><th>场景</th><th>输入与操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>历史人员</td><td>7日内30名当前人员实填180人天，另两名历史人员各填3天。</td><td>应填216、实填186，完成率86.11%。历史人员其他日期为“-”。</td></tr>
+<tr><td>人员调离</td><td>原7天实填3天，下一批已不在当前名单。</td><td>一期按3天应填和3天实填显示100.00%，不能据此断定无漏填。</td></tr>
+</tbody>
+</table></div>
+<h3 id="sec-2-4">2.4　每日同步与批次一致性</h3>
+<h4>每天只发布一次完整结果</h4>
+<div class="scroll"><table>
+<colgroup><col style="width:22.73%"><col style="width:77.27%"></colgroup>
+<thead>
+<tr><th>环节</th><th>处理约定</th></tr>
+</thead>
+<tbody>
+<tr><td>启动</td><td>北京时间每日07:00执行一次。首次和后续均覆盖全部项目、全部历史有效数据及当前人员和标段关联，不按近30天截断。</td></tr>
+<tr><td>取数</td><td>以07:00为批次取数边界，读取当时已提交的数据，业务日期截至前一日。同步过程中新增或修改的记录下批处理。月报按所属年月，遵守3.5节。</td></tr>
+<tr><td>计算</td><td>按业务日期重算使用量。日记、日志和月报分开监督前与监督期。日记填写量和关联问题分别取数。删除、撤回、审核退回、补传及跨期回复按第二部分处理。</td></tr>
+<tr><td>发布</td><td>全部成功后一次性切换，统一记录批次号、数据截止日和实际成功时间。处理中继续读取上一成功批次。无手动刷新、无前端轮询。</td></tr>
+<tr><td>失败</td><td>任一项目失败则整批不发布。保留旧批次及原更新时间，后台记录失败项目与原因。前端依旧按已发布截止日校验，不展示失败项目名单。</td></tr>
+<tr><td>首次未成功</td><td>无可用批次时更新时间和截止日显示“-”，仅保留表头与等待提示，禁止导出。不得把未知数据转成0。</td></tr>
+</tbody>
+</table></div>
+<h4>跨批次处理</h4>
+<p>进入或查询读取最新成功批次。建议列表、详情及由该页面发起的导出绑定相同批次号。若新批次发布后旧结果已不可用，提示“统计数据已更新，请重新查询”，不静默混用新旧结果。权限始终按操作时的有效授权校验。</p>
+<div class="scroll"><table>
+<colgroup><col style="width:17.90%"><col style="width:35.51%"><col style="width:46.59%"></colgroup>
+<thead>
+<tr><th>场景</th><th>输入与操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>晨间更新</td><td>12月14日07:00开始，07:05成功。</td><td>完成前截至12日，完成后截至13日，顶部显示实际完成时间07:05。</td></tr>
+<tr><td>次日填报</td><td>12月14日08:00提交13日日记。</td><td>14日批次不变，15日成功后在13日展示，不判补录。</td></tr>
+<tr><td>整批失败</td><td>50个项目中2个失败。</td><td>仍显示上一批50个项目，更新时间不变。</td></tr>
+</tbody>
+</table></div>
+<h2 id="sec-3">三、功能需求</h2>
+<h3 id="sec-3-1">3.1　项目系统使用情况 · 汇总查询</h3>
+<p>功能路径　工程管理 → 项目上报汇总 → 项目系统使用情况。经授权的用户在此比较项目，定位需核对的项目并导出报告。</p>
+<div class="scroll"><table>
+<colgroup><col style="width:18.75%"><col style="width:81.25%"></colgroup>
+<thead>
+<tr><th>操作</th><th>输入和结果</th></tr>
+</thead>
+<tbody>
+<tr><td>进入页面</td><td>读取已授权项目和最近成功批次。默认上一自然周。已授权但没有业务记录的项目可以展示。未同步与无业务记录分别处理。</td></tr>
+<tr><td>填写条件</td><td>按项目名称、实施部门、工程状态和统计时间组合筛选。项目名称可模糊匹配。统计时间仅选择一个自然周，取消“统计周期”筛选项。</td></tr>
+<tr><td>查询</td><td>校验时间后按当前输入条件读取数据。结果区展示本次查询的项目、周期与统计值。查询后清空勾选。</td></tr>
+<tr><td>重置</td><td>恢复默认条件并执行查询，清空当页勾选。原型默认选择“施工中”，默认范围见4.1节。</td></tr>
+<tr><td>打开项目</td><td>仅点击项目名称进入该项目的监理日记页签。使用列表已查询的周期，不能把尚未提交的日期带入详情。</td></tr>
+<tr><td>导出</td><td>按点击导出时输入的日期和筛选条件校验。导出不自动执行列表查询。详见3.13。</td></tr>
+<tr><td>返回列表</td><td>还原查询输入、已有结果、排序、页码、勾选和滚动位置。重复打开同一项目时复用其页签。</td></tr>
+</tbody>
+</table></div>
+<h4>验收示例　区分所选周和已查询周</h4>
+<p>先查12月7日至13日并勾选温福项目。在统计时间中点击12月2日，控件显示11月30日至12月6日。暂不查询，点击项目名称仍查看12月7日至13日。返回主表直接导出，文件按11月30日至12月6日生成。点击查询后列表更新，勾选清空。</p>
+<h3 id="sec-3-1-1">3.1.1　统计时间｜自然周与待同步状态</h3>
+<div class="scroll"><table>
+<colgroup><col style="width:19.88%"><col style="width:20.46%"><col style="width:40.91%"><col style="width:18.75%"></colgroup>
+<thead>
+<tr><th>展示字段</th><th>业务来源</th><th>取数或计算</th><th>展示规则</th></tr>
+</thead>
+<tbody>
+<tr><td>默认时间</td><td>北京时间</td><td>以当天所在自然周的周一为准，向前取完整一周。进入页面和重置时带入。</td><td>上一自然周</td></tr>
+<tr><td>统计时间</td><td>周选择器</td><td>点击同一行中任意日期，一次选定该周周一至周日。起止日期不能单独编辑。</td><td>整周高亮</td></tr>
+<tr><td>可选范围</td><td>批次截止日</td><td>周日不晚于截止日才可选。未完整同步的周整行置灰，已同步的部分日期也不可单选。</td><td>按周禁用</td></tr>
+<tr><td>跨月、跨年</td><td>日历日期</td><td>相邻月日期补齐同一周。翻月仅切换日历视图，选中后同时回填起止日。</td><td>保留完整7天</td></tr>
+</tbody>
+</table></div>
+<p>周一同步前仍显示上一自然周，表内不填0、不标缺失、不生成该周文件。可另选已同步的历史周。同步后重新查询或重新进入，页面不轮询。</p>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/16.png"><img src="project-usage/images/16.png" alt="上一周待同步" width="1680" height="990" loading="lazy"></a></figure>
+<p>例：12月14日06:30，已同步至12月12日。默认仍为12月7日至13日，最晚可选11月30日至12月6日。同步至13日后开放12月7日至13日。</p>
+<h3 id="sec-3-1-2">3.1.2　统计时间｜选择与查询</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/15.png"><img src="project-usage/images/15.png" alt="改选自然周保留勾选" width="1680" height="990" loading="lazy"></a></figure>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/20.png"><img src="project-usage/images/20.png" alt="统计时间自然周选择器" width="1680" height="990" loading="lazy"></a></figure>
+<p>上图已勾选两项，改选11月30日至12月6日，列表仍为原结果。下图展开统计时间，周一至周日整行选中。一次只能选择一周，关闭日历不改变原值。</p>
+<h3 id="sec-3-1-3">3.1.3　统计时间｜跨月与跨年</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/21.png"><img src="project-usage/images/21.png" alt="跨月自然周" width="1680" height="990" loading="lazy"></a></figure>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/22.png"><img src="project-usage/images/22.png" alt="跨年自然周" width="1680" height="990" loading="lazy"></a></figure>
+<p>上图点击11月30日或12月1日至6日任一天，均选中11月30日至12月6日。下图选择2025年12月29日至2026年1月4日，跨年仍按同一周查询和导出。</p>
+<h3 id="sec-3-1-4">3.1.4　项目汇总｜查询与列表</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/00.png"><img src="project-usage/images/00.png" alt="项目汇总主表" width="1680" height="990" loading="lazy"></a></figure>
+<div class="scroll"><table>
+<colgroup><col style="width:19.88%"><col style="width:20.46%"><col style="width:40.91%"><col style="width:18.75%"></colgroup>
+<thead>
+<tr><th>展示字段</th><th>业务来源</th><th>取数或计算</th><th>展示规则</th></tr>
+</thead>
+<tbody>
+<tr><td>项目名称</td><td>项目台账</td><td>仅在授权范围内模糊匹配。</td><td>固定首个业务列</td></tr>
+<tr><td>实施部门</td><td>项目实施部门</td><td>复用现有部门选项，默认全部。</td><td>下拉</td></tr>
+<tr><td>工程状态</td><td>工程监理</td><td>依次为施工中、已交工、已竣工、终止、暂停。清空后显示“请选择”，查询不限工程状态。</td><td>原型默认施工中</td></tr>
+<tr><td>统计时间</td><td>3.1.1节</td><td>选择自然周后点击查询。重置恢复上一自然周及其他默认条件并查询。</td><td>周一至周日</td></tr>
+<tr><td>数据更新时间</td><td>已发布批次</td><td>记录整批成功发布时间，精确到秒。</td><td>页面顶部</td></tr>
+<tr><td>数据统计截至</td><td>已发布批次</td><td>取同批业务日期上限。</td><td>页面顶部</td></tr>
+</tbody>
+</table></div>
+<p>仅蓝色项目名称可进入详情，默认监理日记。表头和排序箭头深灰，数值深灰只读，无链接或手型。主表没有刷新数据按钮，也不提供分项目更新时间列。</p>
+<p>工程状态　选中状态框后按Delete或退格键可清空。修改状态立即清空勾选，查询前保留原列表。重置恢复默认条件并查询。</p>
+<h3 id="sec-3-1-5">3.1.5　汇总指标｜横向滚动后的右侧</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/11.png"><img src="project-usage/images/11.png" alt="主表右侧字段" width="2056" height="990" loading="lazy"></a></figure>
+<h4>主表、Excel与Word首页的对应关系</h4>
+<div class="scroll"><table>
+<colgroup><col style="width:22.73%"><col style="width:61.37%"><col style="width:15.90%"></colgroup>
+<thead>
+<tr><th>一级表头</th><th>二级字段，按项目分别统计</th><th>口径</th></tr>
+</thead>
+<tbody>
+<tr><td>监理日记</td><td>应填数量、实填数量、填写完成率</td><td>3.3节</td></tr>
+<tr><td>监理日志</td><td>应填数量、实填数量、填写完成率</td><td>3.4节</td></tr>
+<tr><td>监理月报</td><td>应编数量、已编数量、编制完成率</td><td>3.5节</td></tr>
+<tr><td>巡视记录</td><td>存在问题数、已闭环数、问题闭环率</td><td>3.6节</td></tr>
+<tr><td>试验检测</td><td>检验数量、数据完整数量、数据完整率</td><td>3.7节</td></tr>
+<tr><td>监理通知单</td><td>发起数量、已闭环数量、整改闭环率</td><td>3.8节</td></tr>
+<tr><td>考勤</td><td>应出勤数量、实出勤数量、出勤率</td><td>3.9节</td></tr>
+<tr><td>隐蔽工程验收</td><td>验收数量</td><td>3.10节</td></tr>
+<tr><td>监理联系单</td><td>发起数量</td><td>3.11节</td></tr>
+<tr><td>旁站记录</td><td>旁站数量</td><td>3.12节</td></tr>
+</tbody>
+</table></div>
+<p>固定勾选框和项目名称，其余列横向滚动。考勤三列保留表头，数据留空，不参与排序。最右侧依次为隐蔽工程验收、监理联系单、旁站记录，三列数量均可排序。</p>
+<p>按列查阅取数来源、计算规则和温福项目示例，见3.1.5.1、3.1.5.2节。使用人数和日记问题仅在明细展示，不计入主表。</p>
+<h3 id="metrics">3.1.5.1　主表取数与计算｜A至M列</h3>
+<p>以温福高铁浙江段2026年12月7日至13日为例。列号对应Excel，勾选框不占列。B至D为日记，E至G为日志，H至J为月报，K至M为巡视记录。</p>
+<div class="scroll"><table>
+<colgroup><col style="width:21.05%"><col style="width:23.06%"><col style="width:42.50%"><col style="width:13.39%"></colgroup>
+<thead>
+<tr><th>列及展示字段</th><th>业务来源</th><th>取数或计算</th><th>示例值</th></tr>
+</thead>
+<tbody>
+<tr><td>A　项目名称</td><td>项目台账的项目ID、项目名称</td><td>每个授权项目一行，按项目ID取完整名称。同名不同ID分别列示。</td><td>温福高铁浙江段</td></tr>
+<tr><td>B　应填数量</td><td>项目角色名单、日记创建人ID、日记所属日期</td><td>每日按人员ID去重。当前人员每个监督日计1人天，历史人员仅在实际填报的监督日计入。逐日求和。</td><td>56</td></tr>
+<tr><td>C　实填数量</td><td>监理日记的项目ID、创建人ID、日记所属日期</td><td>在应填范围内，同项目、同人、同日有有效日记计1人天。多篇不抵扣其他缺失。</td><td>49</td></tr>
+<tr><td>D　填写完成率</td><td>日记实填与应填人天</td><td>C列÷B列。只取监督期人天。监督前的有效填写只计入详情提交总篇数等实际量。</td><td>87.50%</td></tr>
+<tr><td>E　应填数量</td><td>项目关联施工标段ID、监督日期</td><td>按当前关联标段ID去重。每个标段每个监督日计1标段天，逐日求和。</td><td>21</td></tr>
+<tr><td>F　实填数量</td><td>监理日志的项目ID、施工标段ID、日志所属日期</td><td>每个应填标段在同日有有效日志计1标段天。同一标段同日多份，实填只计1。</td><td>18</td></tr>
+<tr><td>G　填写完成率</td><td>日志实填与应填标段天</td><td>F列÷E列。上传总份数按有效日志ID计数，示例为19份，不能代替实填标段天。</td><td>85.71%</td></tr>
+<tr><td>H　应编数量</td><td>监督起始月、所选周周日、月报所属年月</td><td>从监督起始月连续计至统计截止月，含首尾。周日为月末或该月已有月报时计至当月，否则计至上月。</td><td>11</td></tr>
+<tr><td>I　已编数量</td><td>监理月报的项目ID、所属年月</td><td>在应编范围内按项目和年月去重。监督起始月前的已编月份另列，不计入本列。</td><td>10</td></tr>
+<tr><td>J　编制完成率</td><td>监督期已编与应编月份数</td><td>I列÷H列。按月份累计，不受所选周周一起始日期截断。</td><td>90.91%</td></tr>
+<tr><td>K　存在问题数</td><td>巡视日期、巡视记录ID、巡视结果</td><td>取结果为“存在问题”的记录数。一条巡视记录有多个问题仍计1条。</td><td>10</td></tr>
+<tr><td>L　已闭环数</td><td>巡视记录的问题整改状态</td><td>在K列范围内，问题整改状态为“验收通过”的记录数。空状态仍属未闭环。</td><td>8</td></tr>
+<tr><td>M　问题闭环率</td><td>巡视已闭环与存在问题记录数</td><td>L列÷K列。只对存在问题的记录计算，正常记录不参与。</td><td>80.00%</td></tr>
+</tbody>
+</table></div>
+<p>项目监督起点取功能上线日和项目创建生效日中较晚者。整周在监督前时，B至G列显示“-”。无应编月份时，H至J列显示“-”。监督期内实际为零的数量显示0。</p>
+<h3 id="sec-3-1-5-2">3.1.5.2　主表取数与计算｜N至Y列</h3>
+<p>沿用上页项目、自然周和同步批次。N至P为试验检测，Q至S为监理通知单，T至V为考勤。W至Y依次为隐蔽工程验收、监理联系单和旁站记录。</p>
+<div class="scroll"><table>
+<colgroup><col style="width:21.05%"><col style="width:23.06%"><col style="width:42.50%"><col style="width:13.39%"></colgroup>
+<thead>
+<tr><th>列及展示字段</th><th>业务来源</th><th>取数或计算</th><th>示例值</th></tr>
+</thead>
+<tbody>
+<tr><td>N　检验数量</td><td>试验检测的取样日期、检验记录ID</td><td>按取样日统计全部有效检验记录。合格、不合格和未填写结果均纳入，不按检测方式拆分。</td><td>35</td></tr>
+<tr><td>O　数据完整数量</td><td>检验结果、报告出具时间、附件、不合格原料名称和数量</td><td>均需报告出具时间。合格另需报告附件，不合格另需原料名称及数量。符合相应条件计1条。未填结果计入不完整。</td><td>29</td></tr>
+<tr><td>P　数据完整率</td><td>完整记录数与检验总数</td><td>O列÷N列。按取样日期归属，后续补齐资料后，下一批更新原取样周。</td><td>82.86%</td></tr>
+<tr><td>Q　发起数量</td><td>监理通知单ID、首次发起审批时间</td><td>取本周首次发起的有效通知单，按单据ID去重。多个标段、退回重提均只计1份。</td><td>9</td></tr>
+<tr><td>R　已闭环数量</td><td>通知单关联的整改回复文件</td><td>在Q列范围内，已上传有效整改回复文件的单据数。多份文件只计1单。</td><td>7</td></tr>
+<tr><td>S　整改闭环率</td><td>通知单已闭环与发起数量</td><td>R列÷Q列。跨周回复更新首次发起周的闭环结果，不增加回复周发起数。</td><td>77.78%</td></tr>
+<tr><td>T　应出勤数量</td><td>考勤预留项</td><td>本期不取数，不计算应出勤数量。</td><td>留空</td></tr>
+<tr><td>U　实出勤数量</td><td>考勤预留项</td><td>本期不取数，不计算实出勤数量。</td><td>留空</td></tr>
+<tr><td>V　出勤率</td><td>考勤预留项</td><td>本期不计算出勤率，不显示0或“-”。</td><td>留空</td></tr>
+<tr><td>W　验收数量</td><td>隐蔽工程验收时间、验收记录ID</td><td>按验收时间所属日期统计有效记录。同日不同记录分别计数，附件及视频不参与判断。</td><td>50</td></tr>
+<tr><td>X　发起数量</td><td>监理联系单ID、首次发起审批时间</td><td>按首次发起日统计有效联系单。每个单据ID计1份，后续重提不改变归属日期。</td><td>11</td></tr>
+<tr><td>Y　旁站数量</td><td>旁站日期、旁站记录ID</td><td>按旁站日期统计有效记录。同日不同记录分别计数，附件不作为统计条件。</td><td>47</td></tr>
+</tbody>
+</table></div>
+<p>各列使用第2.3节的有效记录。比例取原始合计数相除，分母为0时显示“-”。同一项目、自然周及批次下，列表、Excel和Word首页的指标一致。各模块的人员、标段及明细字段见3.3至3.12节。</p>
+<h3 id="sec-3-1-6">3.1.6　操作权限、排序与当页勾选</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/17.png"><img src="project-usage/images/17.png" alt="仅查看权限" width="1680" height="990" loading="lazy"></a></figure>
+<p>仅查看权限示例。勾选框和全选框保留，导出按钮隐藏。无菜单查看权限不可进入，无项目数据权限不可访问对应记录。</p>
+<div class="scroll"><table>
+<colgroup><col style="width:22.73%"><col style="width:77.27%"></colgroup>
+<thead>
+<tr><th>操作</th><th>列表行为</th></tr>
+</thead>
+<tbody>
+<tr><td>排序</td><td>默认日记完成率升序，0优先，“-”放最后。同率按项目名称拼音升序。数量、比例支持切换升降序。重新进入恢复默认。</td></tr>
+<tr><td>当页勾选</td><td>全选或取消全选只作用于当前页，部分选择时表头半选。不支持跨页，建议默认每页20条，分页选项沿用平台。</td></tr>
+<tr><td>清空勾选</td><td>修改项目名称、实施部门或工程状态时立即清空。执行查询、重置、翻页、更换每页条数或排序也清空。</td></tr>
+<tr><td>保留勾选</td><td>仅改选统计时间保留勾选，点击查询后清空。打开项目后返回保留。导出成功或失败建议保留，以便复用或重试。</td></tr>
+<tr><td>授权校验</td><td>查看与导出分别授权，两种格式共用导出权限。菜单、查询、详情、生成与下载均按当前权限校验，不等待07:00同步。</td></tr>
+</tbody>
+</table></div>
+<h3 id="sec-3-2-1">3.2.1　项目详情｜页签及周内明细</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/14.png"><img src="project-usage/images/14.png" alt="历史自然周项目详情" width="1680" height="1080" loading="lazy"></a></figure>
+<div class="scroll"><table>
+<colgroup><col style="width:22.73%"><col style="width:77.27%"></colgroup>
+<thead>
+<tr><th>操作</th><th>交互规则</th></tr>
+</thead>
+<tbody>
+<tr><td>项目页签</td><td>按项目ID复用，同一项目不重复开页签。点击项目名称按主表已查询的周期和批次进入监理日记。不同项目允许各自打开。</td></tr>
+<tr><td>顶部信息</td><td>按项目ID从项目台账读取项目名称及项目总监。第二行左侧显示已查询自然周，右侧取该批次更新时间和截止日。业务页签按3.1.5节顺序排列，切换不改变项目信息和周期。</td></tr>
+<tr><td>切换与返回</td><td>切换项目时恢复各自的业务页签和滚动位置。重新查询后周期或批次变化，已打开的项目按新结果展示。返回主表保留输入条件、已查询结果、页码、排序、勾选及滚动位置。详情不单独导出，无原始记录下钻。</td></tr>
+<tr><td>项目统计</td><td>按所查自然周从周日至周一倒序列出日期，固定表头与合计。合计覆盖整周。无记录、月报和考勤按各自规则。</td></tr>
+<tr><td>人员及标段</td><td>周一至周日从左向右正序排列，固定姓名或标段、表头及右侧汇总列。超宽时中间横向滚动。人员不另设分页或筛选。可按汇总列排序。</td></tr>
+</tbody>
+</table></div>
+<p>图中查询11月23日至29日。监理日记应填56人天、实填47人天。项目统计从29日排至23日，人员明细从23日排至29日。各表默认排序见对应章节。</p>
+<h3 id="sec-3-2-2">3.2.2　空数据与历史记录的区别</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/13.png"><img src="project-usage/images/13.png" alt="无记录状态" width="1680" height="990" loading="lazy"></a></figure>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/19.png"><img src="project-usage/images/19.png" alt="跨上线日统计" width="1680" height="1064" loading="lazy"></a></figure>
+<p>上图为无记录的旁站模块。下图为跨上线日的日记，提交总篇数10，监督期实填7人天、应填8人天。上线前无记录显示“-”，不计缺失。日记无关联问题时保留问题明细表头。</p>
+<h3 id="sec-3-3-1">3.3.1　监理日记｜使用详情</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/01.png"><img src="project-usage/images/01.png" alt="监理日记" width="1680" height="1280" loading="lazy"></a></figure>
+<p>入口　项目使用详情 → 监理日记。沿用3.2.1节的查看权限、项目、统计周期及批次。依次展示项目统计、人员明细、问题明细。</p>
+<h4>功能说明与统计范围</h4>
+<p>同一项目每人每天应填一篇。按项目ID、数据创建人ID和日记所属日期去重，多填不抵扣其他人或其他日期的缺失。次日提交及补传均按所属日统计，不取创建或上传时间。</p>
+<p>提交总篇数为每日有效填报人数之和，含监督前的填写。监督前不计应填、缺失和完成率。人员范围及历史人员的应填规则见2.3节。日记所记问题从各篇有效日记分别读取，见3.3.3节。</p>
+<h4>核对示例</h4>
+<p>图中8人×7天＝56人天，实填49人天，缺失7人天，填写完成率87.50%。陈文涛12月13日的日记列有3条问题。该日陈文涛的人员明细记1，问题明细列3行。</p>
+<h3 id="sec-3-3-2">3.3.2　监理日记｜字段与验收</h3>
+<div class="scroll"><table>
+<colgroup><col style="width:19.88%"><col style="width:20.46%"><col style="width:40.91%"><col style="width:18.75%"></colgroup>
+<thead>
+<tr><th>展示字段</th><th>业务来源</th><th>取数或计算</th><th>展示规则</th></tr>
+</thead>
+<tbody>
+<tr><td>日期</td><td>日记所属日期</td><td>按查询日历逐日归组，含无记录日。</td><td>按日倒序</td></tr>
+<tr><td>应填人数</td><td>角色名单、日记</td><td>监督日当前人数＋当日填报历史人数。同人多角色只计1人。</td><td>合计为人天</td></tr>
+<tr><td>实填人数</td><td>日记创建人ID</td><td>当日按创建人去重。监督前显示实际人数，合计仅计监督期实填人天。</td><td>整数</td></tr>
+<tr><td>未填人数</td><td>应填与实填</td><td>当日应填人数减实填人数。</td><td>监督前“-”</td></tr>
+<tr><td>人员覆盖率</td><td>日应填、实填</td><td>当日实填人数÷应填人数。合计按监督期人天重算。</td><td>百分比</td></tr>
+<tr><td>提交总篇数</td><td>项目、创建人、日记所属日期</td><td>同项目同一人同日多篇计1篇。逐日累加，含监督前，不按全期人数去重。</td><td>整数</td></tr>
+<tr><td>姓名、每日值</td><td>创建人、名单</td><td>当日填一篇或多篇均记1，应填未填记0，无义务且未填记“-”。</td><td>姓名固定</td></tr>
+<tr><td>应填天数</td><td>个人监督期</td><td>仅监督期内本人有义务的日期数。</td><td>无义务“-”</td></tr>
+<tr><td>实填天数</td><td>日记所属日期</td><td>本人应填日内有有效日记的日期数。</td><td>无义务“-”</td></tr>
+<tr><td>缺失天数</td><td>个人应填、实填</td><td>应填天数减实填天数。</td><td>无义务“-”</td></tr>
+<tr><td>个人完成率</td><td>个人日记</td><td>个人实填天数÷个人应填天数。</td><td>升序</td></tr>
+<tr><td>项目完成率</td><td>监督期人天</td><td>监督期实填人天÷监督期应填人天。</td><td>百分比</td></tr>
+</tbody>
+</table></div>
+<h4>验收场景</h4>
+<div class="scroll"><table>
+<colgroup><col style="width:17.90%"><col style="width:35.51%"><col style="width:46.59%"></colgroup>
+<thead>
+<tr><th>场景</th><th>输入与操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>同日多篇</td><td>5人应填。张三、李四、王五各填3、2、1篇，赵六、孙七未填。王五次日提交。</td><td>同步后原日应填5人，实填3人，未填2人，覆盖率60.00%，提交总篇数3。五人日值依次为1、1、1、0、0。</td></tr>
+<tr><td>连续两天</td><td>接上例，周二仅张三填2篇，均属周二。5人全周应填，周三至周日无人填写。</td><td>周一、周二合计4篇。整周提交4篇，应填35人天、实填4人天，完成率11.43%。张三实填2天，个人完成率28.57%。</td></tr>
+<tr><td>跨监督起点</td><td>查询12月29日至次年1月4日。1月1日起监督5人。张三补传12月31日日记2篇，李四填1月1日1篇。</td><td>整周提交2篇。监督期实填1人天、应填20人天，完成率5.00%。12月31日与1月1日张三记1、0，李四记“-”、1。</td></tr>
+<tr><td>无提交</td><td>监督期内某日3人应填，均未提交。</td><td>当日提交总篇数0，人员均记0，人员覆盖率0.00%。</td></tr>
+</tbody>
+</table></div>
+<h3 id="sec-3-3-3">3.3.3　监理日记｜问题明细</h3>
+<p>位置　监理日记 → 人员明细下方。按当前项目、已查询周期和批次展示日记中记录的问题。无需另行查询。</p>
+<h4>取数与展示</h4>
+<p>按2.3节筛选有效日记，以日记所属日期确定范围。逐篇关联日记问题明细子表，按问题明细ID去重，一条问题占一行。不得先将同一人员同日的多篇日记合并后再取问题。</p>
+<p>审批中、审核通过和审核退回的有效日记均取关联问题。暂存、主动撤回或已删除的日记不取。监督前的有效日记有问题时照常列出。日记与问题的关联仅供取数，不增加日记编号，不展示内部ID。</p>
+<div class="scroll"><table>
+<colgroup><col style="width:19.88%"><col style="width:20.46%"><col style="width:40.91%"><col style="width:18.75%"></colgroup>
+<thead>
+<tr><th>展示字段</th><th>业务来源</th><th>取数或计算</th><th>展示规则</th></tr>
+</thead>
+<tbody>
+<tr><td>序号</td><td>系统生成</td><td>按本次排序结果从1开始连续编号。</td><td>整数</td></tr>
+<tr><td>日记日期</td><td>关联日记</td><td>取日记所属日期，按日倒序。</td><td>YYYY-MM-DD</td></tr>
+<tr><td>日记编写人</td><td>关联日记创建人</td><td>按数据创建人ID取姓名，不取审核人或问题录入人。</td><td>姓名</td></tr>
+<tr><td>问题分类</td><td>日记问题明细</td><td>读取问题分类，沿用原业务字典。</td><td>普通文本</td></tr>
+<tr><td>问题描述</td><td>日记问题明细</td><td>逐条完整显示。占用剩余列宽，自动换行，行高随内容调整。</td><td>左对齐</td></tr>
+</tbody>
+</table></div>
+<p>表格沿用巡视记录未闭环明细样式。标题左侧保留蓝色竖线，数据用深灰色文字。内容较多时纵向滚动。无单独筛选、操作按钮或详情跳转。</p>
+<p>问题明细不增加发现问题数量、分类占比、整改状态、整改期限或闭环率，不计入巡视记录。无问题时保留标题和表头，在内容区居中显示“暂无数据”。</p>
+<h4>验收场景</h4>
+<div class="scroll"><table>
+<colgroup><col style="width:17.90%"><col style="width:35.51%"><col style="width:46.59%"></colgroup>
+<thead>
+<tr><th>场景</th><th>输入与操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>一人同日多篇</td><td>12月7日张三填3篇，依次记录2条、1条、0条问题。李四和王五当天也填写，均无问题。</td><td>当日提交总篇数3，张三当日记1。问题明细共3行，前两篇的问题全部保留。</td></tr>
+<tr><td>同类问题</td><td>同一人、同一日记录两条安全问题，明细ID不同。其中一条重复返回。</td><td>不同ID各列一行。同一ID仅保留一行，不按分类、人员或描述合并。</td></tr>
+<tr><td>切换项目和周</td><td>12月7日至13日，温福项目有5条问题，鄂州项目有1条。改查11月30日至12月6日。</td><td>温福仅显示11月30日的两条问题，序号为1、2。鄂州保留表头，显示“暂无数据”。两项目互不带入数据。</td></tr>
+<tr><td>撤回与补传</td><td>7日日记8日提交，含两条问题。首次同步后主动撤回，再次同步。</td><td>首次同步后两条问题均列在7日。撤回同步后不再展示，其他有效日记所记问题保留。</td></tr>
+</tbody>
+</table></div>
+<h3 id="sec-3-4-1">3.4.1　监理日志｜使用详情</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/02.png"><img src="project-usage/images/02.png" alt="监理日志" width="1680" height="1028" loading="lazy"></a></figure>
+<p>入口　项目使用详情 → 监理日志。沿用3.2.1节的查看权限、项目及统计周期。</p>
+<h4>功能说明与统计范围</h4>
+<p>按日志日期计算。项目统计、施工标段明细、人员明细分三层。当前关联的全部施工标段每天各应上传1份。暂不扣除停工或尚未开工标段。人员没有个人应填指标。</p>
+<h4>核对示例</h4>
+<p>同一项目3个标段一周上传19份。按标段及日期去重后18个标段天，完成率18÷21＝85.71%。</p>
+<h3 id="sec-3-4-2">3.4.2　监理日志｜字段与验收</h3>
+<div class="scroll"><table>
+<colgroup><col style="width:19.88%"><col style="width:20.46%"><col style="width:40.91%"><col style="width:18.75%"></colgroup>
+<thead>
+<tr><th>展示字段</th><th>业务来源</th><th>取数或计算</th><th>展示规则</th></tr>
+</thead>
+<tbody>
+<tr><td>日期</td><td>日志日期</td><td>按日统计，跨日提交计回所属日。</td><td>倒序</td></tr>
+<tr><td>应填标段数</td><td>项目标段关联</td><td>每日按当前关联施工标段ID去重。合计为标段数×监督日数。</td><td>合计为标段天</td></tr>
+<tr><td>实填标段数</td><td>日志所属标段</td><td>当日应填标段中有日志的标段数。监督前显示实际覆盖数，不计入周实填。</td><td>整数</td></tr>
+<tr><td>未填标段数</td><td>应填与实填</td><td>应填减实填。</td><td>监督前“-”</td></tr>
+<tr><td>标段覆盖率</td><td>每日标段数</td><td>实填标段÷应填标段。</td><td>百分比</td></tr>
+<tr><td>上传总份数</td><td>日志ID</td><td>实际有效日志数，含重复标段的不同日志。</td><td>全期合计</td></tr>
+<tr><td>使用人数</td><td>创建人ID</td><td>每日或周期独立去重。</td><td>整数</td></tr>
+<tr><td>施工标段、日值</td><td>标段名称、日志</td><td>按标段和日期取值。有日志1，应填未填0，无义务未填“-”。</td><td>标段固定</td></tr>
+<tr><td>标段天数</td><td>标段与日期</td><td>应填为当前标段的监督日数，实填为其中有记录天数，缺失为两者之差。</td><td>无义务“-”</td></tr>
+<tr><td>标段完成率</td><td>标段应填与实填</td><td>实填天数÷应填天数。</td><td>升序</td></tr>
+<tr><td>人员日值及总份数</td><td>创建人及日志</td><td>显示每日实际条数，合计为本人全期条数。</td><td>总份数升序</td></tr>
+<tr><td>填写天数</td><td>日志日期</td><td>个人实际上传的去重业务日数，含历史。</td><td>不算个人率</td></tr>
+<tr><td>项目完成率</td><td>标段日汇总</td><td>监督期实填标段天÷应填标段天。</td><td>百分比</td></tr>
+</tbody>
+</table></div>
+<h4>验收场景</h4>
+<div class="scroll"><table>
+<colgroup><col style="width:17.90%"><col style="width:35.51%"><col style="width:46.59%"></colgroup>
+<thead>
+<tr><th>场景</th><th>输入与操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>重复上传</td><td>三标段分别上传3、1、0份。</td><td>上传4份，标段明细1、1、0，完成率66.67%。</td></tr>
+<tr><td>次日与历史</td><td>12月8日上传7日日志，新增历史期日志。</td><td>同步后分别计回所属日，历史份数不增加完成率分子。</td></tr>
+<tr><td>无标段</td><td>项目未关联任何标段。</td><td>应填0，完成率“-”，禁止除零。</td></tr>
+</tbody>
+</table></div>
+<h3 id="sec-3-5-1">3.5.1　监理月报｜使用详情</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/03.png"><img src="project-usage/images/03.png" alt="监理月报" width="1680" height="990" loading="lazy"></a></figure>
+<p>入口　项目使用详情 → 监理月报。沿用3.2.1节的查看权限、项目及统计周期。</p>
+<h4>功能说明与统计范围</h4>
+<p>单项目按月编制一份，不设人员明细。不受查询开始日期限制，按截止月份累计。以月报所属年月判断，跨年正常连续计月。已补传历史月份不计入监督期分子或分母。</p>
+<h4>核对示例</h4>
+<p>例中监督从2026年1月开始，历史已编3个月。12月中旬未上传12月报，累计应编11个月，已编10个月，缺8月，完成率90.91%。</p>
+<h3 id="sec-3-5-2">3.5.2　监理月报｜字段与验收</h3>
+<div class="scroll"><table>
+<colgroup><col style="width:19.88%"><col style="width:20.46%"><col style="width:40.91%"><col style="width:18.75%"></colgroup>
+<thead>
+<tr><th>展示字段</th><th>业务来源</th><th>取数或计算</th><th>展示规则</th></tr>
+</thead>
+<tbody>
+<tr><td>历史已编月份数</td><td>月报所属年月</td><td>监督起始月前且不晚于查询截止月，按项目和年月去重。</td><td>无记录0</td></tr>
+<tr><td>监督起始月</td><td>项目监督起点</td><td>功能上线月与项目创建生效月取较晚者。</td><td>年、月</td></tr>
+<tr><td>统计截止月</td><td>查询结束日及月报</td><td>月末截止或该月已编则计当月，否则取上月。</td><td>年、月</td></tr>
+<tr><td>应编月份数</td><td>监督起止月份</td><td>含首尾连续月份数。截止早于监督起始月则无应编义务。</td><td>无义务“-”</td></tr>
+<tr><td>监督期已编</td><td>有效月报</td><td>应编范围内按项目、所属年月去重。无应编月份时明细已编为0，主表留“-”。</td><td>无记录0</td></tr>
+<tr><td>未编月份数</td><td>应编与已编</td><td>应编数减监督期已编数。</td><td>无义务“-”</td></tr>
+<tr><td>编制完成率</td><td>应编与已编</td><td>监督期已编÷应编，不含历史已编。</td><td>百分比</td></tr>
+<tr><td>缺失月份</td><td>应编年月集合</td><td>应编集合去除监督期已编集合。</td><td>年月升序</td></tr>
+</tbody>
+</table></div>
+<h4>验收场景</h4>
+<div class="scroll"><table>
+<colgroup><col style="width:17.90%"><col style="width:35.51%"><col style="width:46.59%"></colgroup>
+<thead>
+<tr><th>场景</th><th>输入与操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>跨年补传</td><td>1月上线，至3月底已编上年10月、12月和本年1月、3月。</td><td>历史2，监督期应编3、已编2，完成率66.67%。只列本年2月缺失。</td></tr>
+<tr><td>当月提前上传</td><td>选定10月12日至18日，已有10月有效月报。</td><td>10月纳入应编和已编。同月重复上传不增加数量。</td></tr>
+<tr><td>从未使用</td><td>1月上线，截至3月底无报告。</td><td>应编3，已编0，未编3，完成率0.00%。</td></tr>
+<tr><td>纯历史查询</td><td>截至上年12月，历史有两份。</td><td>显示历史已编2，完成率“-”。不补算缺失月份。</td></tr>
+</tbody>
+</table></div>
+<h3 id="sec-3-6-1">3.6.1　巡视记录｜使用详情</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/04.png"><img src="project-usage/images/04.png" alt="巡视记录" width="1680" height="1064" loading="lazy"></a></figure>
+<p>入口　项目使用详情 → 巡视记录。沿用3.2.1节的查看权限、项目及统计周期。</p>
+<h4>功能说明与统计范围</h4>
+<p>按巡视日期归属。最小单位为一条巡视记录。仅“存在问题”参与闭环计算，问题整改为“验收通过”计已闭环。人员按创建人归属，未闭环只列本期发生且该批仍未闭环的记录。</p>
+<h4>核对示例</h4>
+<p>39条巡视有10条存在问题，已闭环8条，未闭环2条。发现率25.64%，闭环率80.00%。</p>
+<h3 id="sec-3-6-2">3.6.2　巡视记录｜字段与验收</h3>
+<div class="scroll"><table>
+<colgroup><col style="width:19.88%"><col style="width:20.46%"><col style="width:40.91%"><col style="width:18.75%"></colgroup>
+<thead>
+<tr><th>展示字段</th><th>业务来源</th><th>取数或计算</th><th>展示规则</th></tr>
+</thead>
+<tbody>
+<tr><td>日期、巡视数量</td><td>巡视日期、记录ID</td><td>当日有效记录数。</td><td>日期倒序</td></tr>
+<tr><td>使用人数</td><td>创建人ID</td><td>日、周期分别去重。</td><td>整数</td></tr>
+<tr><td>正常记录</td><td>巡视结果</td><td>结果等于正常的记录数。</td><td>整数</td></tr>
+<tr><td>存在问题</td><td>巡视结果</td><td>结果等于存在问题的记录数。</td><td>整数</td></tr>
+<tr><td>问题发现率</td><td>结果、总量</td><td>存在问题记录数÷巡视数量。</td><td>百分比</td></tr>
+<tr><td>已闭环</td><td>问题整改</td><td>存在问题且验收通过的记录数。</td><td>整数</td></tr>
+<tr><td>未闭环</td><td>问题整改</td><td>存在问题减已闭环，含整改状态空值。</td><td>与清单对账</td></tr>
+<tr><td>问题闭环率</td><td>问题记录</td><td>已闭环÷存在问题记录数。</td><td>无问题“-”</td></tr>
+<tr><td>人员明细</td><td>巡视创建人ID、巡视日期、结果及整改状态</td><td>按本人逐日计条数。本人全周的巡视、问题、已闭环及未闭环数按本表规则重算。个人闭环率＝本人已闭环数÷本人存在问题数。</td><td>闭环率升序</td></tr>
+<tr><td>编号、标段、姓名</td><td>原单及创建人</td><td>显示原编号、施工标段名称、创建人。</td><td>只读</td></tr>
+<tr><td>日期、分类、描述</td><td>原巡视记录</td><td>原值逐条列出，不按分类拆行。</td><td>描述可换行</td></tr>
+<tr><td>整改状态</td><td>问题整改</td><td>展示发布批次实际状态。</td><td>空值“-”</td></tr>
+</tbody>
+</table></div>
+<h4>验收场景</h4>
+<div class="scroll"><table>
+<colgroup><col style="width:17.90%"><col style="width:35.51%"><col style="width:46.59%"></colgroup>
+<thead>
+<tr><th>场景</th><th>输入与操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>一条多个问题</td><td>同一记录描述3个问题。</td><td>问题记录计1，不解析描述。验收通过后整条闭环。</td></tr>
+<tr><td>跨期验收</td><td>上周发现，本周复验通过。</td><td>次批上周闭环加1，明细移除。本周不增加巡视量。</td></tr>
+<tr><td>无问题</td><td>4条结果均正常。</td><td>问题0，发现率0.00%，闭环率“-”，明细暂无数据。</td></tr>
+</tbody>
+</table></div>
+<h3 id="sec-3-7-1">3.7.1　试验检测｜使用详情</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/06.png"><img src="project-usage/images/06.png" alt="试验检测" width="1680" height="1028" loading="lazy"></a></figure>
+<p>入口　项目使用详情 → 试验检测。沿用3.2.1节的查看权限、项目及统计周期。</p>
+<h4>功能说明与统计范围</h4>
+<p>按取样日期归组，人员取创建人。仅统计项目使用、试验数据完整性和人员明细。完整率面向全部检验记录，包括未填结果的样品。它反映资料情况，不能直接判定试验逾期。</p>
+<h4>核对示例</h4>
+<p>35条检验，26条合格、3条不合格、6条未填结果。29条完整，完整率82.86%。</p>
+<h3 id="sec-3-7-2">3.7.2　试验检测｜字段与验收</h3>
+<div class="scroll"><table>
+<colgroup><col style="width:19.88%"><col style="width:20.46%"><col style="width:40.91%"><col style="width:18.75%"></colgroup>
+<thead>
+<tr><th>展示字段</th><th>业务来源</th><th>取数或计算</th><th>展示规则</th></tr>
+</thead>
+<tbody>
+<tr><td>日期、检验数量</td><td>取样时间、记录ID</td><td>按取样日计有效记录数，不按检测方式拆分。</td><td>日倒序</td></tr>
+<tr><td>使用人数</td><td>创建人ID</td><td>按日及全期分别去重。</td><td>整数</td></tr>
+<tr><td>合格数量</td><td>是否合格</td><td>合格条数，不受附件有无影响。</td><td>整数</td></tr>
+<tr><td>不合格数量</td><td>是否合格</td><td>不合格条数。</td><td>整数</td></tr>
+<tr><td>未填写结果</td><td>是否合格</td><td>结果为空的记录计入不完整。</td><td>整数</td></tr>
+<tr><td>合格完整条件</td><td>出具时间、报告</td><td>合格且报告出具时间非空，并有检验报告附件。</td><td>逐条判断</td></tr>
+<tr><td>不合格完整条件</td><td>出具时间、原料信息</td><td>不合格且报告出具时间非空，并已填写不合格原料名称及数量。</td><td>无附件要求</td></tr>
+<tr><td>完整数量</td><td>两类完整条件</td><td>满足任一分支的记录数，每记录最多计1。</td><td>整数</td></tr>
+<tr><td>不完整数量</td><td>全部减完整</td><td>含未填结果及关联资料缺失的记录。</td><td>整数</td></tr>
+<tr><td>试验数据完整率</td><td>完整与全部</td><td>完整数÷全部有效检验数，仅保留该比例。</td><td>百分比</td></tr>
+<tr><td>人员明细</td><td>检验创建人ID、取样日、结果及报告资料</td><td>按本人逐日计条数。本人全周的检验总数和各分类数量按本表规则重算。个人完整率＝本人完整数÷本人检验总数，含未填结果。</td><td>完整率升序</td></tr>
+</tbody>
+</table></div>
+<h4>验收场景</h4>
+<div class="scroll"><table>
+<colgroup><col style="width:17.90%"><col style="width:35.51%"><col style="width:46.59%"></colgroup>
+<thead>
+<tr><th>场景</th><th>输入与操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>历史不完整</td><td>合格，有附件但无报告出具时间。</td><td>合格数加1，不完整加1，不能直接据结果判完整。</td></tr>
+<tr><td>不合格</td><td>报告日期已填，原料名称及数量为空。</td><td>不完整。补齐后下一批改为完整，不要求合格附件。</td></tr>
+<tr><td>未填结果</td><td>100条，合格完整80、不合格完整3、其余17条缺数据。</td><td>完整率83.00%，分母固定100。</td></tr>
+<tr><td>后续补充</td><td>取样后两周补齐报告。</td><td>次日批次回写取样日，不新增记录数量。</td></tr>
+</tbody>
+</table></div>
+<h3 id="sec-3-8-1">3.8.1　监理通知单｜使用详情</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/07.png"><img src="project-usage/images/07.png" alt="监理通知单" width="1680" height="1064" loading="lazy"></a></figure>
+<p>入口　项目使用详情 → 监理通知单。沿用3.2.1节的查看权限、项目及统计周期。</p>
+<h4>功能说明与统计范围</h4>
+<p>按首次发起时间归组。整改回复文件上传后视为系统流程闭环。仅展示要求整改时间，不按标段拆分，不计算逾期、及时率或历史超期。</p>
+<h4>核对示例</h4>
+<p>9份通知单中7份已上传回复，2份未回复。闭环率77.78%，未闭环明细2行。</p>
+<h3 id="sec-3-8-2">3.8.2　监理通知单｜字段与验收</h3>
+<div class="scroll"><table>
+<colgroup><col style="width:19.88%"><col style="width:20.46%"><col style="width:40.91%"><col style="width:18.75%"></colgroup>
+<thead>
+<tr><th>展示字段</th><th>业务来源</th><th>取数或计算</th><th>展示规则</th></tr>
+</thead>
+<tbody>
+<tr><td>日期、发起数量</td><td>首次发起时间</td><td>按首次发起审批的日期归组。单据ID去重，重提、多个标段均不重复计数。</td><td>日期倒序</td></tr>
+<tr><td>使用人数</td><td>创建人ID</td><td>按日、周期分别去重。</td><td>整数</td></tr>
+<tr><td>已闭环</td><td>整改回复文件</td><td>有效单据已上传对应回复文件。</td><td>整数</td></tr>
+<tr><td>未闭环</td><td>发起数、已闭环数</td><td>发起数量减已闭环数量。</td><td>与清单一致</td></tr>
+<tr><td>整改闭环率</td><td>已闭环、发起数</td><td>已闭环÷发起数量。</td><td>百分比</td></tr>
+<tr><td>人员明细</td><td>通知单创建人ID、首次发起时间及回复文件</td><td>按本人逐日计发起数。发起总数为本人全周单数，未闭环为发起数减已闭环数。个人闭环率＝本人已闭环数÷本人发起总数。</td><td>闭环率升序</td></tr>
+<tr><td>通知单编号</td><td>原始编号</td><td>只列查询期内发起且未回复的记录。</td><td>无下钻</td></tr>
+<tr><td>发起时间、创建人</td><td>首次发起、创建人</td><td>原时间及创建人姓名。</td><td>显示至分钟</td></tr>
+<tr><td>事件类型、事由</td><td>原单对应字段</td><td>原样展示，不按标段分类。</td><td>允许换行</td></tr>
+<tr><td>要求整改时间</td><td>原单要求的整改完成时间</td><td>取通知单规定的整改期限，不取实际回复时间或闭环时间。</td><td>无预警</td></tr>
+<tr><td>闭环状态</td><td>整改回复文件</td><td>未上传时显示未闭环。</td><td>提交后次批移出</td></tr>
+</tbody>
+</table></div>
+<h4>验收场景</h4>
+<div class="scroll"><table>
+<colgroup><col style="width:17.90%"><col style="width:35.51%"><col style="width:46.59%"></colgroup>
+<thead>
+<tr><th>场景</th><th>输入与操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>审批与回复</td><td>单据审批通过但无回复文件。</td><td>仍未闭环，审核状态不作为闭环依据。</td></tr>
+<tr><td>跨周期</td><td>上周发起，本周回复。</td><td>次批更新上周闭环，不计本周发起。原清单移除。</td></tr>
+<tr><td>要求时间已过</td><td>未回复且要求日期早于查询日。</td><td>显示要求日期，无逾期天数及颜色提示。</td></tr>
+<tr><td>单据重提</td><td>同一ID撤回后下周重新提交。</td><td>撤回期间排除，重提后只计回首次发起日一次。</td></tr>
+</tbody>
+</table></div>
+<h3 id="sec-3-9-1">3.9.1　考勤预留｜使用详情</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/10.png"><img src="project-usage/images/10.png" alt="考勤" width="1680" height="990" loading="lazy"></a></figure>
+<p>入口　项目使用详情 → 考勤。沿用3.2.1节的查看权限、项目及统计周期。</p>
+<h4>功能说明与统计范围</h4>
+<p>考勤与请假尚未启用。以下字段均为预留项，当前无取数来源、不执行计算。保留入口、表头和导出章节，不影响日记应填义务。</p>
+<h4>核对示例</h4>
+<p>项目统计及人员明细均只显示表头。主表对应列空白，无零值、短横线、颜色及跳转。</p>
+<div class="scroll"><table>
+<colgroup><col style="width:22.73%"><col style="width:77.27%"></colgroup>
+<thead>
+<tr><th>区域</th><th>预留表头</th></tr>
+</thead>
+<tbody>
+<tr><td>项目汇总主表</td><td>应出勤数量、实出勤数量、出勤率。</td></tr>
+<tr><td>项目统计</td><td>统计周期、按时打卡人数、未打卡人数、请假人数、出勤率。</td></tr>
+<tr><td>人员明细</td><td>姓名、按时打卡天数、未打卡天数、请假天数、出勤率。</td></tr>
+</tbody>
+</table></div>
+<h4>验收场景</h4>
+<div class="scroll"><table>
+<colgroup><col style="width:17.90%"><col style="width:35.51%"><col style="width:46.59%"></colgroup>
+<thead>
+<tr><th>场景</th><th>输入与操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>切换页签</td><td>打开考勤，切换周期后再进入。</td><td>只展示表头，不显示“暂无数据”。</td></tr>
+<tr><td>导出</td><td>分别导出Word及Excel。</td><td>保留对应表头且数据留空，不生成模拟出勤率。</td></tr>
+</tbody>
+</table></div>
+<h3 id="sec-3-10-1">3.10.1　隐蔽工程验收｜使用详情</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/05.png"><img src="project-usage/images/05.png" alt="隐蔽工程验收" width="1680" height="990" loading="lazy"></a></figure>
+<p>入口　项目使用详情 → 隐蔽工程验收。沿用3.2.1节的查看权限、项目及统计周期。</p>
+<h4>功能说明与统计范围</h4>
+<p>按隐蔽工程验收时间所属自然日统计。创建人归属不受上传日期、审批过程、附件或佐证视频影响。仅统计实际录入量。</p>
+<h4>核对示例</h4>
+<p>5人填报50条，周期人均10.00条。个人同日多条实际累加，验收天数只加1。</p>
+<h3 id="sec-3-10-2">3.10.2　隐蔽工程验收｜字段与验收</h3>
+<div class="scroll"><table>
+<colgroup><col style="width:19.88%"><col style="width:20.46%"><col style="width:40.91%"><col style="width:18.75%"></colgroup>
+<thead>
+<tr><th>展示字段</th><th>业务来源</th><th>取数或计算</th><th>展示规则</th></tr>
+</thead>
+<tbody>
+<tr><td>日期</td><td>隐蔽工程验收时间</td><td>取业务发生日，剔除时间部分。</td><td>倒序</td></tr>
+<tr><td>验收记录数量</td><td>记录ID</td><td>按日统计有效验收记录，周期内求和。</td><td>整数</td></tr>
+<tr><td>使用人数</td><td>创建人ID</td><td>按日与周期分别去重。</td><td>整数</td></tr>
+<tr><td>人均验收数量</td><td>记录数与人数</td><td>对应范围记录数÷实际创建人数。</td><td>两位小数</td></tr>
+<tr><td>姓名及每日数量</td><td>创建人、验收时间</td><td>本人当天有效记录条数。</td><td>无记录0</td></tr>
+<tr><td>验收总数量</td><td>人员每日值</td><td>本人各日期条数之和。</td><td>升序</td></tr>
+<tr><td>验收天数</td><td>验收日期</td><td>本人有记录的不同验收日期数量。</td><td>整数</td></tr>
+</tbody>
+</table></div>
+<h4>验收场景</h4>
+<div class="scroll"><table>
+<colgroup><col style="width:17.90%"><col style="width:35.51%"><col style="width:46.59%"></colgroup>
+<thead>
+<tr><th>场景</th><th>输入与操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>晚录入</td><td>12月13日验收，15日上传。</td><td>下一批计回13日，不在15日新增验收量。</td></tr>
+<tr><td>重复日期</td><td>同一人同日3条不同记录。</td><td>数量3，使用人数1，天数1，人均3.00。</td></tr>
+<tr><td>附件为空</td><td>已正式提交，审核中，无视频。</td><td>纳入统计，不计算视频上传率。</td></tr>
+<tr><td>周期人数</td><td>同一人在两天各1条。</td><td>合计2条、1人、人均2.00。</td></tr>
+</tbody>
+</table></div>
+<h3 id="sec-3-11-1">3.11.1　监理联系单｜使用详情</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/08.png"><img src="project-usage/images/08.png" alt="监理联系单" width="1680" height="990" loading="lazy"></a></figure>
+<p>入口　项目使用详情 → 监理联系单。沿用3.2.1节的查看权限、项目及统计周期。</p>
+<h4>功能说明与统计范围</h4>
+<p>仅统计项目和人员使用情况。按首次发起审批日期归属，重提仍用首次发起时间。审批状态和事件类型不参与分析。</p>
+<h4>核对示例</h4>
+<p>11份联系单由5人创建，全周期使用人数5。</p>
+<h3 id="sec-3-11-2">3.11.2　监理联系单｜字段与验收</h3>
+<div class="scroll"><table>
+<colgroup><col style="width:19.88%"><col style="width:20.46%"><col style="width:40.91%"><col style="width:18.75%"></colgroup>
+<thead>
+<tr><th>展示字段</th><th>业务来源</th><th>取数或计算</th><th>展示规则</th></tr>
+</thead>
+<tbody>
+<tr><td>日期</td><td>首次发起时间</td><td>取首次提交日期，排除暂存。</td><td>倒序</td></tr>
+<tr><td>联系单数量</td><td>联系单ID</td><td>一单一次，按日计数、全期求和。</td><td>整数</td></tr>
+<tr><td>使用人数</td><td>创建人ID</td><td>日或周期内独立去重。</td><td>整数</td></tr>
+<tr><td>姓名</td><td>创建人</td><td>仅有有效记录者。</td><td>同名按ID拆分</td></tr>
+<tr><td>每日发起数量</td><td>创建人、业务日</td><td>当天由本人创建并发起的有效单数。</td><td>无记录0</td></tr>
+<tr><td>发起总数</td><td>个人日值</td><td>本人期间实际发起数量之和。</td><td>升序</td></tr>
+</tbody>
+</table></div>
+<h4>验收场景</h4>
+<div class="scroll"><table>
+<colgroup><col style="width:17.90%"><col style="width:35.51%"><col style="width:46.59%"></colgroup>
+<thead>
+<tr><th>场景</th><th>输入与操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>退回重提</td><td>同一联系单周一发起、周三重提。</td><td>周一计1，周三不重复统计。</td></tr>
+<tr><td>跨日使用</td><td>甲周一2份，周二1份。乙周二1份。</td><td>总数4，使用人数2，人员总数分别为3和1。</td></tr>
+<tr><td>未使用</td><td>整个周期没有有效联系单。</td><td>主表发起数量为0，两张详情表保留表头并显示暂无数据。</td></tr>
+<tr><td>仅审批</td><td>某人只审批，不创建。</td><td>不计入人员明细及创建人数。</td></tr>
+</tbody>
+</table></div>
+<h3 id="sec-3-12-1">3.12.1　旁站记录｜使用详情</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/09.png"><img src="project-usage/images/09.png" alt="旁站记录" width="1680" height="990" loading="lazy"></a></figure>
+<p>入口　项目使用详情 → 旁站记录。沿用3.2.1节的查看权限、项目及统计周期。</p>
+<h4>功能说明与统计范围</h4>
+<p>只展示项目统计和人员明细。以旁站日期和记录创建人归组。无需统计旁站类型、附件、人均量、填写及时性或完成率。</p>
+<h4>核对示例</h4>
+<p>47条记录由5人创建，周期人数按5人统计。</p>
+<h3 id="sec-3-12-2">3.12.2　旁站记录｜字段与验收</h3>
+<div class="scroll"><table>
+<colgroup><col style="width:19.88%"><col style="width:20.46%"><col style="width:40.91%"><col style="width:18.75%"></colgroup>
+<thead>
+<tr><th>展示字段</th><th>业务来源</th><th>取数或计算</th><th>展示规则</th></tr>
+</thead>
+<tbody>
+<tr><td>日期</td><td>旁站记录日期</td><td>按记录对应业务日期分组。</td><td>倒序</td></tr>
+<tr><td>旁站记录数量</td><td>记录ID</td><td>同日多条分别计数。</td><td>整数</td></tr>
+<tr><td>使用人数</td><td>创建人ID</td><td>每日、周期分别对实际创建人去重。</td><td>整数</td></tr>
+<tr><td>姓名</td><td>创建人</td><td>仅展示周期内实际录入者。</td><td>不显示角色</td></tr>
+<tr><td>每日条数</td><td>创建人、旁站日期</td><td>本人当日实际记录数。</td><td>无记录0</td></tr>
+<tr><td>旁站总数量</td><td>本人每日条数</td><td>按日期累加。</td><td>升序</td></tr>
+<tr><td>旁站天数</td><td>本人旁站日期</td><td>本人记录数大于0的日期数。</td><td>整数</td></tr>
+</tbody>
+</table></div>
+<h4>验收场景</h4>
+<div class="scroll"><table>
+<colgroup><col style="width:17.90%"><col style="width:35.51%"><col style="width:46.59%"></colgroup>
+<thead>
+<tr><th>场景</th><th>输入与操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>同日多条</td><td>甲周一录入3条，周三1条。</td><td>本人总数4，旁站天数2，周二为0。</td></tr>
+<tr><td>附件缺失</td><td>一条正式保存记录无附件。</td><td>正常计数，不增加附件核查指标。</td></tr>
+<tr><td>日期修改</td><td>由12月8日改为9日。</td><td>下次同步8日减1、9日加1。周期内总数不变。</td></tr>
+<tr><td>无使用人员</td><td>30人中仅5人有旁站记录。</td><td>人员表5行，不补25行零数据。</td></tr>
+</tbody>
+</table></div>
+<h3 id="sec-3-13-1">3.13.1　Word首页｜项目使用情况汇总</h3>
+<p>项目名称、项目总监、统计周期、数据更新时间和截止日置于表前。各模块按主表顺序纵向排列，使用情况一栏下分三格，每格显示指标名称及数值。单指标横向合并。</p>
+<div class="scroll"><table>
+<thead>
+<tr><th>序号</th><th>业务模块</th><th>使用情况（示例）</th></tr>
+</thead>
+<tbody>
+<tr><td>01</td><td>监理日记</td><td>应填数量 56　　 实填数量 49　　 填写完成率 87.50%</td></tr>
+<tr><td>02</td><td>监理日志</td><td>应填数量 21　　 实填数量 18　　 填写完成率 85.71%</td></tr>
+<tr><td>03</td><td>监理月报</td><td>应编数量 11　　 已编数量 10　　 编制完成率 90.91%</td></tr>
+<tr><td>04</td><td>巡视记录</td><td>存在问题数 10　 已闭环数 8　　  问题闭环率 80.00%</td></tr>
+<tr><td>05</td><td>试验检测</td><td>检验数量 35　　 数据完整数量 29　数据完整率 82.86%</td></tr>
+<tr><td>06</td><td>监理通知单</td><td>发起数量 9　　　已闭环数量 7　　整改闭环率 77.78%</td></tr>
+<tr><td>07</td><td>考勤</td><td>应出勤数量　　 实出勤数量　　 出勤率</td></tr>
+<tr><td>08</td><td>隐蔽工程验收</td><td>验收数量 50</td></tr>
+<tr><td>09</td><td>监理联系单</td><td>发起数量 11</td></tr>
+<tr><td>10</td><td>旁站记录</td><td>旁站数量 47</td></tr>
+</tbody>
+</table></div>
+<h4>汇总核对规则</h4>
+<p>按同一项目、统计周期和批次核对主表、Excel与Word首页。日记按监督期内的项目、创建人及日记所属日期去重，日志按标段及日期去重。填写完成率均为实填÷应填。仅查监督前时，应填、实填和完成率显示“-”。</p>
+<p>日记提交总篇数含监督前的有效填写，每人每日最多计1篇。日志上传总份数按实际上传统计。两项保留在各自详情。日记问题逐条列在Word的监理日记章节，主表、Excel和Word首页不增加问题指标。</p>
+<p>例如日志上传19份，覆盖18个标段天，实填取18。月报取监督期已编月份数10，历史3个月单列于详情。巡视39条中10条存在问题，8条验收通过，闭环率为8÷10。通知单以回复文件为准。</p>
+<p>试验检测的检验数量、数据完整数量和数据完整率分别对应详情的检验数量、完整数量和试验数据完整率。监理联系单发起数量取详情联系单数量。考勤各项留空。</p>
+<h3 id="sec-3-13-2">3.13.2　统一导出｜项目范围与文件命名</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/12.png"><img src="project-usage/images/12.png" alt="导出菜单" width="1680" height="990" loading="lazy"></a></figure>
+<div class="scroll"><table>
+<colgroup><col style="width:22.73%"><col style="width:77.27%"></colgroup>
+<thead>
+<tr><th>操作</th><th>处理规则</th></tr>
+</thead>
+<tbody>
+<tr><td>导出入口</td><td>仅主表提供。菜单含导出汇总表（Excel）、导出项目报告（Word）。无导出权限时隐藏按钮。两者均按当前输入的条件取数，不强制先执行查询。</td></tr>
+<tr><td>Excel</td><td>导出符合当前条件的全部授权项目，忽略分页与勾选。保留主表两级表头及25列，不含勾选框和日记问题明细。文件名示例为项目系统使用情况汇总表_20261207-20261213.xlsx。</td></tr>
+<tr><td>单项目Word</td><td>勾选一项直接下载。未选提示“请选择需要导出的项目”。命名为实施部门名称_20261207-20261213.docx，正文展示完整项目名。</td></tr>
+<tr><td>多项目Word</td><td>仅当前页已选项目，不额外限量。每个项目单独生成一份完整Word，打包为项目系统使用情况报告_20261207-20261213.zip。</td></tr>
+<tr><td>名称处理</td><td>实施部门与项目一一对应，部门为空回退至项目全称。非法文件名字符替换为下划线。同批重名在扩展名前追加序号，禁止覆盖。</td></tr>
+<tr><td>时间及筛选</td><td>文件名取所选周的周一与周日，格式为YYYYMMDD。导出不触发列表刷新。按当前输入核对项目、权限和整周同步状态，拒绝非自然周范围。</td></tr>
+</tbody>
+</table></div>
+<p>核对列序　Excel的N至P列为试验检测，Q至S列为监理通知单，T至V列为考勤，W、X、Y列依次为验收数量、监理联系单发起数量和旁站数量。</p>
+<h3 id="sec-3-13-3">3.13.3　Word报告｜自然周明细</h3>
+<p>每份报告先列项目名称、项目总监、统计周期、批次更新时间、数据截止日及首页汇总。明细按3.3至3.12节排列，与主表和首页顺序一致。考勤保留第7个章节，仅列标题和表头。只展示数据，不附评价。</p>
+<div class="scroll"><table>
+<colgroup><col style="width:22.73%"><col style="width:77.27%"></colgroup>
+<thead>
+<tr><th>范围</th><th>排版及取数</th></tr>
+</thead>
+<tbody>
+<tr><td>统计时间</td><td>一份报告对应一个自然周，含周一至周日共7天。无记录日、跨月、跨年和跨监督起点均不缩短日期范围。</td></tr>
+<tr><td>人员明细</td><td>显示姓名、周一至周日7个日期列和本周汇总。按对应模块规则确定人员范围及日值。</td></tr>
+<tr><td>施工标段明细</td><td>显示施工标段、7个日期列和本周汇总。标段同日多次上传，实填只计1个标段天。上传总份数按实际份数计算。</td></tr>
+<tr><td>日记问题明细</td><td>在日记人员明细后列出序号、日记日期、日记编写人、问题分类、问题描述。按3.3.3节逐条输出所选周的全部问题，日记所属日期倒序。</td></tr>
+<tr><td>其他表格</td><td>首页与项目统计、试验完整性、月报、两类未闭环清单及考勤沿用原规则。项目统计逐日倒排，表尾全周期合计。空数据按3.14节。</td></tr>
+<tr><td>跨页</td><td>跨页重复表头，尽量保持单行完整。导出全部符合条件的人员、日期及问题，不限页面可见行。问题描述自动换行。无问题保留标题和表头，居中显示“暂无数据”。</td></tr>
+</tbody>
+</table></div>
+<h4>不同自然周的同一人员对照</h4>
+<p>温福项目12月7日至13日，陈文涛应填7天，实填4天。</p>
+<div class="scroll"><table class="wide">
+<thead>
+<tr><th>姓名</th><th>12/7</th><th>12/8</th><th>12/9</th><th>12/10</th><th>12/11</th><th>12/12</th><th>12/13</th><th>应填</th><th>实填</th><th>缺失</th><th>完成率</th></tr>
+</thead>
+<tbody>
+<tr><td>陈文涛</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>7</td><td>4</td><td>3</td><td>57.14%</td></tr>
+</tbody>
+</table></div>
+<p>改选11月30日至12月6日，陈文涛应填7天，实填1天。</p>
+<div class="scroll"><table class="wide">
+<thead>
+<tr><th>姓名</th><th>11/30</th><th>12/1</th><th>12/2</th><th>12/3</th><th>12/4</th><th>12/5</th><th>12/6</th><th>应填</th><th>实填</th><th>缺失</th><th>完成率</th></tr>
+</thead>
+<tbody>
+<tr><td>陈文涛</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>7</td><td>1</td><td>6</td><td>14.29%</td></tr>
+</tbody>
+</table></div>
+<p>仅改选自然周保留项目勾选。直接导出取新选周的数据，列表仍为上次查询的结果。点击查询后清空勾选并加载所选周。</p>
+<p>核对示例　温福项目两份报告的日记实填依次为49人天和6人天，问题明细依次为5条和2条。每份报告均保留整周的人员和标段每日列。</p>
+<h3 id="sec-3-13-4">3.13.4　批量生成与异常恢复</h3>
+<figure><a target="_blank" rel="noopener" href="project-usage/images/18.png"><img src="project-usage/images/18.png" alt="批量导出中" width="1680" height="990" loading="lazy"></a></figure>
+<div class="scroll"><table>
+<colgroup><col style="width:22.73%"><col style="width:77.27%"></colgroup>
+<thead>
+<tr><th>触发条件</th><th>反馈与恢复</th></tr>
+</thead>
+<tbody>
+<tr><td>生成进行中</td><td>锁定此次项目ID、条件、周期和批次。禁用导出按钮，显示“正在导出，请稍候”。防止重复生成。完成后恢复操作。</td></tr>
+<tr><td>无有效数据范围</td><td>无匹配项目、尚未同步或日期非法时不生成。项目存在但没有业务记录时按空表规则正常生成。</td></tr>
+<tr><td>权限变化</td><td>生成及下载前校验实时权限，若选择中存在无权项目，停止本次输出并提示重新查询，不泄露无权数据。</td></tr>
+<tr><td>筛选冲突</td><td>若改变项目筛选后又在旧结果中选中不匹配的项目，建议提示“勾选项目与当前筛选条件不一致，请重新查询”，避免误导出。</td></tr>
+<tr><td>批量生成异常</td><td>建议一期整包失败时不下发残缺包，保留选择，提示失败并允许重试。记录项目ID与失败原因。业务尚未确认部分成功时的下载策略。</td></tr>
+</tbody>
+</table></div>
+<h3 id="sec-3-14">3.14　空状态、异常及端到端验收</h3>
+<div class="scroll"><table>
+<colgroup><col style="width:22.73%"><col style="width:77.27%"></colgroup>
+<thead>
+<tr><th>场景</th><th>预期表现</th></tr>
+</thead>
+<tbody>
+<tr><td>未完整同步</td><td>保留默认上一周日期和表头。显示“当前统计周期数据尚未同步完成，请于每日07:00数据同步完成后查看。”禁用该周期导出。</td></tr>
+<tr><td>没有匹配项目</td><td>主表显示“暂无数据”。已授权项目有记录或无记录均允许出现在结果中。无项目可导出时给出提示。</td></tr>
+<tr><td>模块全期无记录</td><td>主表实际数量显示0。详情保留表头并居中显示“暂无数据”。有应填任务的日记、日志仍列应填与缺失。月报及考勤按各自规则。</td></tr>
+<tr><td>部分日期无记录</td><td>范围内各日期仍保留，实际条数显示0。无义务且未填写的日记及标段日值显示“-”。日记问题明细或未闭环清单为空，各自保留标题和表头，居中显示“暂无数据”。</td></tr>
+<tr><td>异常返回</td><td>加载失败提示重试，不以旧表冒充新范围结果。连续查询只展示最后一次请求的结果。无权限立即停止访问。</td></tr>
+<tr><td>关键字段异常</td><td>缺少项目、人员、标段ID或业务日期时记录供核查，不按同名猜测，不用创建时间替换缺失的业务日期。</td></tr>
+</tbody>
+</table></div>
+<h4>验收场景</h4>
+<div class="scroll"><table>
+<colgroup><col style="width:17.90%"><col style="width:35.51%"><col style="width:46.59%"></colgroup>
+<thead>
+<tr><th>场景</th><th>输入与操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>查询与导出分离</td><td>先查12月7日至13日，勾选温福项目。仅改选11月30日至12月6日，直接导出。</td><td>导出日记实填6人天，原列表仍为49人天。查询后列表变为6人天，勾选清空。</td></tr>
+<tr><td>勾选边界</td><td>50个项目每页20个，全选后翻页。</td><td>当页最多选20个，翻页后0个。Excel仍导出50个授权项目。</td></tr>
+<tr><td>跨页签</td><td>点击巡视指标，再点项目名称。</td><td>指标不跳转。项目名称打开日记，切换巡视须使用详情页签。</td></tr>
+<tr><td>仅查看</td><td>无导出权限，尝试直接访问导出接口。</td><td>可勾选，不显示导出按钮，接口拒绝下载。</td></tr>
+<tr><td>整周选择</td><td>截止日为12月17日。点击12月2日，再查看14日至20日所在行。</td><td>选中11月30日至12月6日。14日至20日整周禁用。不能单选某天、修改单端或跨周选择。</td></tr>
+<tr><td>问题范围</td><td>温福项目先查12月7日至13日，勾选后改选11月30日至12月6日，直接导出Word。</td><td>原详情仍显示5条。报告仅含11月30日的两条，序号为1、2。执行查询后详情同步为两条。</td></tr>
+<tr><td>工程状态</td><td>先勾选施工中项目，改选已交工，暂不查询，直接导出Excel。</td><td>勾选立即清空，列表暂不变。Excel只含有导出权限的已交工项目。查询后按已交工展示。</td></tr>
+<tr><td>主表与导出</td><td>按12月7日至13日查询温福项目，滚至最右侧，导出Excel及Word。</td><td>考勤留空。最右三列依次为50、11、47。两份文件的模块顺序和数值均与主表一致。</td></tr>
+</tbody>
+</table></div>
+<h2 id="sec-4">四、待确认事项与后续优化</h2>
+<h3 id="sec-4-1">4.1　业务决策清单</h3>
+<p>以下事项沿用原有评审建议。工程状态选项按3.1.4节执行，默认筛选范围仍需确认。</p>
+<div class="scroll"><table>
+<colgroup><col style="width:18.18%"><col style="width:44.32%"><col style="width:37.50%"></colgroup>
+<thead>
+<tr><th>事项</th><th>建议处理</th><th>需要确定的边界</th></tr>
+</thead>
+<tbody>
+<tr><td>默认筛选</td><td>首次进入和重置时默认选中“施工中”。</td><td>是否默认显示全部已授权项目。</td></tr>
+<tr><td>分页</td><td>默认每页20条，其余沿用平台。</td><td>与平台默认页容量不一致时的取值。</td></tr>
+<tr><td>导出结束</td><td>成功或失败后均保留勾选。</td><td>成功后是否清空，失败时能否原选重试。</td></tr>
+<tr><td>筛选冲突</td><td>旧结果中勾选了不匹配新条件的项目时，提示重新查询。</td><td>是否拦截本次整批导出。</td></tr>
+<tr><td>部分生成失败</td><td>不下载残缺压缩包，保留选择并提示重试。</td><td>是否需要允许部分成功。</td></tr>
+<tr><td>批次切换</td><td>页面和导出共用批次。旧批次不可用时提示重新查询。</td><td>核实旧批次保留能力与提示时机。</td></tr>
+</tbody>
+</table></div>
+<h3 id="sec-4-2">4.2　技术与数据核对</h3>
+<div class="scroll"><table>
+<colgroup><col style="width:22.73%"><col style="width:77.27%"></colgroup>
+<thead>
+<tr><th>责任范围</th><th>需要核对的输入</th></tr>
+</thead>
+<tbody>
+<tr><td>项目基础数据</td><td>真实上线日、项目创建生效时间、项目ID、项目总监、实施部门、工程状态与标段关联。不能将创建时间默认当作生效时间。</td></tr>
+<tr><td>人员档案</td><td>当前项目角色、人员ID与业务创建人ID映射。历史账号注销后仍需保留稳定标识。</td></tr>
+<tr><td>业务与流程</td><td>核对业务字段与实际表名、字段名及关联键的对应关系，包括归属日期、首次发起、业务ID、各类状态、删除标记和附件有效性。</td></tr>
+<tr><td>同步任务</td><td>批次截止日、取数时点、整批发布时间及原批次保留策略。验证模拟失败不会出现部分项目提前发布。</td></tr>
+<tr><td>权限与导出</td><td>核实现有查看及导出操作授权、部门字段长度、同名处理、批量文件容量及可下载文件完整性。</td></tr>
+<tr><td>日记与问题</td><td>核对日记所属日期、数据创建人ID、日记与问题子表的关联、问题明细ID、分类字典及描述。验证同人同日多篇的关联问题均可取到。</td></tr>
+</tbody>
+</table></div>
+<p>月报保留原有累计方式，监督起始日所在月份按整月归属。数据只有年月时不拆分到日。人员及标段名单取同步时状态，可能影响以往监督期分母，二期按生效区间改进。</p>
+<h3 id="sec-4-3">4.3　二期建议｜项目统计时段监测</h3>
+<p>一期按上线日及创建生效日确定监督边界。工程状态用于筛选项目，暂不扣减应填天数。二期建议按项目实际状态的生效日划分统计期，以下方案待评审。</p>
+<h4>数据来源与变化记录</h4>
+<div class="scroll"><table>
+<colgroup><col style="width:22.73%"><col style="width:77.27%"></colgroup>
+<thead>
+<tr><th>监测对象</th><th>建议记录及用途</th></tr>
+</thead>
+<tbody>
+<tr><td>项目统计起点</td><td>保留全局上线日，同时获取项目实际开工日和项目统计启用日。启用日是否需要单独维护由业务评审。计划开工日仅供核对。</td></tr>
+<tr><td>状态变化</td><td>记录项目ID、原状态、新状态、业务生效日期、操作时间、来源单据、操作人和变更原因。工程状态沿用3.1.4节，允许多次暂停、恢复施工。</td></tr>
+<tr><td>统计终点</td><td>项目完工或终止后停止新增应填。保留历史期间查询和已产生记录，项目重新启用时另建有效区间。</td></tr>
+<tr><td>缺失与冲突</td><td>缺少实际开工时间、复工早于停工、区间重叠或同日冲突时标记待核。保留最后有效结果，避免把未知状态计成缺失。</td></tr>
+</tbody>
+</table></div>
+<h4>有效日期判定建议</h4>
+<p>在查询区间内逐日判断项目是否处于统计期。建议实际开工或复工当日起计，暂停、完工或终止当日起停止计入。多个有效区间取并集，重叠日期只计一次。</p>
+<p>日记按项目有效日与人员有效日的交集计应填。日志按项目有效日与标段施工日的交集计应填。全项目停工期间如仍要求监理值守，须先明确例外规则。</p>
+<p>二期在基础数据维护标段状态及各次开停复工、完工生效日。建议保留非施工期实际形成的通知单、巡视等业务记录。月报改按项目实际开工月起算，部分月份开工或停工时，月报应编月份如何认定另行评审，暂沿用一期口径。</p>
+<h4>验收示例</h4>
+<p>以2026年6月为例，分两次查询1日至7日、8日至14日。功能1日已上线，项目3日开工、6日暂停、9日复工、13日终止。两周有效日分别为3天、4天。若复工日更正为10日，第二周改为3天。变化前后的结果及依据均可追溯。</p>
+<h3 id="sec-4-4">4.4　二期建议｜人员变动监测</h3>
+<p>目标是按业务发生日还原当时的应填人员。人员已调离时仍保留在场期间的应填义务，避免历史缺失因当前名单变化而消失。</p>
+<h4>变动事件及处理建议</h4>
+<div class="scroll"><table>
+<colgroup><col style="width:22.73%"><col style="width:77.27%"></colgroup>
+<thead>
+<tr><th>人员变动</th><th>拟采用的生效方式</th></tr>
+</thead>
+<tbody>
+<tr><td>进场或取得角色</td><td>从人员档案读取实际进场及首次有效角色日期。项目处于统计期、已进场且至少有一个有效角色时计应填。</td></tr>
+<tr><td>退场或解除角色</td><td>退场或最后一个有效角色解除当日起停止新增应填。仍在统计期内的人，即使未提交任何记录，也应出现在对应历史明细。</td></tr>
+<tr><td>多角色及切换</td><td>同项目同一人员的有效角色区间取并集。保留任一有效角色时连续统计，不重复增加人天。页面仍隐藏角色。</td></tr>
+<tr><td>跨项目调动</td><td>以项目ID和人员ID区分归属，原项目与新项目分别按生效日计算。历史业务仍归原项目，不随人员迁移。</td></tr>
+<tr><td>再次进场</td><td>保留多段进退场记录，间隔期显示“-”。有效日应填未填显示0，填写一篇或多篇均显示1。各篇日记所记问题仍按明细ID去重。</td></tr>
+</tbody>
+</table></div>
+<h4>监测与回算</h4>
+<p>建议保存人员ID、项目ID、变动类型、变更前后角色、生效日期、实际登记时间、来源及操作人。以生效日期判断业务归属，登记时间用于定位迟录和更正。</p>
+<p>每天核对人员档案和角色历史，发现新增、调离、撤销或日期更正时，重算受影响的项目、人员与日期。保留调整前后人数、人天及变更原因。主表、人员明细和重新导出的报告采用同一结果。</p>
+<p>二期上线时先确定可信历史数据起点。更早且缺少进退场依据的期间保留一期规则并标注适用时段。禁止根据首次或末次日记倒推实际进退场日期。</p>
+<h4>同一人员的两期计算差异</h4>
+<p>一周内某人周一至周五在场并具有角色，周六退场。只在周一、三、五各提交一篇。</p>
+<div class="scroll"><table>
+<colgroup><col style="width:22.73%"><col style="width:77.27%"></colgroup>
+<thead>
+<tr><th>查询时已退场</th><th>应填、实填、缺失及完成率</th></tr>
+</thead>
+<tbody>
+<tr><td>一期</td><td>应填3天，实填3天，缺失0天，完成率100%。</td></tr>
+<tr><td>二期建议</td><td>应填5天，实填3天，缺失2天，完成率60%。周二、四显示0，周六、日显示“-”。</td></tr>
+</tbody>
+</table></div>
+</article></div></main></body></html>
