@@ -1,25 +1,19 @@
-# 智慧监理：模板配置交付包
+# 智慧监理 · 项目系统使用情况 V1.9
 
-本仓库包含“工程管理—配置—模板配置”的完整交付材料，供产品、设计和开发联调查看。
+[打开交互原型与 PRD](https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage/)　·　[查看指标来源与计算规则](https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage/#metrics)　·　[下载 Word](https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage/prd-v1.9.docx)　·　[查看 PDF](https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage/prd-v1.9.pdf)
 
-[交互原型](https://b297ry52w8-dev.github.io/smart-supervision-template-config/prototype.html) · [在线 PRD](https://b297ry52w8-dev.github.io/smart-supervision-template-config/?view=prd) · [Markdown](./template-config-prototype/prd-v1.5.md) · [Word](./智慧监理_模板配置PRD_V1.5.docx) · [浏览高保真图](./高保真原型图/)
+在分享页顶部切换交互原型、PRD 说明和指标口径。建议用电脑打开，浏览器缩放设为 100%。项目、人员和业务记录均为本地模拟数据。
 
-选择「监理日志」下的「铁路工程 / 湖北省」，点击「新增」，选择「引用模板」，可从「市政工程」引用模板并独立编辑。项目端匹配示例见 PRD 第十章。
+## 快速核对
 
-## 目录说明
+1. 默认选中 2026 年 12 月 7 日至 13 日。点击温福高铁浙江段，查看监理日记、人员明细和问题明细。
+2. 返回主表，勾选温福项目。打开统计时间，选择 12 月 2 日，系统自动选中 11 月 30 日至 12 月 6 日。
+3. 暂不查询，直接导出 Word 或 Excel。文件按新周生成，主表仍保留原周。点击查询后日记实填从 49 人天变为 6 人天，勾选清空。
 
-- `template-config-prototype/`：可本地直接打开的 HTML 交互原型。
-- `高保真原型图/`：主要页面高保真视觉稿。
-- 根目录 Word 文件：PRD 历史版本及最终字体、标题编号规范版。
+## 交付内容
 
-## 查看交互原型
+- [本地入口](template-config-prototype/project-usage/index.html)及[原型源文件](template-config-prototype/project-usage/prototype/)可随本分支完整下载。保持目录结构，直接打开入口文件。
+- [PRD 说明](https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage/#prd)包含完整需求、原型图、字段说明和验收场景。第 3.1.5.1、3.1.5.2 节按 Excel A 至 Y 列核对取数来源、计算和示例值。考勤为预留字段。
+- [演示目录](https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage/prototype/demo.html)包含跨月、跨年、同步等待、权限和批量导出等状态。
 
-本地打开 `template-config-prototype/index.html` 即可切换交互原型和 [PRD 说明](https://b297ry52w8-dev.github.io/smart-supervision-template-config/#prd)。网页版和 Word 已更新至 V1.5。原型采用演示数据和前端状态模拟流程，WPS、真实 Word 生成、后台权限及接口均为模拟接入点。
-
-
-## 开发参考顺序
-
-1. 以最终 PRD 的业务规则为唯一依据。
-2. 以高保真原型图作为视觉参考。
-3. 以 HTML 原型验证页面状态、弹窗和交互流程。
-
+原[模板配置站点](https://b297ry52w8-dev.github.io/smart-supervision-template-config/)仍使用原路径。
