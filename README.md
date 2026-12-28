@@ -1,6 +1,6 @@
-# 智慧监理 · 项目系统使用情况 V1.9
+# 智慧监理 · 项目系统使用情况 · PRD V1.10
 
-[打开交互原型与 PRD](https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage.html)　·　[查看指标来源与计算规则](https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage.html#metrics)　·　[下载 Word](https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage/prd-v1.9.docx)　·　[查看 PDF](https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage/prd-v1.9.pdf)
+[打开交互原型与 PRD](https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage.html)　·　[查看指标来源与计算规则](https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage.html#metrics)　·　[下载 Word](https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage/prd-v1.10.docx)　·　[查看 PDF](https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage/prd-v1.10.pdf)
 
 在分享页顶部切换交互原型、PRD 说明和指标口径。建议用电脑打开，浏览器缩放设为 100%。项目、人员和业务记录均为本地模拟数据。
 
@@ -17,3 +17,5 @@
 - [演示目录](https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage/prototype/demo.html)包含跨月、跨年、同步等待、权限和批量导出等状态。
 
 原[模板配置站点](https://b297ry52w8-dev.github.io/smart-supervision-template-config/)仍使用原路径。
+
+[系统使用情况监督推送（第3.15节）](https://b297ry52w8-dev.github.io/smart-supervision-template-config/project-usage.html#sec-3-15)
